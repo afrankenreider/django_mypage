@@ -13,6 +13,7 @@ import DagGraph from '../components/dag/DagGraph'
 import RunTimeline from '../components/dag/RunTimeline'
 import { faultName, ruleMeaning, stateColor, stateLine, stateMeaning, stateName } from '../components/dag/states'
 import { useMediaQuery } from '../hooks/useMediaQuery'
+import { scrollToTabs } from '../utils/motion'
 import { defaultOptions, financePipeline, scenarios, type Scenario } from '../data/financePipeline'
 import {
   createScheduler,
@@ -134,7 +135,10 @@ export default function DagSchedulerDemo() {
     setOptions(nextOptions)
     setRun(scheduler.start(nextOptions))
     setSelected(next.focus)
-    setSection('simulator')
+    if (section !== 'simulator') {
+      setSection('simulator')
+      scrollToTabs()
+    }
     setPlaying(true)
   }
 
