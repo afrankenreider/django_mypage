@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { figures } from '../data/figures'
 
 interface Token {
   name: string
@@ -84,7 +85,7 @@ function readTokens(): Readings {
 }
 
 /**
- * Fig. 8: the color tokens in both schemes side by side, whichever scheme
+ * The token sheet figure: the color tokens in both schemes side by side, whichever scheme
  * the page is in. Values and contrast ratios are read from the live
  * stylesheet when the sheet mounts.
  */
@@ -95,7 +96,7 @@ export default function TokenSheet() {
     <figure>
       <figcaption className="annot flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <span>
-          <span className="text-ink">Fig. 8</span> / Color tokens, both schemes
+          <span className="text-ink">Fig. {figures.tokens}</span> / Color tokens, both schemes
         </span>
         <span>Contrast against the page, WCAG 2.1</span>
       </figcaption>

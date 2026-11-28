@@ -10,7 +10,7 @@ import {
 } from '../../data/siteBuild'
 
 /**
- * Fig. 6: this site as an object. Unlike the hero machine, the parts here
+ * The How it's built stack figure: this site as an object. Unlike the hero machine, the parts here
  * stand for real things, and the repeated ones are sized from the lists in
  * data/siteBuild.ts: one cartridge per route, one socket per API endpoint,
  * one cylinder per forecast model, one sled per gunicorn worker.
@@ -202,13 +202,16 @@ function browser(): Part[] {
   const screen = box(14, 14, 55, 110, 84, 4, 'lo', [glass.rect(17, 17, 104, 78, 'glass'), ...page])
 
   // One cartridge per route. Home is in the main bundle, so it stands taller and lit.
+  // The pitch shrinks as routes are added, so the cartridges always fit the rack.
   const rack = box(132, 14, 55, 52, 84, 2, 'lo')
+  const pitch = Math.min(9, 78 / routes.length)
+  const depth = Math.round(pitch * 0.58 * 10) / 10
   const chunks = routes.map((route, index) => {
-    const y = 17 + index * 9
+    const y = 17 + index * pitch
     const height = route.eager ? 16 : 11
-    return box(136, y, 57, 44, 5, height, route.eager ? 'hi' : 'mid', [
-      onTop(57 + height).line(140, y + 2.5, 170, y + 2.5, 'faint'),
-      ...(route.eager ? [onRight(180).rect(y + 1.5, 57 + height - 4, 2, 2, 'lit')] : []),
+    return box(136, y, 57, 44, depth, height, route.eager ? 'hi' : 'mid', [
+      onTop(57 + height).line(140, y + depth / 2, 170, y + depth / 2, 'faint'),
+      ...(route.eager ? [onRight(180).rect(y + depth / 2 - 1, 57 + height - 4, 2, 2, 'lit')] : []),
     ])
   })
 
