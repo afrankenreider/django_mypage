@@ -168,10 +168,11 @@ Rules, after the Anatomy skill:
   and an HTML label positioned in the same coordinates. They show only
   when the figure is apart and the viewport is at least 40rem wide.
 - Part counts come from the model, never typed in.
-- Figure numbering is site-wide: Fig. 1 is the hero machine; Fig. 2 to 5 are
-  the demos, in `demos.ts` order, on the home bento, project plates, and
-  demo headers. Fig. 6 to 9 are on How it's built: the site stack, the
-  request trace, the token sheet, and the painter's order.
+- Figure numbering is site-wide and comes from `src/data/figures.ts`, never
+  typed in: Fig. 1 is the hero machine, the demos follow in `demos.ts`
+  order (home bento, project plates, demo headers), and How it's built
+  numbers its four figures after the last demo. Adding a demo renumbers
+  those four on its own.
 
 ## Motion
 
@@ -210,8 +211,9 @@ Framer Motion is reserved for the demos and loads with them through
   role ends in a ring at a dashed "now" rule. `detailed` adds each role's
   summary (About). Below 64rem the track drops under the role text. The
   track is `aria-hidden`; the text carries every fact.
-- `.bento` and `.demo-tile`: the home demo grid, four cells with alternating
-  widths, each a glyph on a `.dot-grid` with its figure number.
+- `.bento` and `.demo-tile`: the home demo grid, cells with alternating
+  widths, each a glyph on a `.dot-grid` with its figure number. An odd last
+  cell spans the full row.
 - Project plates (`Projects.tsx`): a `.project-visual` with `.crop-marks`
   and the sheet grid beside a `.spec` table (Runs, Stack, Try), alternating
   sides. The data comes from `src/data/demos.ts`.
@@ -220,6 +222,14 @@ Framer Motion is reserved for the demos and loads with them through
 - `DemoHeader`: back link, title, lede, a `.spec` with category and runtime,
   optional actions, and the demo's plate (hidden on phones).
 - `DemoTabs` / `.demo-tabs`: a segmented control for demo sections.
+- DAG scheduler demo (`DagSchedulerDemo.tsx`): the engine is pure
+  TypeScript in `src/utils/dagScheduler.ts`, the pipeline and scenarios in
+  `src/data/financePipeline.ts`, and the graph and timeline in
+  `components/dag/`. Task states map to colors in one place
+  (`components/dag/states.ts`): running is Signal, success Mint, queued
+  Sky, up for retry Amber, failed and upstream failed Red, and waiting and
+  skipped are hollow in the control border color. Every state is also
+  named in text on the node, so color is never the only cue.
 - Footer: wordmark and role beside a row of page links, then a closing rule
   with the copyright, email, and social links.
 - Icons: Material Icons (`@mui/icons-material`) only.
