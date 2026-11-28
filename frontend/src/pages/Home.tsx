@@ -1,88 +1,66 @@
-import { useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
-import CareerTimeline from '../components/CareerTimeline'
+import NorthEastIcon from '@mui/icons-material/NorthEast'
+import CareerTrace from '../components/CareerTrace'
 import DemoGlyph from '../components/DemoGlyph'
 import PlatformFigure from '../components/anatomy/PlatformFigure'
-import { platformLayers, type LayerId } from '../components/anatomy/platformModel'
 import SocialLinks, { CONTACT_EMAIL } from '../components/SocialLinks'
 import { demos } from '../data/demos'
 import { enterIndex } from '../utils/motion'
 
 export default function Home() {
-  const [layer, setLayer] = useState<LayerId | null>(null)
-
   return (
     <div className="apple-page">
-      <section className="apple-section pb-20 pt-12 sm:pt-16 lg:pb-28 lg:pt-20">
-        <div className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-[1fr_minmax(0,30rem)]">
-          <div>
-            <p className="eyebrow enter" style={enterIndex(0)}>
-              Senior Manager, Digital Architecture at Caterpillar
-            </p>
-            <h1 className="display-heading display-hero mt-5">
-              <span className="reveal-line">
-                <span style={enterIndex(1)}>Andrew</span>
-              </span>
-              <span className="reveal-line">
-                <span style={enterIndex(2)}>Frankenreider</span>
-              </span>
-            </h1>
-            <p className="body-copy enter mt-7 max-w-[52ch] text-lg" style={enterIndex(4)}>
-              I manage the team that builds Caterpillar's analytics platform for global finance. That includes the web application, the AI chat built into it, and the Azure infrastructure it runs on.
-            </p>
-            <div className="enter mt-9 flex flex-wrap items-center gap-3" style={enterIndex(5)}>
-              <Link to="/projects" className="quiet-link">
-                View projects
-              </Link>
-              <Link to="/about" className="ghost-link">
-                About me
-              </Link>
-              <SocialLinks className="max-sm:-ml-3 sm:ml-1" />
-            </div>
+      <section className="apple-section pb-16 pt-14 sm:pb-20 sm:pt-20 lg:pt-24">
+        <p className="annot enter inline-flex items-center gap-2.5" style={enterIndex(0)}>
+          <span aria-hidden="true" className="h-1.5 w-1.5 bg-signal" />
+          Senior Manager, Digital Architecture / Caterpillar
+        </p>
+        <h1 className="display-heading display-hero mt-6 sm:mt-8">
+          <span className="reveal-line">
+            <span style={enterIndex(1)}>Andrew</span>
+          </span>
+          <span className="reveal-line">
+            <span style={enterIndex(2)}>Frankenreider</span>
+          </span>
+        </h1>
+
+        <div className="mt-10 grid items-end gap-x-16 gap-y-8 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_auto]">
+          <p className="body-copy enter max-w-[54ch] text-lg sm:text-xl" style={enterIndex(4)}>
+            I manage the team that builds Caterpillar's analytics platform for global finance: the web application, the AI chat built into it, and the Azure infrastructure it runs on.
+          </p>
+          <div className="enter flex flex-wrap items-center gap-3" style={enterIndex(5)}>
+            <Link to="/projects" className="quiet-link">
+              View projects
+              <ArrowForwardIcon aria-hidden="true" sx={{ fontSize: 16 }} />
+            </Link>
+            <Link to="/about" className="ghost-link">
+              About me
+            </Link>
+            <SocialLinks className="ml-1" />
           </div>
-
-          <figure className="enter-visual mx-auto w-full max-w-md lg:max-w-none">
-            <PlatformFigure selected={layer} onSelect={setLayer} />
-            <figcaption className="visually-hidden">
-              The platform my team owns, drawn as a machine with three layers. The layers are listed below.
-            </figcaption>
-          </figure>
-        </div>
-
-        <ul className="-mx-3 mt-10 grid gap-x-4 gap-y-4 sm:grid-cols-3 lg:mt-14">
-          {platformLayers.map((item) => (
-            <li key={item.id} style={{ '--layer': item.color } as CSSProperties}>
-              <button
-                type="button"
-                className="layer-key"
-                aria-pressed={layer === item.id}
-                onClick={() => setLayer(layer === item.id ? null : item.id)}
-              >
-                <span aria-hidden="true" className="layer-key-swatch" />
-                {item.title}
-              </button>
-              <p className="apple-copy mt-2 max-w-[38ch] px-3 text-sm">{item.description}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="apple-section">
-        <div className="border-t hairline py-16 sm:py-24">
-          <CareerTimeline />
         </div>
       </section>
 
-      <section className="apple-section">
-        <div className="border-t hairline py-16 sm:py-24">
+      <section className="frame-section">
+        <div className="apple-section enter-visual">
+          <PlatformFigure />
+        </div>
+      </section>
+
+      <section className="frame-section">
+        <div className="apple-section py-16 sm:py-24">
+          <CareerTrace showDetail />
+        </div>
+      </section>
+
+      <section className="frame-section">
+        <div className="apple-section pt-16 sm:pt-24">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
             <div>
-              <h2 className="display-heading display-section max-w-[22ch]">
-                A few models I built to run in the browser
-              </h2>
-              <p className="apple-copy mt-4 max-w-[52ch]">
-                Each one is a small React page that calls a Django API for the math.
+              <h2 className="display-heading display-section max-w-[20ch]">Models you can run in the browser</h2>
+              <p className="apple-copy mt-4 max-w-[56ch] text-lg">
+                Three of them do the math in TypeScript on the page. The finance dashboard pulls market data through a Django API.
               </p>
             </div>
             <Link to="/projects" className="ghost-link">
@@ -90,21 +68,22 @@ export default function Home() {
             </Link>
           </div>
 
-          <ul className="demo-grid on-scroll mt-10 sm:mt-12">
-            {demos.map((demo) => (
+          <ul className="bento frame-bleed mt-12 border-t hairline sm:mt-14">
+            {demos.map((demo, index) => (
               <li key={demo.link}>
                 <Link to={demo.link} className="demo-tile group">
-                  <DemoGlyph kind={demo.kind} className="demo-tile-glyph" />
-                  <span>
-                    <span className="flex items-center justify-between gap-2 font-medium">
-                      {demo.title}
-                      <ArrowForwardIcon
-                        aria-hidden="true"
-                        className="shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-ink motion-reduce:transition-none"
-                        sx={{ fontSize: 16 }}
-                      />
+                  <span className="annot">Fig. {index + 2}</span>
+                  <span className="demo-tile-visual dot-grid" aria-hidden="true">
+                    <DemoGlyph kind={demo.kind} />
+                  </span>
+                  <span className="flex items-end justify-between gap-4">
+                    <span>
+                      <span className="display-heading block text-xl sm:text-2xl">{demo.title}</span>
+                      <span className="apple-copy mt-1 block text-sm">{demo.category}</span>
                     </span>
-                    <span className="apple-copy mt-1 block text-sm">{demo.category}</span>
+                    <span className="arrow-link shrink-0">
+                      <ArrowForwardIcon aria-hidden="true" sx={{ fontSize: 18 }} />
+                    </span>
                   </span>
                 </Link>
               </li>
@@ -113,19 +92,16 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="apple-section">
-        <div className="border-t hairline py-16 sm:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-            <div>
-              <h2 className="display-heading display-section">Want to talk shop?</h2>
-              <p className="apple-copy mt-3 max-w-[48ch] text-lg">
-                Analytics platforms, data engineering, or any of the demos.
-              </p>
-            </div>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="quiet-link">
-              Email me
-            </a>
-          </div>
+      <section className="frame-section">
+        <div className="apple-section py-16 sm:py-24">
+          <h2 className="display-heading display-section">Want to talk shop?</h2>
+          <p className="apple-copy mt-3 max-w-[48ch] text-lg">
+            Analytics platforms, data engineering, or any of the demos.
+          </p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="contact-mail group mt-10 sm:mt-14">
+            {CONTACT_EMAIL}
+            <NorthEastIcon aria-hidden="true" className="contact-mail-icon" sx={{ fontSize: '0.7em' }} />
+          </a>
         </div>
       </section>
     </div>

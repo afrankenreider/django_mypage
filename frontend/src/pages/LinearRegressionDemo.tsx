@@ -1188,7 +1188,7 @@ export default function LinearRegressionDemo() {
 
   return (
     <section className="apple-page pb-24 pt-14">
-      <div className="apple-section max-w-6xl">
+      <div className="apple-section">
         <DemoHeader
 
           kind="regression"

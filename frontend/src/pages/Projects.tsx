@@ -1,74 +1,66 @@
 import { Link } from 'react-router-dom'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
-import { CONTACT_EMAIL } from '../components/SocialLinks'
 import DemoGlyph from '../components/DemoGlyph'
+import PageHeader from '../components/PageHeader'
 import { demos } from '../data/demos'
-import { enterIndex } from '../utils/motion'
 
 export default function Projects() {
   return (
-    <div className="apple-page pb-24 pt-14 sm:pt-16">
-      <div className="apple-section">
-        <header className="enter grid gap-6 lg:grid-cols-[1.35fr_0.65fr] lg:items-end lg:gap-10">
-          <h1 className="display-heading display-page">Projects</h1>
-          <p className="apple-copy max-w-xl text-lg sm:text-xl lg:pb-1">
-            Small demos that run in your browser and call a Django API for the math.
-          </p>
-        </header>
+    <div className="apple-page">
+      <PageHeader title="Projects">
+        <p>
+          Four machine learning and analytics demos. The first three run entirely in your browser. The finance dashboard pulls market data from a Django API.
+        </p>
+      </PageHeader>
 
-        <ul className="enter mt-14 border-t hairline sm:mt-20" style={enterIndex(1)}>
-          {demos.map((project) => (
-            <li key={project.title} className="border-b hairline">
-              <article className="group relative grid gap-x-10 gap-y-5 py-9 sm:grid-cols-[11rem_1fr] sm:py-11 lg:grid-cols-[13rem_0.9fr_1.1fr]">
-                <div className="project-glyph max-sm:max-w-[13rem]">
-                  <DemoGlyph kind={project.kind} className="h-full w-full" />
-                </div>
-                <div>
-                  <h2 className="display-heading text-2xl sm:text-3xl">
-                    {/* The link's pseudo-element stretches over the row, so the whole row is the target. */}
-                    <Link
-                      to={project.link}
-                      className="rounded-sm after:absolute after:inset-0 after:content-['']"
-                    >
-                      {project.title}
-                    </Link>
-                  </h2>
-                  <p className="eyebrow mt-3">{project.category}</p>
-                </div>
+      {demos.map((demo, index) => {
+        const flip = index % 2 === 1
+        return (
+          <section key={demo.link} className="frame-section" aria-labelledby={`demo-${demo.kind}`}>
+            <div className="apple-section grid gap-x-14 gap-y-8 py-12 sm:py-16 lg:grid-cols-12 lg:items-center">
+              <Link
+                to={demo.link}
+                tabIndex={-1}
+                aria-hidden="true"
+                className={`project-visual crop-marks group lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}
+              >
+                <span aria-hidden="true" className="sheet-grid absolute inset-0 -z-10" />
+                <span className="annot absolute left-4 top-3.5">Fig. {index + 2}</span>
+                <span className="annot absolute right-4 top-3.5">{demo.category}</span>
+                <DemoGlyph kind={demo.kind} className="max-h-[17rem] max-w-[80%] transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none" />
+              </Link>
 
-                <div className="sm:col-start-2 lg:col-start-auto">
-                  <p className="apple-copy max-w-[60ch] text-base sm:text-lg">{project.description}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2 text-sm text-body">
-                    {project.capabilities.map((capability) => (
-                      <li key={capability} className="rounded-sm border border-line px-2.5 py-1">
-                        {capability}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="text-link mt-6 group-hover:underline" aria-hidden="true">
-                    Open demo
-                    <ArrowForwardIcon
-                      className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
-                      sx={{ fontSize: 17 }}
-                    />
-                  </p>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
+              <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
+                <h2 id={`demo-${demo.kind}`} className="display-heading text-3xl sm:text-4xl">
+                  {demo.title}
+                </h2>
+                <p className="body-copy mt-4 max-w-[46ch] text-lg">{demo.description}</p>
 
-        <p className="mt-6 text-sm text-muted">Built with React and TypeScript.</p>
+                <dl className="spec mt-8">
+                  <div>
+                    <dt>Runs</dt>
+                    <dd>{demo.runtime}</dd>
+                  </div>
+                  <div>
+                    <dt>Stack</dt>
+                    <dd>{demo.stack.join(', ')}</dd>
+                  </div>
+                  <div>
+                    <dt>Try</dt>
+                    <dd>{demo.capabilities.join(', ')}</dd>
+                  </div>
+                </dl>
 
-        <div className="mt-16 flex flex-col gap-6 sm:mt-20 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="display-heading max-w-2xl text-2xl">
-            Questions about how any of these work?
-          </h2>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="quiet-link self-start">
-            Email me
-          </a>
-        </div>
-      </div>
+                <Link to={demo.link} className="quiet-link mt-8">
+                  Open the demo
+                  <ArrowForwardIcon aria-hidden="true" sx={{ fontSize: 16 }} />
+                </Link>
+              </div>
+            </div>
+          </section>
+        )
+      })}
+
     </div>
   )
 }

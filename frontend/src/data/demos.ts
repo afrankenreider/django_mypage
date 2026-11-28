@@ -7,6 +7,9 @@ export interface Demo {
   link: string
   kind: DemoKind
   capabilities: string[]
+  /** Where the computation happens. */
+  runtime: string
+  stack: string[]
 }
 
 /** The interactive demos, shared by the home page and the projects page. */
@@ -19,6 +22,8 @@ export const demos: Demo[] = [
     link: '/projects/linear-regression',
     kind: 'regression',
     capabilities: ['Interactive fit', 'Residual analysis', 'Model diagnostics'],
+    runtime: 'In the browser',
+    stack: ['TypeScript', 'React', 'SVG'],
   },
   {
     title: 'K-Means Clustering',
@@ -28,6 +33,8 @@ export const demos: Demo[] = [
     link: '/projects/kmeans',
     kind: 'kmeans',
     capabilities: ['Live clustering', 'Iteration history', 'Quality scoring'],
+    runtime: 'In the browser',
+    stack: ['TypeScript', 'React', 'SVG'],
   },
   {
     title: 'Neural Networks',
@@ -37,6 +44,8 @@ export const demos: Demo[] = [
     link: '/projects/neural-networks',
     kind: 'neural',
     capabilities: ['Layer controls', 'Activation flow', 'Training concepts'],
+    runtime: 'In the browser',
+    stack: ['TypeScript', 'React', 'SVG'],
   },
   {
     title: 'Finance Dashboard',
@@ -45,5 +54,7 @@ export const demos: Demo[] = [
     link: '/projects/finance-dashboard',
     kind: 'finance',
     capabilities: ['Market overview', 'Forecasting lab', 'Custom watchlist'],
+    runtime: 'Django REST API, /api/stocks/',
+    stack: ['Django REST Framework', 'yfinance', 'pandas', 'React'],
   },
 ]

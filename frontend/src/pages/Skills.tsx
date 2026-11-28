@@ -1,11 +1,12 @@
 import type { CSSProperties } from 'react'
-import { enterIndex } from '../utils/motion'
+import NorthEastIcon from '@mui/icons-material/NorthEast'
+import PageHeader from '../components/PageHeader'
 
 interface Skill {
   name: string
   category: string
-  /** Reference site for the tool. Omitted for general disciplines. */
-  url?: string
+  /** Reference site for the tool. */
+  url: string
 }
 
 const skills: Skill[] = [
@@ -56,72 +57,73 @@ const CATEGORY_COLOR: Record<string, string> = {
   Infrastructure: 'var(--data-blue)',
 }
 
-const AREA_COLOR = ['var(--data-blue)', 'var(--data-teal)', 'var(--signal)']
-
-const chipClass = 'inline-flex min-h-11 items-center rounded-md border px-3.5 text-sm text-body'
-
 export default function Skills() {
   return (
-    <div className="apple-page pb-24 pt-14 sm:pt-16">
-      <div className="apple-section">
-        <header className="enter grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-10">
-          <h1 className="display-heading display-page">Skills</h1>
-          <p className="apple-copy max-w-2xl text-xl">
-            The languages and tools I've used to ship real work.
-          </p>
-        </header>
+    <div className="apple-page">
+      <PageHeader title="Skills">
+        <p>The languages and tools I've used to ship real work.</p>
+      </PageHeader>
 
-        <ul className="enter mt-14 grid gap-x-10 sm:mt-20 md:grid-cols-3" style={enterIndex(1)}>
-          {expertiseAreas.map((area, index) => (
-            <li key={area.title} className="relative border-t hairline py-6">
-              <span
-                aria-hidden="true"
-                className="grow-x absolute -top-px left-0 h-0.5 w-16"
-                style={{ ...enterIndex(index), background: AREA_COLOR[index] }}
-              />
+      <section className="frame-section" aria-label="Areas of work">
+        <div className="apple-section">
+          <ul className="frame-bleed grid gap-px border-x hairline bg-[var(--hairline)] md:grid-cols-3">
+          {expertiseAreas.map((area) => (
+            <li key={area.title} className="bg-[var(--page-bg)] px-[var(--pad)] py-10 sm:py-12">
               <h2 className="display-heading text-2xl">{area.title}</h2>
-              <p className="apple-copy mt-3 max-w-[40ch]">{area.description}</p>
+              <p className="apple-copy mt-3 max-w-[38ch]">{area.description}</p>
             </li>
           ))}
-        </ul>
+          </ul>
+        </div>
+      </section>
 
-        <div className="enter mt-10 divide-y divide-[var(--hairline)] border-t hairline sm:mt-14" style={enterIndex(2)}>
-          {categories.map((category) => (
-            <section key={category} className="grid gap-4 py-7 md:grid-cols-[220px_1fr] md:gap-6">
-              <h2 className="inline-flex items-center gap-2.5 text-base font-semibold md:pt-2.5">
-                <span
-                  aria-hidden="true"
-                  className="inline-block h-2.5 w-2.5 rounded-[2px]"
-                  style={{ background: CATEGORY_COLOR[category] }}
-                />
-                {category}
-              </h2>
-              <ul className="flex flex-wrap gap-2.5">
-                {skills
-                  .filter((skill) => skill.category === category)
-                  .map((skill) => (
-                    <li key={skill.name}>
-                      {skill.url ? (
-                        <a
-                          href={skill.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`${chipClass} skill-chip border-line`}
-                          style={{ '--chip-color': CATEGORY_COLOR[category] } as CSSProperties}
-                        >
-                          {skill.name}
-                          <span className="visually-hidden"> (opens in a new tab)</span>
-                        </a>
-                      ) : (
-                        <span className={`${chipClass} border-[var(--hairline)]`}>{skill.name}</span>
-                      )}
+      <section className="frame-section" aria-label="Tools">
+        <div className="apple-section pb-24 pt-14 sm:pt-20">
+          {categories.map((category) => {
+            const items = skills.filter((skill) => skill.category === category)
+            return (
+              <div
+                key={category}
+                className="grid gap-x-16 gap-y-4 border-t hairline py-8 first:border-t-0 first:pt-0 lg:grid-cols-12"
+                style={{ '--chip-color': CATEGORY_COLOR[category] } as CSSProperties}
+              >
+                <h3 className="flex items-center gap-3 self-start lg:col-span-4 lg:pt-4">
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-2 w-2 shrink-0"
+                    style={{ background: CATEGORY_COLOR[category] }}
+                  />
+                  <span className="text-lg font-medium text-ink">{category}</span>
+                  <span className="annot">{items.length}</span>
+                </h3>
+                <ul className="grid grid-cols-2 gap-px border hairline bg-[var(--hairline)] sm:grid-cols-3 lg:col-span-8">
+                  {items.map((skill) => (
+                    <li key={skill.name} className="bg-[var(--page-bg)]">
+                      <a
+                        href={skill.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="skill-cell"
+                      >
+                        {skill.name}
+                        <NorthEastIcon aria-hidden="true" sx={{ fontSize: 14 }} />
+                        <span className="visually-hidden"> (opens in a new tab)</span>
+                      </a>
                     </li>
                   ))}
-              </ul>
-            </section>
-          ))}
+                  {/* Empty cells close the last row at two and three columns. */}
+                  {items.length % 2 === 1 && (
+                    <li aria-hidden="true" className="bg-[var(--page-bg)] sm:hidden" />
+                  )}
+                  {Array.from({ length: (3 - (items.length % 3)) % 3 }, (_, i) => (
+                    <li key={`pad-${i}`} aria-hidden="true" className="hidden bg-[var(--page-bg)] sm:block" />
+                  ))}
+                </ul>
+              </div>
+            )
+          })}
         </div>
-      </div>
+      </section>
     </div>
   )
 }
