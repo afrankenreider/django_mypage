@@ -12,7 +12,7 @@ const STORAGE_KEY = 'color-scheme'
 const SYSTEM_SCHEME = 'light dark'
 const DARK_QUERY = '(prefers-color-scheme: dark)'
 /** Browser UI color: the page background of each scheme. */
-const BROWSER_UI_COLOR: Record<Theme, string> = { light: '#f7f7f9', dark: '#0a0b0f' }
+const BROWSER_UI_COLOR: Record<Theme, string> = { light: '#f4f4f5', dark: '#08080a' }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 

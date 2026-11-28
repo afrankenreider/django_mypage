@@ -4,8 +4,9 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { ThemeProvider } from './context/ThemeContext'
 import ScrollToTop from './components/ScrollToTop'
-import '@fontsource-variable/archivo/wdth.css'
-import '@fontsource-variable/martian-mono/wdth.css'
+import '@fontsource-variable/funnel-display'
+import '@fontsource-variable/funnel-sans'
+import '@fontsource-variable/geist-mono'
 import './index.css'
 
 // Popover is not yet in every supported browser: load the polyfill only where it is missing.
