@@ -58,9 +58,10 @@ read like it was written by the person it describes.
 ## Design Principles
 
 1. Content first: experience, demos, and contact details carry the site.
-2. Golf-resort calm: parchment and slate, one soft accent, a light serif,
-   square corners, generous space. Color and motion come from data visuals,
-   not decoration or stock photography.
+2. Machined and precise: graphite surfaces, one iris accent, a wide
+   grotesque, hairline grids, and small radii. The imagery is technical
+   drawing: isometric figures of real systems and the data visuals. No
+   stock photography and no decoration that is not a part of something.
 3. Every sentence must survive the question "would Andrew actually say this?"
 
 ## Accessibility & Inclusion

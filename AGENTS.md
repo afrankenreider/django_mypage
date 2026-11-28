@@ -66,7 +66,7 @@ Follow the `git-workflow` skill. In short:
 ## Design system
 
 `DESIGN.md` is the source of truth for color, type, spacing, and motion. The
-site has a committed identity (quiet, neutral, single warm accent), so
+site has a committed identity (graphite, precise, one iris accent), so
 preserving it wins over restyling. Use the tokens in `frontend/src/index.css`
 and their Tailwind aliases rather than raw colors. Text must meet WCAG AA
 contrast in both light and dark mode, and motion must respect

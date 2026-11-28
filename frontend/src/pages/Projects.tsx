@@ -10,7 +10,7 @@ export default function Projects() {
     <div className="apple-page pb-24 pt-14 sm:pt-16">
       <div className="apple-section">
         <header className="enter grid gap-6 lg:grid-cols-[1.35fr_0.65fr] lg:items-end lg:gap-10">
-          <h1 className="display-heading display-page">Projects<span className="signal-text">.</span></h1>
+          <h1 className="display-heading display-page">Projects</h1>
           <p className="apple-copy max-w-xl text-lg sm:text-xl lg:pb-1">
             Small demos that run in your browser and call a Django API for the math.
           </p>
@@ -24,7 +24,7 @@ export default function Projects() {
                   <DemoGlyph kind={project.kind} className="h-full w-full" />
                 </div>
                 <div>
-                  <h2 className="display-heading text-3xl sm:text-4xl">
+                  <h2 className="display-heading text-2xl sm:text-3xl">
                     {/* The link's pseudo-element stretches over the row, so the whole row is the target. */}
                     <Link
                       to={project.link}
@@ -38,9 +38,11 @@ export default function Projects() {
 
                 <div className="sm:col-start-2 lg:col-start-auto">
                   <p className="apple-copy max-w-[60ch] text-base sm:text-lg">{project.description}</p>
-                  <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm text-body">
+                  <ul className="mt-5 flex flex-wrap gap-2 text-sm text-body">
                     {project.capabilities.map((capability) => (
-                      <li key={capability}>{capability}</li>
+                      <li key={capability} className="rounded-sm border border-line px-2.5 py-1">
+                        {capability}
+                      </li>
                     ))}
                   </ul>
                   <p className="text-link mt-6 group-hover:underline" aria-hidden="true">
@@ -59,12 +61,11 @@ export default function Projects() {
         <p className="mt-6 text-sm text-muted">Built with React and TypeScript.</p>
 
         <div className="mt-16 flex flex-col gap-6 sm:mt-20 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="max-w-2xl text-2xl font-semibold tracking-tight">
+          <h2 className="display-heading max-w-2xl text-2xl">
             Questions about how any of these work?
           </h2>
           <a href={`mailto:${CONTACT_EMAIL}`} className="quiet-link self-start">
             Email me
-            <ArrowForwardIcon aria-hidden="true" sx={{ fontSize: 17 }} />
           </a>
         </div>
       </div>

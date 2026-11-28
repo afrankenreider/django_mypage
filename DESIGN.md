@@ -5,28 +5,24 @@ impeccable design skill (`.github/skills/impeccable`) alongside PRODUCT.md.
 
 ## Theme
 
-Golf resort clubhouse in the northwoods: calm, warm, traditional, and quietly
-expensive. The reference is the feel of a resort like Sand Valley (parchment
-pages, deep slate, a soft apricot accent, a light elegant serif, small
-tracked capitals, square corners, lots of space). Take the feel, never the
-brand: no copied logos, layouts, photography, or wording.
+An engineering drawing sheet for software: graphite surfaces, fine rules,
+one iris accent, and a wide grotesque. The references are Linear, Meridian,
+Scalar, and Gradient Labs for the restraint, and the Anatomy agent skill
+(`wheresryan22/anatomy`) for the imagery. Take the feel, never the brand.
 
-- **Parchment** page in light mode; **Slate night** in dark mode. The
-  parchment is a deliberate reference choice, not a default; keep it.
-- **Slate** carries the structure: the header bar (both schemes), the home
-  demos band, demo headers, and the footer.
-- **Rust / Apricot** is the one accent: labels, button outlines, the active
-  tab rule, title periods, trend lines. Rust on parchment, Apricot on slate
-  and in dark mode.
-- **Sage, Lake, Lantern, Red** live only inside data visuals.
-- Corners are square (2px). Buttons are outlined rectangles with tracked
-  capitals; secondary links sit on a dotted rule.
-- No stock photography. The data visuals are the imagery; a personal photo
-  could earn a place later, but nothing decorative.
+- **Graphite** page in dark mode; **cool paper** in light mode. Both are
+  first-class, and the site follows the OS until the header toggle pins one.
+- **Iris** is the one accent: short labels, the active tab rule, focus
+  rings, fitted lines in charts, and the lit parts of the AI chat layer.
+- **Mint, Sky, Amber, Red** live only inside data visuals and figures.
+- Structure comes from 1px rules and shared-border grids, not shadows.
+  Radii are small: 4px, 6px, 10px.
+- No stock photography. The isometric figures and the data visuals are the
+  imagery.
 
-Signature details, each used once: the accent period after page titles, the
-career-timeline flagstick, topographic contours on slate bands, and the
-ridgeline the footer rises out of.
+The signature is the isometric figure: a system drawn as a real machine made
+of many small solids, which comes apart to show its layers. The home page
+has one (Fig. 1, the platform). Everything around it stays quiet.
 
 ## Color
 
@@ -37,27 +33,28 @@ keeps its raw light and dark values and resolves through `light-dark()`, with a
 
 | Token | Name | Light | Dark | Role |
 |---|---|---|---|---|
-| `--page-bg` | Parchment / Slate night | `#faf7ec` | `#1b2526` | Page background |
-| `--surface` | | `rgba(255,253,247,0.85)` | `rgba(35,48,49,0.8)` | Translucent card surface |
-| `--surface-strong` | | `#fffdf7` | `#233031` | Solid card surface |
-| `--text-primary` | Slate ink | `#2e4042` | `#f6f2e4` | Ink: slate, never black |
-| `--text-body` | | `#3f4f4f` | `#d9d5c6` | Running copy |
-| `--text-secondary` | | `#5c6a68` | `#a9b0a8` | Muted copy |
-| `--hairline` | | `rgba(46,64,66,0.14)` | `rgba(246,242,228,0.12)` | Decorative rules |
-| `--sand-line` | Sand | `#c9c5b1` | `#56625f` | Dotted rules under links and in the footer |
-| `--control-border` | | `#7e8579` | `#8b948c` | Control boundaries (3:1) |
-| `--signal` | Rust / Apricot | `#ad5524` | `#e8965f` | The accent: labels, outlines, active tab, title marks, fit lines |
-| `--signal-ink` | | `#ffffff` | `#1b2526` | Text on an accent fill (button hover) |
-| `--signal-hover` | | `#93461c` | `#f0ab7d` | Accent fill hover |
-| `--cedar` | Cedar | `#8c5f36` | `#d6a872` | Warm secondary text, rarely used |
-| `--data-teal` | Sage | `#4f6b58` | `#a3bfa8` | Data green: application layer, positive values |
-| `--data-blue` | Lake | `#4c6390` | `#aebde3` | Data blue: infrastructure, C.H. Robinson, data series |
-| `--accent` | Lantern | `#8a5f0c` | `#eec07a` | Data gold: small markers, the Data skill group |
-| `--negative` | Red | `#b0262f` | `#f29a9e` | Negative values and errors |
-| `--well` | | `#f1ecdc` | `#212d2e` | Sunken backgrounds: demo panels |
-| `--line` | | `#e2dcc8` | `#344241` | Solid decorative borders; never a control edge |
-| `--band-bg` | Slate | `#2e4042` | same | Header, demos band, demo headers, footer (`.ink-band`) |
-| `--radius` | | `2px` | | Every corner except dots and markers |
+| `--page-bg` | Paper / Graphite | `#f7f7f9` | `#0a0b0f` | Page background |
+| `--surface-strong` | | `#ffffff` | `#12141b` | Cards, plates, menus |
+| `--surface` | | `rgba(255,255,255,0.82)` | `rgba(18,20,27,0.8)` | Translucent surface |
+| `--well` | | `#eeeff3` | `#0e1016` | Sunken backgrounds: demo panels |
+| `--text-primary` | Ink | `#0e1016` | `#f2f3f7` | Headings, primary button fill |
+| `--text-body` | | `#2c303b` | `#c9ccd6` | Running copy |
+| `--text-secondary` | | `#5a5f6d` | `#9296a3` | Muted copy |
+| `--hairline` | | `rgba(14,16,22,0.1)` | `rgba(255,255,255,0.09)` | Section rules, sheet grid |
+| `--line` | | `#e2e4ea` | `#1f222c` | Solid borders on cards and grids |
+| `--control-border` | | `#7b8090` | `#6b7080` | Control boundaries (3:1) |
+| `--sand-line` | | `#c9ccd6` | `#343846` | Quiet dividers |
+| `--signal` | Iris | `#4a48d4` | `#8b93ff` | The accent |
+| `--signal-ink` | | `#ffffff` | `#0a0b0f` | Text on an accent fill |
+| `--signal-hover` | | `#3836b8` | `#a5abff` | Accent fill hover |
+| `--cedar` | | `#565d82` | `#b3b8d6` | Cool secondary text, rarely used |
+| `--data-teal` | Mint | `#0f7a63` | `#5fd4b3` | Application layer, positive values |
+| `--data-blue` | Sky | `#0c6ea8` | `#62c3f2` | Infrastructure, C.H. Robinson, data series |
+| `--accent` | Amber | `#8a5a00` | `#f0b95e` | Small markers, the Data skill group |
+| `--negative` | Red | `#c2253a` | `#ff8a93` | Negative values and errors |
+| `--band-bg` | Panel | `#0e1016` | same | Always-dark panel (`.ink-band`): demo headers |
+| `--fig-*` | | | | Face tones for isometric figures (see Figures) |
+| `--radius-sm`, `--radius`, `--radius-lg` | | `4px`, `6px`, `10px` | | Chips, controls, plates and cards |
 
 Tailwind aliases every semantic token through `color-mix()`, so opacity
 modifiers work: `text-ink`, `text-body`, `text-muted`, `bg-page`,
@@ -65,35 +62,27 @@ modifiers work: `text-ink`, `text-body`, `text-muted`, `bg-page`,
 `text-signal-ink`, `bg-signal-hover`, `text-fairway`, `text-river`,
 `text-aspen`, `text-negative`, `bg-spruce`, and so on. Never write raw hex or
 Tailwind palette colors (`text-red-500`) in components; status colors are
-Sage (positive), Lantern (warning), and Red (negative).
+Mint (positive), Amber (warning), and Red (negative).
 
 Recharts accepts CSS variables in `stroke` and `fill`, so chart colors are
 written as `var(--signal)` and follow the scheme with no JavaScript.
 
-Canvas code cannot resolve `light-dark()`, so `src/utils/palette.ts` mirrors
-the data colors as RGB triples. Keep it in sync with the tokens.
-
 Rules:
 
-- Never use pure black or pure white; ink is slate and pages are parchment
-  or slate night.
-- The accent is for labels, outlines, and small marks; it never fills a
-  large area. It never
-  fills a page background, and body text never uses it.
-- Data colors encode meaning (a layer, a company, a skill group) and should
-  map the same way wherever they appear. Caterpillar is signal and C.H.
-  Robinson is blue in every timeline and list.
-- Every pairing above meets AA as text on its own page background. Rust on
-  parchment is 4.8:1 (light Apricot `#e38c54` is only 2.4:1, so it is never
-  used as text or a control edge on parchment). Apricot on slate is 4.7:1.
-- Token names `--data-teal`, `--data-blue`, and `--accent` predate this
-  palette; they hold Sage, Lake, and Lantern. Tailwind aliases:
-  `fairway` (Sage), `river` (Lake), `aspen` (Lantern), `pine`/`spruce`
-  (Slate), `cedar`, `sand`.
-- Muted gray copy must keep at least 4.5:1 contrast against its background.
-  `#86868b` fails this as text on the light page (3.3:1); use `text-muted`.
+- The accent is for labels, rules, and small lit marks. It never fills a
+  large area, and body text never uses it. The primary button is filled
+  with the ink, not the accent.
+- Data colors encode meaning (a layer, a company, a skill group) and map the
+  same way wherever they appear. The AI chat layer and Caterpillar are Iris,
+  the application is Mint, infrastructure and C.H. Robinson are Sky.
+- Every text pairing above meets WCAG AA on its own page background. Muted
+  copy uses `text-muted`, which keeps at least 4.5:1.
 - Hairlines are decoration only. Anything that marks the edge of a control
   uses `--control-border`.
+- Token names `--data-teal`, `--data-blue`, `--accent`, `--cedar`, and
+  `--sand-line`, and the Tailwind aliases `fairway`, `river`, `aspen`,
+  `pine`/`spruce`, `cedar`, and `sand`, predate this palette. They are kept
+  so the demo pages did not need renaming.
 
 ### Color scheme
 
@@ -106,110 +95,126 @@ In JavaScript (canvas, charts), read the rendered scheme from `useTheme()`.
 
 ## Typography
 
-- Display: Libre Caslon Display (self-hosted via
-  `@fontsource/libre-caslon-display`, Latin subset, imported in
-  `main.tsx`). Light, slightly condensed, traditional; the closest free
-  match to the resort-serif feel. One weight (400): never bold it.
-  Normal tracking, line-height 1.1. Tailwind: `font-display`.
-- Display headings: `.display-heading`. Size comes from `.display-hero`
-  (home) or `.display-page` (other pages), both `clamp()` scales with rem
-  bounds. Card and list titles (projects, platform layers, skill areas,
-  demo tiles) also use the serif; dense lists (roles on About) stay sans.
-- Labels: `.eyebrow` — 12px tracked capitals (`0.25em`), weight 500, in the
-  accent. Used for the hero role line, home section labels, demo and project
-  categories. Not above every heading.
-- Wordmark: `.wordmark` — the name in the serif, tracked capitals, in the
-  header and footer. Tightens below 480px so the header fits.
-- Body and UI: the system stack (`system-ui`, SF Pro, Segoe UI). Buttons,
-  nav links, and tabs use tracked capitals at 12px.
+- One family for text: Archivo (variable, self-hosted via
+  `@fontsource-variable/archivo`, weight and width axes, imported in
+  `main.tsx`). The width axis separates display from body.
+- Display headings: `.display-heading` sets Archivo at 112% width, weight
+  560, tight tracking (never below -0.04em). Size comes from `.display-hero`
+  (home), `.display-page` (page titles), or `.display-section` (section
+  headings), all `clamp()` scales with rem bounds. Tailwind: `font-display`.
+- Body and UI: Archivo at normal width. Buttons, nav links, and tabs are
+  14px, sentence case. No tracked capitals anywhere.
+- Mono: Martian Mono (variable, `@fontsource-variable/martian-mono`) at 85%
+  width, through `font-mono`. It is for figure plates, dates, and numbers in
+  the demos, not for prose or general labels.
+- Labels: `.eyebrow` is a short sentence-case line in the accent. Used for
+  the hero role and for demo and project categories. Not above every heading.
+- Wordmark: `Wordmark.tsx`, the isometric block mark beside the name.
 - Body: `.body-copy` for running text, `.apple-copy` for muted supporting
-  text. Measure capped around 55–70ch.
+  text. Measure capped around 55-70ch.
 - Headings use `text-wrap: balance`; paragraphs and list items use
-  `text-wrap: pretty`.
-- Libre Caslon Display is the only web font.
+  `text-wrap: pretty`. `font-size-adjust: from-font` keeps the fallback
+  stable while the fonts load.
 
 ## Layout
 
-- Content column: `.apple-section` — `max-w-6xl`, responsive padding.
-- Rhythm: hairline rules (`.soft-rule`, `border-t hairline`) separate
-  sections; spacing steps follow the Tailwind 4pt grid.
-- Cards: `.apple-card` (translucent, blurred) and `.apple-card-solid`
-  (opaque), both square (`--radius`) with hairline borders. Do not nest cards.
+- Content column: `.apple-section` is `max-w-6xl` with responsive padding.
+- Rhythm: sections are separated by a hairline that spans the content
+  column; spacing steps follow the Tailwind 4pt grid.
+- Cards: `.apple-card` and `.apple-card-solid` are the same solid surface
+  with a `--line` border. Do not nest cards.
+- Grids of links share borders (`.demo-grid`) instead of floating as
+  separate cards.
+- `.sheet-grid` is the drawing-sheet backdrop: fine rules that fade at the
+  edges. It sits behind figure plates and demo headers only.
+
+## Figures
+
+Isometric figures live in `frontend/src/components/anatomy/`.
+
+- `iso.ts` is the drawing kit: projection, box and cylinder solids, marks
+  on faces (`onTop`, `onLeft`, `onRight`), and `paintOrder`, which sorts
+  parts back to front so nearer solids hide the ones behind them.
+- `platformModel.ts` describes the platform as three assemblies of parts:
+  the AI chat module, the application board, and the infrastructure chassis.
+- `PlatformFigure.tsx` renders it inside a `.plate`: figure number and title
+  on top, the drawing, then a readout and the take-apart control.
+
+Rules, after the Anatomy skill:
+
+- Draw a real object whose parts are the idea. No boxes and arrows.
+- Solids, not wireframes. Every part is filled and painted in order.
+- Tone hierarchy: base parts are `lo`, structure is `mid`, the subject is
+  `hi`. Color appears only on the lit parts (`lit`, `lit-line`), in the
+  layer's own color.
+- Every line sits on a face. Words stay out of the drawing; the legend and
+  caption carry them.
+- Numbers in the readout come from the model (part counts), never typed in.
+- Motion is a transform on whole assemblies, eased out, and only under
+  `prefers-reduced-motion: no-preference`.
 
 ## Motion
 
-Mostly entrance motion, with ease-out-expo and ease-out-quart curves
-(`--ease-out-expo`, `--ease-out-quart`). The site shell and content pages use the CSS `.enter`
+Ease-out-expo and ease-out-quart curves (`--ease-out-expo`,
+`--ease-out-quart`). The site shell and content pages use the CSS `.enter`
 class (stagger with the `enterIndex()` helper). Framer Motion is reserved for
 the interactive demos and loads with them through `DemoLayout`.
 
-- Home load is one orchestrated sequence: the name rises line by line from
-  a mask (`.reveal-line`), the hero canvas unmasks (`.enter-visual`), then
-  points, centroids, and the trend line draw in.
+- Home load is one sequence: the name rises line by line from a mask
+  (`.reveal-line`), the figure plate unmasks (`.enter-visual`), and the
+  machine comes apart.
 - SVG primitives: `.draw-in` (stroke draw, needs `pathLength="1"`),
   `.grow-x`, `.pop-in`, `.drop-in`. Inside an `.on-scroll` container they
   follow a named view timeline (`--reveal`) instead of page load, and
-  `.scroll-reveal` fades HTML children in the same way. Unsupported browsers
-  get the page-load version or nothing; content is always visible without
-  animation.
-- `.flow-dash` runs three cycles only, so it needs no pause control.
-- Micro-interactions (hover, focus): ~100–200ms; CTA arrows nudge right.
-- Element entrances: 300–500ms fade + small y-offset, staggered by ≤80ms.
+  `.scroll-reveal` fades HTML children in the same way.
+- Micro-interactions (hover, focus): 100-200ms, color and background only.
 - No bounce or elastic easing.
 - Reduced motion is handled where each animation is declared, not with a
   global override: entrances only run under `prefers-reduced-motion:
   no-preference`, spinners slow down instead of stopping, and `DemoLayout`
   sets `MotionConfig reducedMotion="user"`.
-- Anything that moves indefinitely needs a pause control (see the hero canvas).
+- Anything that moves indefinitely needs a pause control.
 
 ## Components
 
-- Site header (`Navbar.tsx`) — a slate bar in both schemes (`.ink-band`
-  remaps its tokens), serif wordmark, tracked-capital links with an accent
-  rule under the current page. One `<nav>` list at every width: a native
-  popover (also slate) while collapsed, an inline row once it fits.
-- `.quiet-link` — primary CTA: square, 1px accent outline, tracked capitals;
-  fills with the accent on hover.
-- `.ghost-link` — secondary CTA: tracked capitals over a dotted sand rule.
-- `.text-link` — inline link over a dotted sand rule; the rule turns to the
-  accent on hover.
-- `.social-link`, `.icon-button` — 44px square icon controls. Icon-only
+- Site header (`Navbar.tsx`): a translucent bar in the page color with a
+  hairline beneath it once stuck. One `<nav>` list at every width: a native
+  popover while collapsed, an inline row once it fits. The current page gets
+  a filled pill, not color alone.
+- `.quiet-link`: primary button, filled with the ink.
+- `.ghost-link`: secondary button, same shape, outlined.
+- `.text-link`: inline link with a thin underline that takes the accent on
+  hover.
+- `.social-link`, `.icon-button`: 44px square icon controls. Icon-only
   controls carry a `.visually-hidden` text label.
-- `.loading-spinner` — a native indeterminate `<progress>`; add
+- `.loading-spinner`: a native indeterminate `<progress>`; add
   `.loading-spinner-sm` inside buttons.
-- `.ink-band` — always-dark slate band. It remaps the text, hairline, sand,
-  and accent tokens so anything inside it reads correctly. On the home page
-  the demos band runs full-bleed.
-- `TopoLines` — procedural contour lines behind slate bands (home demos band
-  and demo headers); they draw in on load or scroll.
-- `Ridgeline` — layered mountain silhouette at the top of the footer. Its
-  front ridge is filled with `--band-bg`, so it flows into the footer.
-- Footer — centered: wordmark, role, square social links, a dotted rule,
-  tracked-capital links.
-- `DataScienceAnimation` — the home hero canvas: live k-means with Lake,
-  Sage, and Lantern clusters and an accent trend line.
-- `CareerTimeline` — one bar from 2018 to today, colored by company (accent
-  for Caterpillar, Lake for C.H. Robinson), with a flagstick at today.
-- `PlatformStack` — isometric layer diagram with a matching list.
-- `DemoGlyph` — small SVG illustration per demo (home band, projects list,
+- `.ink-band`: always-dark panel that remaps the text, hairline, and data
+  tokens so anything inside reads correctly. Used for demo headers.
+- `.plate`, `.plate-row`: the frame around a figure.
+- `.layer-key`: toggle buttons with a color swatch, used as a figure legend.
+- Footer: wordmark and role on the left, links on the right, then a rule,
+  the copyright line, and social links.
+- `CareerTimeline`: one bar from 2018 to today, colored by company, with a
+  tick at each role change and a marker at today.
+- `DemoGlyph`: small SVG illustration per demo (home grid, projects list,
   demo headers). The demo list lives in `src/data/demos.ts`.
-- `DemoHeader` — opening slate band on every demo page: back link, category
-  label, serif title with the accent period, lede, optional actions, and the
-  demo's glyph (hidden on phones) over contour lines.
-- `DemoTabs` / `.demo-tab` — section switcher: tracked capitals over a
-  hairline; the active tab gets an accent underline. Scrolls sideways on
-  narrow screens.
-- `.demo-icon` — accent-tinted icon mark beside demo headings (never a black
-  tile). `.step-badge` — numbered steps as serif numerals on a Sage tint.
-- Demo chart conventions: data series in Lake, fitted and forecast lines in
-  the accent, positive values in Sage, negative in Red, k-means clusters
-  cycle accent, Sage, Lake, Lantern, Red. Centroids are ring markers.
-- `.metric-tile`, `.signal-strip` — dashboard widgets for the demos.
-- Icons: Material Icons (`@mui/icons-material`) only, sized 16–18px inline.
+- `DemoHeader`: opening panel on every demo page: back link, category,
+  title, lede, optional actions, and the demo's glyph (hidden on phones)
+  over the sheet grid.
+- `DemoTabs` / `.demo-tab`: section switcher over a hairline; the active
+  tab gets an accent underline. Scrolls sideways on narrow screens.
+- `.demo-icon`: accent-tinted icon mark beside demo headings. `.step-badge`:
+  numbered steps as mono numerals on a Mint tint.
+- Demo chart conventions: data series in Sky, fitted and forecast lines in
+  the accent, positive values in Mint, negative in Red, k-means clusters
+  cycle accent, Mint, Sky, Amber, Red. Centroids are ring markers.
+- `.metric-tile`, `.signal-strip`: dashboard widgets for the demos.
+- Icons: Material Icons (`@mui/icons-material`) only, sized 16-18px inline.
 
 ## UX writing
 
 - First person, plain, specific (see PRODUCT.md Voice).
-- Buttons name the action and object: "Open demo", "Email me" — never
+- Buttons name the action and object: "Open demo", "Email me", never
   "Submit", "Learn more", or "Start a conversation".
 - Sentence case for headings; no exclamation marks; no "X, not Y" slogans.

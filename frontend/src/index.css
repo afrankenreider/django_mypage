@@ -12,50 +12,50 @@
  * result from the selector-based fallback below.
  */
 :root {
-    --page-bg-light: #faf7ec;
-    --page-bg-dark: #1b2526;
-    --surface-light: rgba(255, 253, 247, 0.85);
-    --surface-dark: rgba(35, 48, 49, 0.8);
-    --surface-strong-light: #fffdf7;
-    --surface-strong-dark: #233031;
-    --text-primary-light: #2e4042;
-    --text-primary-dark: #f6f2e4;
-    --text-body-light: #3f4f4f;
-    --text-body-dark: #d9d5c6;
-    --text-secondary-light: #5c6a68;
-    --text-secondary-dark: #a9b0a8;
-    --hairline-light: rgba(46, 64, 66, 0.14);
-    --hairline-dark: rgba(246, 242, 228, 0.12);
-    --control-border-light: #7e8579;
-    --control-border-dark: #8b948c;
-    --accent-light: #8a5f0c;
-    --accent-dark: #eec07a;
-    --tile-light: rgba(255, 253, 247, 0.7);
-    --tile-dark: rgba(246, 242, 228, 0.05);
-    --hover-light: rgba(46, 64, 66, 0.06);
-    --hover-dark: rgba(246, 242, 228, 0.07);
-    --cta-hover-light: #22302f;
+    --page-bg-light: #f7f7f9;
+    --page-bg-dark: #0a0b0f;
+    --surface-light: rgba(255, 255, 255, 0.82);
+    --surface-dark: rgba(18, 20, 27, 0.8);
+    --surface-strong-light: #ffffff;
+    --surface-strong-dark: #12141b;
+    --text-primary-light: #0e1016;
+    --text-primary-dark: #f2f3f7;
+    --text-body-light: #2c303b;
+    --text-body-dark: #c9ccd6;
+    --text-secondary-light: #5a5f6d;
+    --text-secondary-dark: #9296a3;
+    --hairline-light: rgba(14, 16, 22, 0.1);
+    --hairline-dark: rgba(255, 255, 255, 0.09);
+    --control-border-light: #7b8090;
+    --control-border-dark: #6b7080;
+    --accent-light: #8a5a00;
+    --accent-dark: #f0b95e;
+    --tile-light: rgba(255, 255, 255, 0.7);
+    --tile-dark: rgba(255, 255, 255, 0.03);
+    --hover-light: rgba(14, 16, 22, 0.05);
+    --hover-dark: rgba(255, 255, 255, 0.06);
+    --cta-hover-light: #2c303b;
     --cta-hover-dark: #ffffff;
-    --signal-light: #ad5524;
-    --signal-dark: #e8965f;
+    --signal-light: #4a48d4;
+    --signal-dark: #8b93ff;
     --signal-ink-light: #ffffff;
-    --signal-ink-dark: #1b2526;
-    --signal-hover-light: #93461c;
-    --signal-hover-dark: #f0ab7d;
-    --data-teal-light: #4f6b58;
-    --data-teal-dark: #a3bfa8;
-    --data-blue-light: #4c6390;
-    --data-blue-dark: #aebde3;
-    --well-light: #f1ecdc;
-    --well-dark: #212d2e;
-    --line-light: #e2dcc8;
-    --line-dark: #344241;
-    --negative-light: #b0262f;
-    --negative-dark: #f29a9e;
-    --cedar-light: #8c5f36;
-    --cedar-dark: #d6a872;
-    --sand-line-light: #c9c5b1;
-    --sand-line-dark: #56625f;
+    --signal-ink-dark: #0a0b0f;
+    --signal-hover-light: #3836b8;
+    --signal-hover-dark: #a5abff;
+    --data-teal-light: #0f7a63;
+    --data-teal-dark: #5fd4b3;
+    --data-blue-light: #0c6ea8;
+    --data-blue-dark: #62c3f2;
+    --well-light: #eeeff3;
+    --well-dark: #0e1016;
+    --line-light: #e2e4ea;
+    --line-dark: #1f222c;
+    --negative-light: #c2253a;
+    --negative-dark: #ff8a93;
+    --cedar-light: #565d82;
+    --cedar-dark: #b3b8d6;
+    --sand-line-light: #c9ccd6;
+    --sand-line-dark: #343846;
 
     --page-bg: var(--page-bg-light);
     --surface: var(--surface-light);
@@ -80,14 +80,37 @@
     --cedar: var(--cedar-light);
     --sand-line: var(--sand-line-light);
 
-    /* Corners are square; 2px keeps edges crisp without looking sharp. */
-    --radius: 2px;
+    /* Radius scale: controls, panels, and large plates. */
+    --radius-sm: 4px;
+    --radius: 6px;
+    --radius-lg: 10px;
 
-    /* Always-dark slate band. Same in both schemes. */
-    --band-bg: #2e4042;
-    --band-text: #faf7e9;
-    --band-muted: #b8c2bd;
-    --band-line: rgba(250, 247, 233, 0.18);
+    /* Always-dark graphite panel. Same in both schemes. */
+    --band-bg: #0e1016;
+    --band-text: #f2f3f7;
+    --band-muted: #a2a6b4;
+    --band-line: rgba(255, 255, 255, 0.1);
+
+    /*
+     * Isometric figure tones: three faces per tone (top, left, right), from
+     * the base (lo) up to the subject (hi). Light values here; the scheme
+     * aware versions follow below.
+     */
+    --fig-lo-top: #dfe1e9;
+    --fig-lo-left: #cdd0db;
+    --fig-lo-right: #bcc0cd;
+    --fig-mid-top: #eeeff4;
+    --fig-mid-left: #dcdee7;
+    --fig-mid-right: #c9ccd8;
+    --fig-hi-top: #ffffff;
+    --fig-hi-left: #e9ebf1;
+    --fig-hi-right: #d6d9e3;
+    --fig-edge: #5e6474;
+    --fig-detail: #9a9fae;
+    --fig-glass: #171a23;
+
+    --font-sans: "Archivo Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "Martian Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
     /* Motion curves. */
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -211,6 +234,19 @@
         --negative: light-dark(var(--negative-light), var(--negative-dark));
         --cedar: light-dark(var(--cedar-light), var(--cedar-dark));
         --sand-line: light-dark(var(--sand-line-light), var(--sand-line-dark));
+
+        --fig-lo-top: light-dark(#dfe1e9, #1c1f29);
+        --fig-lo-left: light-dark(#cdd0db, #15171f);
+        --fig-lo-right: light-dark(#bcc0cd, #0f1117);
+        --fig-mid-top: light-dark(#eeeff4, #2b2f3c);
+        --fig-mid-left: light-dark(#dcdee7, #20232e);
+        --fig-mid-right: light-dark(#c9ccd8, #181b24);
+        --fig-hi-top: light-dark(#ffffff, #474c60);
+        --fig-hi-left: light-dark(#e9ebf1, #353a4b);
+        --fig-hi-right: light-dark(#d6d9e3, #282c3a);
+        --fig-edge: light-dark(#5e6474, #6d7388);
+        --fig-detail: light-dark(#9a9fae, #474c5e);
+        --fig-glass: light-dark(#171a23, #07080b);
     }
 }
 
@@ -255,8 +291,10 @@ body {
     min-width: 320px;
     background: var(--page-bg);
     color: var(--text-primary);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.5;
+    font-family: var(--font-sans);
+    /* Keeps the fallback the same x-height while the web font loads. */
+    font-size-adjust: from-font;
+    line-height: 1.55;
     overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -284,8 +322,8 @@ li {
 }
 
 :focus-visible {
-    outline: 2px solid var(--focus-ring, var(--text-primary));
-    outline-offset: 3px;
+    outline: 2px solid var(--focus-ring, var(--signal));
+    outline-offset: 2px;
 }
 
 /* Programmatic focus targets (route changes, skip link) need no ring. */
@@ -363,10 +401,10 @@ li {
 }
 
 .site-header-bar {
-    background: color-mix(in oklab, var(--band-bg) 96%, transparent);
+    background: color-mix(in oklab, var(--page-bg) 78%, transparent);
     border-block-end: 1px solid var(--hairline);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
     transition: border-color 200ms ease-out;
 }
 
@@ -442,11 +480,11 @@ li {
     margin-block-start: 0.5rem;
     padding: 0.5rem;
     overflow: auto;
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius);
-    background: var(--band-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface-strong);
     color: var(--text-primary);
-    box-shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.45);
     list-style: none;
 }
 
@@ -536,37 +574,35 @@ li {
 }
 
 .site-header.is-wide .site-menu a {
-    min-block-size: 2.25rem;
-    padding-inline: 0.875rem;
-    border-radius: 0;
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    min-block-size: 2rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 450;
 }
 
-/* Wordmark: the name in the display serif, tracked capitals. */
+/* Wordmark: the isometric mark and the name, set a little wide. */
 .wordmark {
-    font-family: "Libre Caslon Display", Georgia, serif;
-    font-size: 1.0625rem;
-    font-weight: 400;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-stretch: 108%;
+    letter-spacing: -0.01em;
     white-space: nowrap;
 }
 
-/* On phones the tracked capitals must leave room for the menu and toggle. */
-@media (max-width: 479px) {
-    .site-header .wordmark {
-        font-size: 0.875rem;
-        letter-spacing: 0.06em;
-    }
+.wordmark svg {
+    flex-shrink: 0;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
 }
 
 .site-header.is-wide .site-menu a[aria-current="page"] {
+    background: var(--hover);
     color: var(--text-primary);
-    box-shadow: inset 0 -2px 0 -0.5px var(--signal);
-    border-radius: 0;
+    font-weight: 500;
 }
 
 @media (forced-colors: active) {
@@ -575,8 +611,7 @@ li {
     }
 
     .site-header.is-wide .site-menu a[aria-current="page"] {
-        box-shadow: none;
-        border-block-end: 2px solid LinkText;
+        outline: 1px solid LinkText;
     }
 }
 
@@ -753,31 +788,16 @@ progress.loading-spinner-sm:indeterminate {
     }
 }
 
-/* The timeline flag lifts once in the breeze after it lands. */
-@media (prefers-reduced-motion: no-preference) {
-    .flag-wave {
-        transform-box: fill-box;
-        transform-origin: left center;
-        animation: flag-wave 1.6s var(--ease-out-quart) 1.6s 2;
-    }
-}
-
-@keyframes flag-wave {
-    40% {
-        scale: 0.82 1.06;
-    }
-}
-
 @keyframes unmask {
     from {
         opacity: 0;
-        clip-path: inset(12% 12% 12% 12% round var(--radius));
+        clip-path: inset(12% 12% 12% 12% round var(--radius-lg));
         scale: 0.97;
     }
 
     to {
         opacity: 1;
-        clip-path: inset(0 0 0 0 round var(--radius));
+        clip-path: inset(0 0 0 0 round var(--radius-lg));
         scale: 1;
     }
 }
@@ -830,39 +850,52 @@ progress.loading-spinner-sm:indeterminate {
     }
 
     /*
-     * Label: small tracked capitals in the accent color. Used for the hero
-     * role, section labels on the home page, demo categories, and dates.
-     * Not above every heading.
+     * Label: a short sentence-case line in the accent. Used for the hero
+     * role and for demo and project categories, not above every heading.
      */
     .eyebrow {
-        font-size: 0.75rem;
+        font-size: 0.875rem;
         font-weight: 500;
-        letter-spacing: 0.25em;
-        line-height: 1.6;
-        text-transform: uppercase;
+        line-height: 1.5;
         color: var(--signal);
     }
 
     /*
-     * Display headings set in Libre Caslon Display: light, slightly
-     * condensed, traditional. One weight; never let the browser fake bold.
+     * Display headings: Archivo at a wider cut and a medium weight, set
+     * tight. The width axis is what separates display from body.
      */
     .display-heading {
-        font-family: "Libre Caslon Display", Georgia, "Times New Roman", serif;
-        font-weight: 400;
-        font-synthesis: none;
+        font-family: var(--font-sans);
+        font-weight: 560;
+        font-stretch: 112%;
         color: var(--text-primary);
-        letter-spacing: 0;
-        line-height: 1.1;
+        letter-spacing: -0.028em;
+        line-height: 1.04;
     }
 
     /* Fluid display sizes. Rem bounds keep browser zoom working. */
     .display-hero {
-        font-size: clamp(2.75rem, 1rem + 6vw, 5.75rem);
+        font-size: clamp(2.5rem, 1rem + 5.2vw, 5rem);
+        letter-spacing: -0.035em;
+        line-height: 0.98;
     }
 
     .display-page {
-        font-size: clamp(2.25rem, 1.25rem + 4vw, 4.5rem);
+        font-size: clamp(2.125rem, 1.25rem + 3.2vw, 3.75rem);
+    }
+
+    /* Section headings on content pages. */
+    .display-section {
+        font-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.375rem);
+    }
+
+    /* Numbers and readouts. The narrower cut keeps long values compact. */
+    .font-mono,
+    code,
+    kbd,
+    pre {
+        font-family: var(--font-mono);
+        font-stretch: 85%;
     }
 
     .apple-copy {
@@ -879,24 +912,19 @@ progress.loading-spinner-sm:indeterminate {
         color: var(--text-primary);
     }
 
-    .apple-card {
-        @apply rounded-sm border p-6 shadow-[0_24px_70px_-56px_rgba(0,0,0,0.55)] dark:shadow-none;
-        background: var(--surface);
-        border-color: var(--hairline);
-        backdrop-filter: blur(22px) saturate(170%);
-        -webkit-backdrop-filter: blur(22px) saturate(170%);
-    }
-
+    .apple-card,
     .apple-card-solid {
-        @apply rounded-sm border p-6 shadow-[0_22px_60px_-54px_rgba(0,0,0,0.5)] dark:shadow-none;
+        @apply border p-6;
+        border-radius: var(--radius-lg);
         background: var(--surface-strong);
-        border-color: var(--hairline);
+        border-color: var(--line);
     }
 
     .metric-tile {
-        @apply rounded-sm border p-5;
+        @apply border p-5;
+        border-radius: var(--radius);
         background: var(--tile);
-        border-color: var(--hairline);
+        border-color: var(--line);
     }
 
     .signal-strip {
@@ -918,56 +946,57 @@ progress.loading-spinner-sm:indeterminate {
     }
 
     .liquid-surface {
-        background: var(--surface);
-        border: 1px solid var(--hairline);
-        backdrop-filter: blur(24px) saturate(180%);
-        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        background: var(--surface-strong);
+        border: 1px solid var(--line);
     }
 
-    /*
-     * Primary call to action: a square outlined button with tracked
-     * capitals. Fills with the accent on hover.
-     */
+    /* Primary call to action: a compact button filled with the ink. */
     .quiet-link {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.625rem;
-        min-block-size: 2.875rem;
-        padding: 0.75rem 1.375rem;
-        border: 1px solid var(--signal);
+        gap: 0.5rem;
+        min-block-size: 2.5rem;
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--text-primary);
         border-radius: var(--radius);
-        color: var(--text-primary);
-        font-size: 0.75rem;
-        font-weight: 500;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        transition: background-color 180ms ease-out, color 180ms ease-out;
+        background: var(--text-primary);
+        color: var(--page-bg);
+        font-size: 0.875rem;
+        font-weight: 550;
+        transition: background-color 150ms ease-out, border-color 150ms ease-out;
     }
 
     .quiet-link:hover {
-        background: var(--signal);
-        color: var(--signal-ink);
+        border-color: var(--cta-hover);
+        background: var(--cta-hover);
     }
 
-    /* Secondary call to action: tracked capitals over a dotted rule. */
+    /* Secondary call to action: the same shape, outlined. */
     .ghost-link {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 0.5rem;
-        min-block-size: 2.875rem;
-        padding-block: 0.5rem 0.375rem;
-        border-block-end: 2px dotted var(--sand-line);
+        min-block-size: 2.5rem;
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--control-border);
+        border-radius: var(--radius);
         color: var(--text-primary);
-        font-size: 0.75rem;
-        font-weight: 500;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        transition: border-color 150ms ease-out;
+        font-size: 0.875rem;
+        font-weight: 550;
+        transition: background-color 150ms ease-out, border-color 150ms ease-out;
     }
 
     .ghost-link:hover {
-        border-block-end-color: var(--signal);
+        border-color: var(--text-primary);
+        background: var(--hover);
+    }
+
+    @media (pointer: coarse) {
+        :is(.quiet-link, .ghost-link) {
+            min-block-size: 2.75rem;
+        }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -976,24 +1005,26 @@ progress.loading-spinner-sm:indeterminate {
         }
 
         :is(.quiet-link, .ghost-link, .text-link):hover svg {
-            translate: 0.2rem 0;
+            translate: 0.15rem 0;
         }
     }
 
-    /* Inline link: a dotted rule that turns to the accent on hover. */
+    /* Inline link: a thin underline that takes the accent on hover. */
     .text-link {
         display: inline-flex;
         align-items: center;
         gap: 0.25rem;
-        padding-block-end: 0.125rem;
-        border-block-end: 2px dotted var(--sand-line);
         color: var(--text-primary);
         font-weight: 500;
-        transition: border-color 150ms ease-out;
+        text-decoration: underline;
+        text-decoration-color: var(--control-border);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.25em;
+        transition: text-decoration-color 150ms ease-out;
     }
 
     .text-link:hover {
-        border-block-end-color: var(--signal);
+        text-decoration-color: var(--signal);
     }
 
     .signal-text {
@@ -1001,76 +1032,71 @@ progress.loading-spinner-sm:indeterminate {
     }
 
     .social-link {
-        @apply inline-flex h-11 w-11 items-center justify-center rounded-sm border transition-colors;
-        border-color: var(--control-border);
+        @apply inline-flex h-11 w-11 items-center justify-center transition-colors;
+        border-radius: var(--radius);
         color: var(--text-secondary);
     }
 
     .social-link:hover {
         background: var(--hover);
-        border-color: var(--signal);
         color: var(--text-primary);
     }
 
-    /* Frame for the home hero canvas. */
-    .hero-visual {
-        background: var(--surface-strong);
-        box-shadow:
-            0 1px 0 0 var(--hairline),
-            0 40px 80px -48px color-mix(in oklab, var(--band-bg) 60%, transparent);
+    /*
+     * Demo links on the home page: cells of one ruled grid. The 1px gap
+     * shows the grid background as the rules between cells.
+     */
+    .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--line);
     }
 
-    /* Home hero visual: unmasks from its center after the headline lands. */
-    @media (prefers-reduced-motion: no-preference) {
-        .enter-visual {
-            animation: unmask 1200ms var(--ease-out-expo) 250ms both;
+    @media (min-width: 56rem) {
+        .demo-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
         }
     }
 
-    /* Demo links on the ink-blue band. */
     .demo-tile {
         display: flex;
         flex-direction: column;
-        gap: 0.75rem;
+        gap: 1.25rem;
         block-size: 100%;
-        padding: 0.75rem 0.875rem 1rem;
-        border: 1px solid var(--band-line);
-        border-radius: var(--radius);
-        background: rgba(255, 255, 255, 0.04);
-        transition: background-color 200ms ease-out, border-color 200ms ease-out, translate 300ms var(--ease-out-quart);
+        padding: 1.25rem;
+        background: var(--page-bg);
+        transition: background-color 200ms ease-out;
     }
 
     .demo-tile:hover {
-        background: rgba(255, 255, 255, 0.08);
-        border-color: color-mix(in oklab, var(--signal) 60%, transparent);
+        background: var(--surface-strong);
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-        .demo-tile:hover {
-            translate: 0 -3px;
-        }
+    .demo-tile:focus-visible {
+        outline-offset: -2px;
     }
 
     .demo-tile-glyph {
         inline-size: 100%;
         aspect-ratio: 4 / 3;
-        border-radius: var(--radius);
-        background: rgba(255, 255, 255, 0.03);
     }
 
     /* Demo thumbnails on the projects page. */
     .project-glyph {
         aspect-ratio: 4 / 3;
         padding: 0.5rem;
-        border: 1px solid var(--hairline);
-        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
         background: var(--surface-strong);
-        transition: border-color 200ms ease-out, box-shadow 300ms ease-out;
+        transition: border-color 200ms ease-out;
     }
 
     .group:hover .project-glyph {
-        border-color: color-mix(in oklab, var(--signal) 55%, transparent);
-        box-shadow: 0 24px 50px -30px color-mix(in oklab, var(--signal) 55%, transparent);
+        border-color: var(--control-border);
     }
 
     /* Skill links pick up their category color on hover. */
@@ -1084,7 +1110,7 @@ progress.loading-spinner-sm:indeterminate {
         color: var(--text-primary);
     }
 
-    /* Demo pages: section switcher. Tracked capitals over a rule. */
+    /* Demo pages: section switcher over a rule. */
     .demo-tabs {
         display: flex;
         gap: 0.25rem;
@@ -1102,10 +1128,8 @@ progress.loading-spinner-sm:indeterminate {
         min-block-size: 3rem;
         padding-inline: 1rem;
         color: var(--text-secondary);
-        font-size: 0.75rem;
+        font-size: 0.875rem;
         font-weight: 500;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
         white-space: nowrap;
         box-shadow: inset 0 -2px 0 transparent;
         transition: color 150ms ease-out, box-shadow 200ms ease-out;
@@ -1120,28 +1144,30 @@ progress.loading-spinner-sm:indeterminate {
         box-shadow: inset 0 -2px 0 var(--signal);
     }
 
-    /* Demo pages: the large glyph in the Spruce header. */
+    /* Demo pages: the large glyph in the header panel. */
     .demo-hero-glyph {
         aspect-ratio: 4 / 3;
         padding: 0.75rem;
         border: 1px solid var(--band-line);
-        border-radius: var(--radius);
-        background: rgba(255, 255, 255, 0.04);
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.03);
     }
 
-    /* Icon marks beside demo headings: a Blaze tint, not a black tile. */
+    /* Icon marks beside demo headings: an accent tint. */
     .demo-icon.demo-icon {
         background: color-mix(in oklab, var(--signal) 13%, transparent);
         color: var(--signal);
         box-shadow: none;
     }
 
-    /* Numbered steps: serif numerals, like a scorecard. */
+    /* Numbered steps: mono numerals on a tint. */
     .step-badge.step-badge {
         background: color-mix(in oklab, var(--data-teal) 16%, transparent);
         color: var(--data-teal);
-        font-family: "Libre Caslon Display", Georgia, serif;
-        font-weight: 400;
+        font-family: var(--font-mono);
+        font-stretch: 85%;
+        font-size: 0.8125rem;
+        font-weight: 500;
         box-shadow: none;
     }
 
@@ -1151,14 +1177,15 @@ progress.loading-spinner-sm:indeterminate {
     }
 
     /*
-     * Always-dark ink-blue band. Pins its own scheme so tokens and focus
-     * rings follow, and remaps the muted and hairline tokens to the band.
+     * Always-dark graphite panel. Pins its own scheme so tokens and focus
+     * rings follow, and remaps the muted and hairline tokens to the panel.
      */
     .ink-band {
         color-scheme: dark;
         background: var(--band-bg);
         color: var(--band-text);
-        --focus-ring: var(--band-text);
+        box-shadow: inset 0 0 0 1px var(--band-line);
+        --focus-ring: var(--signal-dark);
         --text-primary: var(--band-text);
         --text-body: var(--band-text);
         --text-secondary: var(--band-muted);
@@ -1177,8 +1204,91 @@ progress.loading-spinner-sm:indeterminate {
         --line: var(--band-line);
         --negative: var(--negative-dark);
         --cedar: var(--cedar-dark);
-        --sand-line: rgba(250, 247, 233, 0.35);
+        --sand-line: rgba(255, 255, 255, 0.28);
         --surface-strong: rgba(255, 255, 255, 0.05);
+    }
+
+    /*
+     * Drawing-sheet grid: fine rules that fade toward the edges. Sits
+     * behind figures and demo headers. Decorative only.
+     */
+    .sheet-grid {
+        background-image:
+            linear-gradient(to right, var(--hairline) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
+        background-size: 2rem 2rem;
+        background-position: center;
+        mask-image: radial-gradient(ellipse 75% 75% at 50% 45%, black 30%, transparent 100%);
+    }
+
+    /*
+     * Figure plate: the frame around an isometric figure. A header row
+     * (figure number, title), the drawing, and a footer row (hint, readout).
+     */
+    .plate {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        background: var(--surface-strong);
+    }
+
+    .plate-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.25rem 1rem;
+        padding: 0.75rem 1rem;
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-stretch: 85%;
+        font-size: 0.6875rem;
+        line-height: 1.5;
+    }
+
+    .plate-row strong {
+        color: var(--text-primary);
+        font-weight: 500;
+    }
+
+    /* Layer keys under a figure: toggle buttons with a color swatch. */
+    .layer-key {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        inline-size: 100%;
+        min-block-size: 2.75rem;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        color: var(--text-secondary);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-align: start;
+        transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+    }
+
+    .layer-key:hover {
+        background: var(--hover);
+        color: var(--text-primary);
+    }
+
+    .layer-key[aria-pressed="true"] {
+        border-color: var(--line);
+        background: var(--surface-strong);
+        color: var(--text-primary);
+    }
+
+    .layer-key-swatch {
+        flex-shrink: 0;
+        inline-size: 0.625rem;
+        block-size: 0.625rem;
+        border-radius: 2px;
+        background: var(--layer);
     }
 
 }
@@ -1195,4 +1305,100 @@ progress.loading-spinner-sm:indeterminate {
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+}
+
+/*
+ * Isometric figures (src/components/anatomy). Faces are filled solids
+ * painted back to front; tones come from the --fig-* tokens. Each assembly
+ * carries its layer color in --layer and its lift in --lift.
+ */
+.fig {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+}
+
+.fig-face {
+    stroke: var(--fig-edge);
+    stroke-width: 0.5;
+    stroke-linejoin: round;
+}
+
+.fig-lo .fig-top { fill: var(--fig-lo-top); }
+.fig-lo .fig-left { fill: var(--fig-lo-left); }
+.fig-lo .fig-right { fill: var(--fig-lo-right); }
+.fig-mid .fig-top { fill: var(--fig-mid-top); }
+.fig-mid .fig-left { fill: var(--fig-mid-left); }
+.fig-mid .fig-right { fill: var(--fig-mid-right); }
+.fig-hi .fig-top { fill: var(--fig-hi-top); }
+.fig-hi .fig-left { fill: var(--fig-hi-left); }
+.fig-hi .fig-right { fill: var(--fig-hi-right); }
+
+.fig-line {
+    fill: none;
+    stroke: var(--fig-edge);
+    stroke-width: 0.5;
+    stroke-linecap: round;
+}
+
+.fig-faint {
+    fill: none;
+    stroke: var(--fig-detail);
+    stroke-width: 0.5;
+    stroke-linecap: round;
+}
+
+.fig-dot {
+    fill: var(--fig-edge);
+}
+
+.fig-glass {
+    fill: var(--fig-glass);
+    stroke: var(--fig-edge);
+    stroke-width: 0.5;
+}
+
+/* The lit parts: the one thing in each assembly drawn in its layer color. */
+.fig-lit {
+    fill: var(--layer);
+    stroke: none;
+}
+
+.fig-lit-line {
+    fill: none;
+    stroke: var(--layer);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+}
+
+.fig-shadow {
+    fill: var(--text-primary);
+    opacity: 0.07;
+}
+
+.fig-asm {
+    cursor: pointer;
+    transform: translateY(calc(var(--lift, 0) * var(--apart, 0) * -1px));
+    transition: opacity 200ms ease-out;
+}
+
+.fig[data-active] .fig-asm:not([data-on]) {
+    opacity: 0.38;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .fig-asm {
+        transition:
+            transform 1100ms var(--ease-out-expo) calc(var(--order, 0) * 70ms),
+            opacity 200ms ease-out;
+    }
+}
+
+@media (forced-colors: active) {
+    .fig-face,
+    .fig-line,
+    .fig-faint {
+        stroke: CanvasText;
+    }
 }
