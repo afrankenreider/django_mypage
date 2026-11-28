@@ -6,7 +6,7 @@ import DemoGlyph from '../components/DemoGlyph'
 import MachineFigure from '../components/anatomy/MachineFigure'
 import SocialLinks, { CONTACT_EMAIL } from '../components/SocialLinks'
 import { careerSummary } from '../data/career'
-import { demos } from '../data/demos'
+import { browserDemoCount, countWord, demos } from '../data/demos'
 import { demoFigure } from '../data/figures'
 import { enterIndex } from '../utils/motion'
 
@@ -56,7 +56,7 @@ export default function Home() {
             <div>
               <h2 className="display-heading display-section max-w-[20ch]">Demos you can run in the browser</h2>
               <p className="apple-copy mt-4 max-w-[56ch] text-lg">
-                Four of them run in TypeScript on the page. The finance dashboard pulls market data through a Django API.
+                {countWord(browserDemoCount)} of them run in TypeScript on the page. The finance dashboard pulls market data through a Django API.
               </p>
             </div>
             <Link to="/projects" className="ghost-link">

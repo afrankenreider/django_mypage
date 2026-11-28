@@ -68,4 +68,23 @@ export const demos: Demo[] = [
     runtime: 'In the browser',
     stack: ['TypeScript', 'React', 'SVG'],
   },
+  {
+    title: 'Gradient Boosting',
+    description:
+      'Add regression trees one at a time, each fit to what the last ones missed, and watch training and test error part ways.',
+    category: 'Ensemble learning',
+    link: '/projects/gradient-boosting',
+    kind: 'boosting',
+    capabilities: ['Tree-by-tree fit', 'Residual view', 'Early stopping'],
+    runtime: 'In the browser',
+    stack: ['TypeScript', 'React', 'SVG'],
+  },
 ]
+
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
+
+/** A count spelled out for the start of a sentence, so page copy follows this list. */
+export const countWord = (count: number) => WORDS[count] ?? String(count)
+
+/** Demos that compute in the page, with no API call. */
+export const browserDemoCount = demos.filter((demo) => demo.runtime === 'In the browser').length

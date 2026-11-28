@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import DemoGlyph from '../components/DemoGlyph'
 import PageHeader from '../components/PageHeader'
-import { demos } from '../data/demos'
+import { countWord, demos } from '../data/demos'
 import { demoFigure } from '../data/figures'
 
 export default function Projects() {
@@ -10,7 +10,7 @@ export default function Projects() {
     <div className="apple-page">
       <PageHeader title="Projects">
         <p>
-          Five machine learning, analytics, and data engineering demos. All but the finance dashboard run entirely in your browser; it pulls market data from a Django API.
+          {countWord(demos.length)} machine learning, analytics, and data engineering demos. All but the finance dashboard run entirely in your browser; it pulls market data from a Django API.
         </p>
       </PageHeader>
 
