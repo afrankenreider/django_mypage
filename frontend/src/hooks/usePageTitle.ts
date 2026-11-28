@@ -5,7 +5,6 @@ const SITE_NAME = 'Andrew Frankenreider'
 
 const ROUTE_TITLES: Record<string, string> = {
   '/about': 'About',
-  '/skills': 'Skills',
   '/projects': 'Projects',
   '/projects/linear-regression': 'Linear regression',
   '/projects/kmeans': 'K-means clustering',

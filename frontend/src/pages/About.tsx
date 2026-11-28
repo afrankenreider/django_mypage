@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
-import CareerTrace from '../components/CareerTrace'
+import CareerTimeline from '../components/CareerTimeline'
 import PageHeader from '../components/PageHeader'
-import { COMPANY_COLOR, rolePeriod, roles } from '../data/career'
+import { careerSummary } from '../data/career'
 
 const education = [
   {
@@ -16,8 +16,12 @@ const education = [
   },
 ]
 
-/** Roles newest first, keeping their index into `roles` for the period. */
-const ledger = roles.map((role, index) => ({ role, index })).reverse()
+const tools = [
+  { area: 'Languages', items: 'Python, SQL, R, JavaScript, TypeScript' },
+  { area: 'Web', items: 'Django, FastAPI, React, HTML, CSS' },
+  { area: 'Data', items: 'Airflow, dbt, Snowflake, PostgreSQL, Power BI' },
+  { area: 'Infrastructure', items: 'Azure, Docker, Kubernetes, Linux, Git, Jenkins' },
+]
 
 interface EntryProps {
   period: string
@@ -63,29 +67,28 @@ export default function About() {
       </section>
 
       <section className="frame-section">
-        <div className="apple-section pt-14 sm:pt-20">
-          <CareerTrace />
+        <div className="apple-section py-14 sm:py-20">
+          <div className="grid gap-x-16 gap-y-3 lg:grid-cols-12">
+            <h2 className="display-heading text-2xl lg:col-span-4">Experience</h2>
+            <p className="apple-copy lg:col-span-8">{careerSummary()}.</p>
+          </div>
+          <div className="mt-10 sm:mt-12">
+            <CareerTimeline detailed />
+          </div>
         </div>
       </section>
 
       <section className="frame-section">
         <div className="apple-section grid gap-x-16 gap-y-8 py-14 sm:py-20 lg:grid-cols-12">
-          <h2 className="display-heading text-2xl lg:col-span-4">Experience</h2>
-          <ol className="border-t hairline lg:col-span-8">
-            {ledger.map(({ role, index }) => (
-              <Entry key={role.start} period={rolePeriod(index)} title={role.title}>
-                <p className="mt-1 inline-flex items-center gap-2 text-sm text-muted">
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-0.5 w-3"
-                    style={{ background: COMPANY_COLOR[role.company] }}
-                  />
-                  {role.company}
-                </p>
-                <p className="body-copy mt-3 max-w-[60ch]">{role.summary}</p>
-              </Entry>
+          <h2 className="display-heading text-2xl lg:col-span-4">Tools</h2>
+          <dl className="spec lg:col-span-8">
+            {tools.map((tool) => (
+              <div key={tool.area}>
+                <dt>{tool.area}</dt>
+                <dd>{tool.items}</dd>
+              </div>
             ))}
-          </ol>
+          </dl>
         </div>
       </section>
 
