@@ -1,18 +1,8 @@
-import { box, cylinder, onLeft, onRight, onTop, type Mark, type Part } from './iso'
+import { box, cylinder, onLeft, onRight, onTop, range, type Assembly, type Mark, type Part } from './iso'
 
 export type LayerId = 'display' | 'board' | 'chassis'
 
-export interface Layer {
-  id: LayerId
-  title: string
-  /** CSS color for the layer's lit parts and its callout. */
-  color: string
-  /** How far the assembly rises when the machine is taken apart. */
-  lift: number
-  parts: Part[]
-}
-
-const range = (count: number) => Array.from({ length: count }, (_, index) => index)
+export type Layer = Assembly<LayerId>
 
 /** The base chassis everything else is mounted in. */
 function chassis(): Part[] {
@@ -292,5 +282,3 @@ export const machineLayers: Layer[] = [
     parts: chassis(),
   },
 ]
-
-export const machinePartCount = machineLayers.reduce((total, layer) => total + layer.parts.length, 0)

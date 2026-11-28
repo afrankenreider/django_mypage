@@ -36,6 +36,20 @@ export interface Part extends Bounds {
 
 export type Point = [number, number]
 
+/**
+ * One assembly of an exploded figure: a set of parts that lifts together
+ * and carries one color for its lit marks and callout.
+ */
+export interface Assembly<Id extends string = string> {
+  id: Id
+  title: string
+  /** CSS color for the assembly's lit parts and its callout. */
+  color: string
+  /** How far the assembly rises when the figure is taken apart. */
+  lift: number
+  parts: Part[]
+}
+
 const COS = Math.cos(Math.PI / 6)
 const SIN = 0.5
 /** A circle on the floor projects to an ellipse with these radii. */
@@ -43,6 +57,9 @@ const ELLIPSE_X = Math.SQRT2 * COS
 const ELLIPSE_Y = Math.SQRT2 * SIN
 
 const round = (value: number) => Math.round(value * 100) / 100
+
+/** [0, 1, ..., count - 1], for laying out repeated parts and marks. */
+export const range = (count: number) => Array.from({ length: count }, (_, index) => index)
 
 /** World point to screen point. Larger x + y is nearer the viewer. */
 export const project = (x: number, y: number, z: number): Point => [
