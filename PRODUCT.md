@@ -61,8 +61,9 @@ read like it was written by the person it describes.
 2. One drawing sheet: zinc neutrals, one signal-orange accent, Funnel
    Display and Funnel Sans with Geist Mono annotations, hairline rails and
    ruled grids, small radii. The imagery is technical drawing: an isometric
-   figure of a real system, demo glyphs, and the career trace. No stock
-   photography and no decoration that is not a part of something.
+   machine in the hero (a visual, not a diagram of any real system), demo
+   glyphs, and the career timeline. No stock photography and nothing that
+   does not earn its place.
 3. Every sentence must survive the question "would Andrew actually say this?"
 
 ## Accessibility & Inclusion

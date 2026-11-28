@@ -7,8 +7,7 @@ impeccable design skill (`.github/skills/impeccable`) alongside PRODUCT.md.
 
 The whole site is one drawing sheet. Two hairline rails run the full height
 of the page, every section boundary is a rule with a small registration
-cross where it meets each rail, and figures carry a number, callouts, and a
-title block. The references are Linear, Meridian, Scalar, and Gradient Labs
+cross where it meets each rail, and figures carry a number and callouts. The references are Linear, Meridian, Scalar, and Gradient Labs
 for the restraint, and the Anatomy agent skill (`wheresryan22/anatomy`) for
 the imagery. Take the feel, never the brand.
 
@@ -16,14 +15,14 @@ the imagery. Take the feel, never the brand.
   in dark. Both are first-class, and the site follows the OS until the
   header toggle pins one.
 - **Signal orange** is the one accent: the hero marker, the current role in
-  the career trace, the AI chat layer, focus rings, and fitted lines in the
-  demos.
+  the current role in the career timeline, the lit display module in the
+  hero figure, focus rings, and fitted lines in the demos.
 - **Mint, Sky, Amber, Red** live only inside data visuals and figures.
 - Structure comes from 1px rules and shared-border grids (`gap: 1px` over a
   hairline background), not shadows or floating cards. Radii are small:
   4px, 6px, 10px.
 - No stock photography. The isometric figure, the demo glyphs, and the
-  career trace are the imagery.
+  career timeline are the imagery.
 
 ## Color
 
@@ -46,9 +45,9 @@ from one table, so values change in pairs.
 | `--signal` | Signal | `#c2410c` | `#ff7a3d` | The accent |
 | `--signal-ink` | | `#ffffff` | `#08080a` | Text on an accent fill |
 | `--signal-hover` | | `#9a3412` | `#ff9a66` | Accent fill hover |
-| `--data-teal` | Mint | `#0f7a63` | `#5fd4b3` | Application layer, positive values |
-| `--data-blue` | Sky | `#0c6ea8` | `#62c3f2` | Infrastructure, C.H. Robinson |
-| `--accent` | Amber | `#8a5a00` | `#f0b95e` | Small markers, the Data skill group |
+| `--data-teal` | Mint | `#0f7a63` | `#5fd4b3` | Logic board, positive values |
+| `--data-blue` | Sky | `#0c6ea8` | `#62c3f2` | Chassis, C.H. Robinson |
+| `--accent` | Amber | `#8a5a00` | `#f0b95e` | Small markers in the demos |
 | `--negative` | Red | `#c2253a` | `#ff8a93` | Negative values and errors |
 | `--band-bg` | Panel | `#0c0c0e` | same | Always-dark panel (`.ink-band`) |
 | `--fig-*` | | | | Face tones for the isometric figure |
@@ -69,8 +68,8 @@ Rules:
 - The accent marks things: a dot, a rule, a step, a lit part. It never fills
   a large area, and body text never uses it. The primary button is ink.
 - Data colors encode meaning and map the same way everywhere: Caterpillar
-  and the AI chat layer are Signal, C.H. Robinson and infrastructure are
-  Sky, the application is Mint.
+  is Signal and C.H. Robinson is Sky. In the hero figure the display module
+  is Signal, the logic board Mint, and the chassis Sky.
 - Hairlines are decoration. Anything that marks a control's edge uses
   `--control-border`.
 - The names `--data-teal`, `--data-blue`, `--accent`, `--cedar`,
@@ -98,13 +97,12 @@ Three self-hosted variable families, imported in `main.tsx`:
 - **Funnel Sans** (`--font-sans`) for body and UI. Same design family as
   the display face, so the pair reads as one voice at two sizes.
 - **Geist Mono** (`--font-mono`) for annotations only, through `.annot`:
-  figure numbers, periods, part counts, title block values, spec table keys.
-  Never for prose or headings.
+  figure numbers, periods, part counts, timeline years and lengths, spec
+  table keys. Never for prose or headings.
 
 Other rules:
 
-- Sentence case everywhere. The only uppercase is the key row of the title
-  block, which is a drawing convention.
+- Sentence case everywhere, with no uppercase labels.
 - `.body-copy` for running text, `.apple-copy` for muted supporting text.
   Measure 55-65ch.
 - Headings use `text-wrap: balance`; paragraphs use `text-wrap: pretty`.
@@ -122,10 +120,12 @@ Other rules:
   rail. Every page is a stack of these; do not add other dividers between
   sections.
 - `.frame-bleed` pulls a block out to the rails (negative `--pad`), for
-  shared-border grids, the anatomy sheet, and the demo header.
+  shared-border grids, the hero sheet, and the demo header.
 - Grids of cells share borders: a `gap: 1px` grid over a `--hairline`
-  background with `--page-bg` cells (`.bento`, `.role-grid`, the skills
-  matrix, the title block).
+  background with `--page-bg` cells (`.bento`).
+- Home is the hero sheet, the demo bento, the career timeline, and the
+  contact block. About holds background, experience, tools, and education;
+  there is no separate skills page (`/skills` redirects to `/about`).
 - Inner pages open with `PageHeader`: title left, lede right on its
   baseline, then the first frame rule.
 
@@ -135,11 +135,15 @@ Isometric figures live in `frontend/src/components/anatomy/`.
 
 - `iso.ts` is the drawing kit: projection, box and cylinder solids, marks on
   faces, and `paintOrder`, which sorts parts back to front.
-- `platformModel.ts` describes the platform as three assemblies of parts:
-  the AI chat module, the application board, and the infrastructure chassis.
-- `PlatformFigure.tsx` is the whole anatomy sheet: the drawing on a sheet
-  grid, callouts, the layer index (lettered A, B, C) with the take-apart
-  control, and the title block (`.title-block`) along the bottom.
+- `machineModel.ts` describes a generic machine as three assemblies of
+  parts: a display module, a logic board, and a chassis. It is a decorative
+  drawing, not a diagram of any real system, so its names and captions stay
+  neutral and never point at work projects.
+- `MachineFigure.tsx` renders it as the right half of the home hero
+  (`.hero-sheet` / `.hero-canvas`): a caption with the figure number and
+  part count, the drawing on a sheet grid, callouts, and one
+  Assemble/Explode toggle (`.fig-toggle`). Hovering an assembly isolates
+  it.
 
 Rules, after the Anatomy skill:
 
@@ -149,9 +153,8 @@ Rules, after the Anatomy skill:
 - Callouts are a leader inside each assembly (so it moves with the lift)
   and an HTML label positioned in the same coordinates. They show only
   when the figure is apart and the viewport is at least 40rem wide.
-- Numbers in the index and title block come from the model, never typed in.
-  The title block records only facts: no invented revision or dates.
-- Figure numbering is site-wide: Fig. 1 is the platform; Fig. 2 to 5 are
+- Part counts come from the model, never typed in.
+- Figure numbering is site-wide: Fig. 1 is the hero machine; Fig. 2 to 5 are
   the demos, in `demos.ts` order, on the home bento, project plates, and
   demo headers.
 
@@ -162,11 +165,12 @@ Content pages use the CSS `.enter` class staggered with `enterIndex()`.
 Framer Motion is reserved for the demos and loads with them through
 `DemoLayout`.
 
-- Home load: the name rises line by line (`.reveal-line`), the anatomy sheet
+- Home load: the name rises line by line (`.reveal-line`), the hero figure
   fades up (`.enter-visual`), and the machine comes apart with callouts
   following each assembly.
-- The career trace wipes in left to right (`.trace-wipe`, a clip-path), so
-  it draws in the direction time runs.
+- Career timeline bars grow from their start date (`.grow-x`, a scale on a
+  view timeline) as the section scrolls in, oldest role first, so they draw
+  in the direction time runs.
 - Hover: 150-250ms, color, background, and small translates only. The
   contact address draws its underline from the left.
 - No bounce or elastic easing.
@@ -184,25 +188,25 @@ Framer Motion is reserved for the demos and loads with them through
   hover), `.social-link` and `.icon-button` (44px icon controls with a
   `.visually-hidden` label).
 - `PageHeader`: title and lede for inner pages.
-- `CareerTrace`: the career as a stepped chart. Time runs left to right,
-  each step up is a change in scope (`level` in `src/data/career.ts`),
-  color marks the company. Under it, a `.role-grid` of buttons carries the
-  same facts for keyboard and screen reader users; `showDetail` adds the
-  selected role's summary in a live region.
+- `CareerTimeline`: the career as a Gantt-style list, newest role first.
+  Each row is the period, the title and company, and a track where a bar
+  spans the role's dates on a shared year scale; the length sits beside
+  the bar. Company color comes from `src/data/career.ts`, and the current
+  role ends in a ring at a dashed "now" rule. `detailed` adds each role's
+  summary (About). Below 64rem the track drops under the role text. The
+  track is `aria-hidden`; the text carries every fact.
 - `.bento` and `.demo-tile`: the home demo grid, four cells with alternating
   widths, each a glyph on a `.dot-grid` with its figure number.
 - Project plates (`Projects.tsx`): a `.project-visual` with `.crop-marks`
   and the sheet grid beside a `.spec` table (Runs, Stack, Try), alternating
   sides. The data comes from `src/data/demos.ts`.
 - `.spec`: a ruled definition list, mono keys and sans values. Used on
-  project plates, demo headers, and the footer colophon.
-- `.skill-cell`: one tool in the skills matrix; takes its category color on
-  hover via `--chip-color`.
+  project plates, demo headers, and the Tools list on About.
 - `DemoHeader`: back link, title, lede, a `.spec` with category and runtime,
   optional actions, and the demo's plate (hidden on phones).
 - `DemoTabs` / `.demo-tabs`: a segmented control for demo sections.
-- Footer: wordmark, role, and social links; a pages column; a colophon
-  `.spec`; then a closing rule with the copyright and email.
+- Footer: wordmark and role beside a row of page links, then a closing rule
+  with the copyright, email, and social links.
 - Icons: Material Icons (`@mui/icons-material`) only.
 
 ## UX writing

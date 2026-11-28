@@ -7,7 +7,7 @@ API, with interactive machine learning demos backed by real Python models.
 
 ## Features
 
-- **Home, About, Skills** - background, story, and tooling.
+- **Home, About** - background, career timeline, and tooling.
 - **Projects** - filterable portfolio of work.
 - **Interactive demos** - k-means clustering, linear regression, a neural
   network visualizer, and a stock dashboard with model-based price
