@@ -14,18 +14,16 @@ interface DemoHeaderProps {
 }
 
 /**
- * Shared opening for every demo page: a graphite panel with the demo's
- * category, its title and lede, and a large version of its glyph over a
- * drawing-sheet grid.
+ * Shared opening for every demo page, drawn like its plate on the projects
+ * page: the title and lede beside the demo's figure, with a spec line for
+ * where it runs.
  */
 export default function DemoHeader({ kind, lede, actions }: DemoHeaderProps) {
-  const demo = demos.find((item) => item.kind === kind)
-  const title = demo?.title ?? ''
+  const index = demos.findIndex((item) => item.kind === kind)
+  const demo = demos[index]
 
   return (
-    <header className="ink-band enter relative isolate mb-8 overflow-hidden rounded-xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
-      <div aria-hidden="true" className="sheet-grid pointer-events-none absolute inset-0 -z-10" />
-
+    <header className="frame-bleed mb-8 border-b hairline px-[var(--pad)] pb-10 sm:pb-12">
       <Link to="/projects" className="text-link group text-sm">
         <ArrowBackIcon
           aria-hidden="true"
@@ -35,32 +33,39 @@ export default function DemoHeader({ kind, lede, actions }: DemoHeaderProps) {
         All projects
       </Link>
 
-      <div className="mt-8 grid items-end gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:gap-12">
-        <div>
-          {demo && (
-            <p className="eyebrow enter" style={enterIndex(1)}>
-              {demo.category}
-            </p>
-          )}
-          <h1 className="display-heading display-page mt-3">
+      <div className="mt-8 grid items-end gap-x-14 gap-y-8 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <h1 className="display-heading display-page">
             <span className="reveal-line">
-              <span style={enterIndex(1)}>
-                {title}
-              </span>
+              <span style={enterIndex(1)}>{demo?.title}</span>
             </span>
           </h1>
-          <p className="enter mt-5 max-w-[56ch] text-lg text-[var(--band-muted)]" style={enterIndex(3)}>
+          <p className="apple-copy enter mt-5 max-w-[56ch] text-lg" style={enterIndex(3)}>
             {lede}
           </p>
+          {demo && (
+            <dl className="spec enter mt-8 max-w-xl" style={enterIndex(4)}>
+              <div>
+                <dt>Category</dt>
+                <dd>{demo.category}</dd>
+              </div>
+              <div>
+                <dt>Runs</dt>
+                <dd>{demo.runtime}</dd>
+              </div>
+            </dl>
+          )}
           {actions && (
-            <div className="enter mt-7 flex flex-wrap items-center gap-3" style={enterIndex(4)}>
+            <div className="enter mt-7 flex flex-wrap items-center gap-3" style={enterIndex(5)}>
               {actions}
             </div>
           )}
         </div>
 
-        <div className="demo-hero-glyph enter-visual mx-auto w-full max-w-[18rem] max-sm:hidden lg:max-w-none">
-          <DemoGlyph kind={kind} className="h-full w-full" />
+        <div className="project-visual crop-marks enter-visual max-sm:hidden lg:col-span-5" aria-hidden="true">
+          <span className="sheet-grid absolute inset-0 -z-10" />
+          <span className="annot absolute left-4 top-3.5">Fig. {index + 2}</span>
+          <DemoGlyph kind={kind} className="max-h-[16rem]" />
         </div>
       </div>
     </header>

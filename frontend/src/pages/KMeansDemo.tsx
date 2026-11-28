@@ -446,7 +446,7 @@ export default function KMeansDemo() {
             {/* Ambient analytics backdrop */}
             <div className="absolute inset-0 studio-grid opacity-50" />
 
-            <div className="apple-section max-w-7xl relative z-10">
+            <div className="apple-section relative z-10">
                 <DemoHeader
 
                   kind="kmeans"
