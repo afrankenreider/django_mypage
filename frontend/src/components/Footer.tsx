@@ -6,6 +6,7 @@ const footerLinks = [
   { name: 'Projects', path: '/projects' },
   { name: 'About', path: '/about' },
   { name: 'Weekly media', path: '/weekly-media' },
+  { name: "How it's built", path: '/how-its-built' },
 ]
 
 const footerLink = 'inline-flex min-h-11 items-center text-sm text-body transition-colors hover:text-ink sm:min-h-9'

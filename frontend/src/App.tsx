@@ -9,6 +9,7 @@ import Home from './pages/Home'
 const About = lazy(() => import('./pages/About'))
 const Projects = lazy(() => import('./pages/Projects'))
 const WeeklyMedia = lazy(() => import('./pages/WeeklyMedia'))
+const HowItsBuilt = lazy(() => import('./pages/HowItsBuilt'))
 
 // Lazy load heavy demo pages with interactive charts
 const DemoLayout = lazy(() => import('./components/DemoLayout'))
@@ -26,6 +27,7 @@ function App() {
         <Route path="skills" element={<Navigate to="/about" replace />} />
         <Route path="projects" element={<Projects />} />
         <Route path="weekly-media" element={<WeeklyMedia />} />
+        <Route path="how-its-built" element={<HowItsBuilt />} />
         <Route element={<DemoLayout />}>
           <Route path="projects/linear-regression" element={<LinearRegressionDemo />} />
           <Route path="projects/kmeans" element={<KMeansDemo />} />

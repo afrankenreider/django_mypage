@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import CareerTimeline from '../components/CareerTimeline'
 import PageHeader from '../components/PageHeader'
 import { careerSummary } from '../data/career'
@@ -60,7 +61,11 @@ export default function About() {
               I started at C.H. Robinson in 2018 as a data analyst. I spent about three years on dashboards and automation bots, then moved to data science, where I built a pricing API for intermodal quotes and ran ETL pipelines in Airflow. I joined Caterpillar in 2023 as a data scientist and built Earthmoving Mission Control, which put the division's reports, web apps, and models in one place. I started managing the analytics team in 2024 and moved into my current role in 2026.
             </p>
             <p>
-              I work mostly in Python, SQL, R, JavaScript, and TypeScript. The rest of this site is my work history and some side projects, including a few machine learning demos you can run in the browser.
+              I work mostly in Python, SQL, R, JavaScript, and TypeScript. The rest of this site is my work history and some side projects, including a few machine learning demos you can run in the browser. I also wrote up{' '}
+              <Link to="/how-its-built" className="text-link">
+                how this site is built
+              </Link>
+              .
             </p>
           </div>
         </div>
