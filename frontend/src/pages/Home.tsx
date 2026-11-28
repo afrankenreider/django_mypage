@@ -1,56 +1,51 @@
 import { Link } from 'react-router-dom'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import NorthEastIcon from '@mui/icons-material/NorthEast'
-import CareerTrace from '../components/CareerTrace'
+import CareerTimeline from '../components/CareerTimeline'
 import DemoGlyph from '../components/DemoGlyph'
-import PlatformFigure from '../components/anatomy/PlatformFigure'
+import MachineFigure from '../components/anatomy/MachineFigure'
 import SocialLinks, { CONTACT_EMAIL } from '../components/SocialLinks'
+import { careerSummary } from '../data/career'
 import { demos } from '../data/demos'
 import { enterIndex } from '../utils/motion'
 
 export default function Home() {
   return (
     <div className="apple-page">
-      <section className="apple-section pb-16 pt-14 sm:pb-20 sm:pt-20 lg:pt-24">
-        <p className="annot enter inline-flex items-center gap-2.5" style={enterIndex(0)}>
-          <span aria-hidden="true" className="h-1.5 w-1.5 bg-signal" />
-          Senior Manager, Digital Architecture / Caterpillar
-        </p>
-        <h1 className="display-heading display-hero mt-6 sm:mt-8">
-          <span className="reveal-line">
-            <span style={enterIndex(1)}>Andrew</span>
-          </span>
-          <span className="reveal-line">
-            <span style={enterIndex(2)}>Frankenreider</span>
-          </span>
-        </h1>
-
-        <div className="mt-10 grid items-end gap-x-16 gap-y-8 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_auto]">
-          <p className="body-copy enter max-w-[54ch] text-lg sm:text-xl" style={enterIndex(4)}>
-            I manage the team that builds Caterpillar's analytics platform for global finance: the web application, the AI chat built into it, and the Azure infrastructure it runs on.
-          </p>
-          <div className="enter flex flex-wrap items-center gap-3" style={enterIndex(5)}>
-            <Link to="/projects" className="quiet-link">
-              View projects
-              <ArrowForwardIcon aria-hidden="true" sx={{ fontSize: 16 }} />
-            </Link>
-            <Link to="/about" className="ghost-link">
-              About me
-            </Link>
-            <SocialLinks className="ml-1" />
+      <section className="apple-section">
+        <div className="hero-sheet frame-bleed">
+          <div className="hero-copy">
+            <p className="annot enter inline-flex items-center gap-2.5" style={enterIndex(0)}>
+              <span aria-hidden="true" className="h-1.5 w-1.5 bg-signal" />
+              Senior Manager, Digital Architecture / Caterpillar
+            </p>
+            <h1 className="display-heading display-hero mt-6 sm:mt-8">
+              <span className="reveal-line">
+                <span style={enterIndex(1)}>Andrew</span>
+              </span>
+              <span className="reveal-line">
+                <span style={enterIndex(2)}>Frankenreider</span>
+              </span>
+            </h1>
+            <p className="body-copy enter mt-8 max-w-[46ch] text-lg sm:mt-10 sm:text-xl" style={enterIndex(4)}>
+              I lead the team that builds Caterpillar's analytics platform for global finance. I've worked in data and analytics since 2018.
+            </p>
+            <div className="enter mt-8 flex flex-wrap items-center gap-3 sm:mt-10" style={enterIndex(5)}>
+              <Link to="/projects" className="quiet-link">
+                View projects
+                <ArrowForwardIcon aria-hidden="true" sx={{ fontSize: 16 }} />
+              </Link>
+              <Link to="/about" className="ghost-link">
+                About me
+              </Link>
+              <SocialLinks className="ml-1" />
+            </div>
           </div>
-        </div>
-      </section>
 
-      <section className="frame-section">
-        <div className="apple-section enter-visual">
-          <PlatformFigure />
-        </div>
-      </section>
-
-      <section className="frame-section">
-        <div className="apple-section py-16 sm:py-24">
-          <CareerTrace showDetail />
+          <div className="hero-canvas enter-visual">
+            <div aria-hidden="true" className="sheet-grid absolute inset-0 -z-10" />
+            <MachineFigure />
+          </div>
         </div>
       </section>
 
@@ -89,6 +84,20 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="frame-section">
+        <div className="apple-section py-16 sm:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+            <h2 className="display-heading display-section max-w-[18ch]">{careerSummary()}</h2>
+            <Link to="/about" className="ghost-link">
+              Full history
+            </Link>
+          </div>
+          <div className="mt-12 sm:mt-14">
+            <CareerTimeline />
+          </div>
         </div>
       </section>
 
