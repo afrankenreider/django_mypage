@@ -8,6 +8,7 @@ import ExplodedFigure from '../components/anatomy/ExplodedFigure'
 import PaintOrderFigure from '../components/anatomy/PaintOrderFigure'
 import { machineLayers } from '../components/anatomy/machineModel'
 import { stackAssemblies } from '../components/anatomy/stackModel'
+import { figures } from '../data/figures'
 import { buildLayers, commands, endpoints, pipeline, type LayerKey } from '../data/siteBuild'
 
 const partsIn = (assemblies: { parts: unknown[] }[]) =>
@@ -18,7 +19,7 @@ const calledEndpoints = endpoints.filter((endpoint) => endpoint.usedBy).length
 const fonts = [
   { family: 'Funnel Display', className: 'font-display', role: 'Headings', sample: 'Models you can run' },
   { family: 'Funnel Sans', className: 'font-sans', role: 'Body and UI', sample: 'Fit a line to a dataset' },
-  { family: 'Geist Mono', className: 'font-mono', role: 'Annotations only', sample: 'Fig. 6 / 2018 to now' },
+  { family: 'Geist Mono', className: 'font-mono', role: 'Annotations only', sample: 'Fig. 1 / 2018 to now' },
 ]
 
 /** A section with its heading in the left four columns and the content beside it. */
@@ -54,7 +55,7 @@ export default function HowItsBuilt() {
             <div className="build-canvas">
               <div aria-hidden="true" className="sheet-grid absolute inset-0 -z-10" />
               <ExplodedFigure
-                number={6}
+                number={figures.stack}
                 assemblies={stackAssemblies}
                 label="Isometric drawing of this site in three assemblies: the browser on top, the Django application in the middle, and the Heroku dyno at the base."
                 active={active}
@@ -67,7 +68,7 @@ export default function HowItsBuilt() {
                 Three layers
               </h2>
               <p className="apple-copy mt-3 max-w-[48ch]">
-                Fig. 6 draws the site as one object. Every part stands for something real, and the counts come from the same lists this page reads. Point at a layer, or pin one, to isolate it.
+                Fig. {figures.stack} draws the site as one object. Every part stands for something real, and the counts come from the same lists this page reads. Point at a layer, or pin one, to isolate it.
               </p>
               <ol className="mt-8 border-t hairline">
                 {buildLayers.map((layer) => {
@@ -171,7 +172,7 @@ export default function HowItsBuilt() {
                 None of the figures are image files. A small kit in iso.ts projects boxes and cylinders from world coordinates onto the screen and shades each face by the direction it points. It then sorts the parts so nearer ones paint over the ones behind them.
               </p>
               <p>
-                Fig. 9 steps through that order for the display module in the home page figure. The method follows the Anatomy agent skill.
+                Fig. {figures.paintOrder} steps through that order for the display module in the home page figure. The method follows the Anatomy agent skill.
               </p>
             </div>
             <dl className="spec mt-8">
@@ -188,7 +189,7 @@ export default function HowItsBuilt() {
                 <dd>{partsIn(machineLayers)} parts</dd>
               </div>
               <div>
-                <dt>Fig. 6</dt>
+                <dt>Fig. {figures.stack}</dt>
                 <dd>{partsIn(stackAssemblies)} parts</dd>
               </div>
             </dl>

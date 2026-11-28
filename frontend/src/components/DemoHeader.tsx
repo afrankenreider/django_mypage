@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import DemoGlyph, { type DemoKind } from './DemoGlyph'
 import { demos } from '../data/demos'
+import { demoFigure } from '../data/figures'
 import { enterIndex } from '../utils/motion'
 
 interface DemoHeaderProps {
@@ -64,7 +65,7 @@ export default function DemoHeader({ kind, lede, actions }: DemoHeaderProps) {
 
         <div className="project-visual crop-marks enter-visual max-sm:hidden lg:col-span-5" aria-hidden="true">
           <span className="sheet-grid absolute inset-0 -z-10" />
-          <span className="annot absolute left-4 top-3.5">Fig. {index + 2}</span>
+          <span className="annot absolute left-4 top-3.5">Fig. {demoFigure(index)}</span>
           <DemoGlyph kind={kind} className="max-h-[16rem]" />
         </div>
       </div>

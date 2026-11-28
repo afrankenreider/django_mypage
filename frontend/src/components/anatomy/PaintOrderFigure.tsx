@@ -4,6 +4,7 @@ import PauseIcon from '@mui/icons-material/Pause'
 import { boundsOf, facesOf, paintOrder } from './iso'
 import { Solid } from './ExplodedFigure'
 import { machineLayers } from './machineModel'
+import { figures } from '../../data/figures'
 
 const STEP_MS = 420
 
@@ -12,7 +13,7 @@ const ordered = paintOrder(display.parts)
 const view = boundsOf([{ parts: display.parts, lift: 0 }], 8)
 
 /**
- * Fig. 9: the painter's order. The display module from Fig. 1, painted one
+ * The painter's order figure. The display module from Fig. 1, painted one
  * part at a time in the order paintOrder returns. Parts not yet painted
  * show as an outline of their top face; the newest part is outlined in
  * the accent.
@@ -47,7 +48,7 @@ export default function PaintOrderFigure() {
     <figure className="plate">
       <figcaption className="plate-row border-b hairline">
         <span>
-          <strong>Fig. 9</strong> / Painter's order, {display.title.toLowerCase()} from Fig. 1
+          <strong>Fig. {figures.paintOrder}</strong> / Painter's order, {display.title.toLowerCase()} from Fig. 1
         </span>
         <span>
           Part {step} of {ordered.length}

@@ -7,6 +7,7 @@ import MachineFigure from '../components/anatomy/MachineFigure'
 import SocialLinks, { CONTACT_EMAIL } from '../components/SocialLinks'
 import { careerSummary } from '../data/career'
 import { demos } from '../data/demos'
+import { demoFigure } from '../data/figures'
 import { enterIndex } from '../utils/motion'
 
 export default function Home() {
@@ -53,9 +54,9 @@ export default function Home() {
         <div className="apple-section pt-16 sm:pt-24">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
             <div>
-              <h2 className="display-heading display-section max-w-[20ch]">Models you can run in the browser</h2>
+              <h2 className="display-heading display-section max-w-[20ch]">Demos you can run in the browser</h2>
               <p className="apple-copy mt-4 max-w-[56ch] text-lg">
-                Three of them do the math in TypeScript on the page. The finance dashboard pulls market data through a Django API.
+                Four of them run in TypeScript on the page. The finance dashboard pulls market data through a Django API.
               </p>
             </div>
             <Link to="/projects" className="ghost-link">
@@ -67,7 +68,7 @@ export default function Home() {
             {demos.map((demo, index) => (
               <li key={demo.link}>
                 <Link to={demo.link} className="demo-tile group">
-                  <span className="annot">Fig. {index + 2}</span>
+                  <span className="annot">Fig. {demoFigure(index)}</span>
                   <span className="demo-tile-visual dot-grid" aria-hidden="true">
                     <DemoGlyph kind={demo.kind} />
                   </span>

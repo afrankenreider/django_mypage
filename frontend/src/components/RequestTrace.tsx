@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { figures } from '../data/figures'
 import { buildLayers, requestTrace, type LayerKey } from '../data/siteBuild'
 
 const laneIndex: Record<LayerKey, number> = { browser: 0, django: 1, platform: 2 }
@@ -11,7 +12,7 @@ const layerOf = Object.fromEntries(buildLayers.map((layer) => [layer.id, layer])
 const laneCenter = (lane: number) => `${(lane * 2 + 1) * (100 / 6)}%`
 
 /**
- * Fig. 7: a page load as a path through the three layers. Each step is a
+ * The request trace figure: a page load as a path through the three layers. Each step is a
  * row; the track on the left drops a dot in the lane that handles it, and
  * one stepped line joins the dots in order. The track is decorative, and
  * every row names its layer in text.
@@ -21,7 +22,7 @@ export default function RequestTrace() {
     <figure>
       <figcaption className="annot flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <span>
-          <span className="text-ink">Fig. 7</span> / One page load, {requestTrace.length} steps
+          <span className="text-ink">Fig. {figures.trace}</span> / One page load, {requestTrace.length} steps
         </span>
         <span className="flex flex-wrap gap-x-4 gap-y-1">
           {buildLayers.map((layer) => (

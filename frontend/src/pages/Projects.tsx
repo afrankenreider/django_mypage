@@ -3,13 +3,14 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import DemoGlyph from '../components/DemoGlyph'
 import PageHeader from '../components/PageHeader'
 import { demos } from '../data/demos'
+import { demoFigure } from '../data/figures'
 
 export default function Projects() {
   return (
     <div className="apple-page">
       <PageHeader title="Projects">
         <p>
-          Four machine learning and analytics demos. The first three run entirely in your browser. The finance dashboard pulls market data from a Django API.
+          Five machine learning, analytics, and data engineering demos. All but the finance dashboard run entirely in your browser; it pulls market data from a Django API.
         </p>
       </PageHeader>
 
@@ -25,7 +26,7 @@ export default function Projects() {
                 className={`project-visual crop-marks group lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}
               >
                 <span aria-hidden="true" className="sheet-grid absolute inset-0 -z-10" />
-                <span className="annot absolute left-4 top-3.5">Fig. {index + 2}</span>
+                <span className="annot absolute left-4 top-3.5">Fig. {demoFigure(index)}</span>
                 <span className="annot absolute right-4 top-3.5">{demo.category}</span>
                 <DemoGlyph kind={demo.kind} className="max-h-[17rem] max-w-[80%] transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none" />
               </Link>
