@@ -13,7 +13,7 @@ export default function Layout() {
   usePageTracking()
 
   return (
-    <div className="flex min-h-dvh flex-col bg-page text-ink">
+    <div className="site-frame flex min-h-dvh flex-col bg-page text-ink">
       <a href="#main" className="skip-link visually-hidden">
         Skip to main content
       </a>
