@@ -230,6 +230,19 @@ Framer Motion is reserved for the demos and loads with them through
   Sky, up for retry Amber, failed and upstream failed Red, and waiting and
   skipped are hollow in the control border color. Every state is also
   named in text on the node, so color is never the only cue.
+- Gradient boosting demo (`GradientBoostingDemo.tsx`): the algorithm is in
+  `src/utils/gradientBoosting.ts` and matches scikit-learn's
+  GradientBoostingRegressor with squared error to floating-point rounding;
+  datasets are in `src/data/boostingDatasets.ts` and the charts in
+  `components/boosting/`. The charts draw at their real pixel width
+  (`useElementWidth`), so tick labels stay legible on phones.
+- Chart series colors: Sky for data (points, residuals, training error),
+  Signal for the model (the fit, the newest tree, the best stopping point),
+  and ink for a second neutral series (test error). Mint is not used as a
+  chart series: it fails the chroma floor in light mode and reads as gray.
+  Lines with two or more series carry a legend and labels at the line ends.
+- Page copy that counts demos uses `countWord` and `browserDemoCount` from
+  `demos.ts`, so it follows the list.
 - Footer: wordmark and role beside a row of page links, then a closing rule
   with the copyright, email, and social links.
 - Icons: Material Icons (`@mui/icons-material`) only.
