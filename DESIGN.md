@@ -126,6 +126,12 @@ Other rules:
 - Home is the hero sheet, the demo bento, the career timeline, and the
   contact block. About holds background, experience, tools, and education;
   there is no separate skills page (`/skills` redirects to `/about`).
+- How it's built (`/how-its-built`, `HowItsBuilt.tsx`) opens with Fig. 6
+  on a sticky drawing grid beside the layer ledger (`.build-sheet`), then
+  the request trace, the token sheet and type specimens, the painter's
+  order figure, the API list, the deploy pipeline, and a note on agents.
+  Its facts live in `src/data/siteBuild.ts`; keep that file in step with
+  `App.tsx`, `base_app/urls.py`, the Procfile, and CI.
 - Inner pages open with `PageHeader`: title left, lede right on its
   baseline, then the first frame rule.
 
@@ -139,11 +145,19 @@ Isometric figures live in `frontend/src/components/anatomy/`.
   parts: a display module, a logic board, and a chassis. It is a decorative
   drawing, not a diagram of any real system, so its names and captions stay
   neutral and never point at work projects.
-- `MachineFigure.tsx` renders it as the right half of the home hero
-  (`.hero-sheet` / `.hero-canvas`): a caption with the figure number and
-  part count, the drawing on a sheet grid, callouts, and one
-  Assemble/Explode toggle (`.fig-toggle`). Hovering an assembly isolates
-  it.
+- `ExplodedFigure.tsx` renders any stack of assemblies (`Assembly` in
+  `iso.ts`): a caption with the figure number and part count, the drawing,
+  callouts, and one Assemble/Explode toggle (`.fig-toggle`). Hovering an
+  assembly isolates it; a parent can drive the isolation through `active`
+  and `onActiveChange`.
+- `MachineFigure.tsx` uses it for the right half of the home hero
+  (`.hero-sheet` / `.hero-canvas`).
+- `stackModel.ts` is the exception to the neutral rule: it draws this site
+  (browser, Django, Heroku), and its repeated parts are sized from
+  `src/data/siteBuild.ts`, one per route, endpoint, forecast model, and
+  worker. It is still a drawing of this site only, never of work systems.
+- `PaintOrderFigure.tsx` steps through `paintOrder` for the hero's display
+  module, with unpainted parts as dashed outlines.
 
 Rules, after the Anatomy skill:
 
@@ -156,7 +170,8 @@ Rules, after the Anatomy skill:
 - Part counts come from the model, never typed in.
 - Figure numbering is site-wide: Fig. 1 is the hero machine; Fig. 2 to 5 are
   the demos, in `demos.ts` order, on the home bento, project plates, and
-  demo headers.
+  demo headers. Fig. 6 to 9 are on How it's built: the site stack, the
+  request trace, the token sheet, and the painter's order.
 
 ## Motion
 
