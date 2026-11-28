@@ -11,9 +11,8 @@ const MENU_ID = 'site-menu'
 
 const navItems = [
   { name: 'Home', path: '/' },
-  { name: 'About', path: '/about' },
-  { name: 'Skills', path: '/skills' },
   { name: 'Projects', path: '/projects' },
+  { name: 'About', path: '/about' },
   { name: 'Media', path: '/weekly-media' },
 ]
 

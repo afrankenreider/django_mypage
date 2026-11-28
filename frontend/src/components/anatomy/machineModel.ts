@@ -1,12 +1,11 @@
 import { box, cylinder, onLeft, onRight, onTop, type Mark, type Part } from './iso'
 
-export type LayerId = 'chat' | 'app' | 'infra'
+export type LayerId = 'display' | 'board' | 'chassis'
 
 export interface Layer {
   id: LayerId
   title: string
-  description: string
-  /** CSS color for the layer's lit parts and its legend swatch. */
+  /** CSS color for the layer's lit parts and its callout. */
   color: string
   /** How far the assembly rises when the machine is taken apart. */
   lift: number
@@ -15,8 +14,8 @@ export interface Layer {
 
 const range = (count: number) => Array.from({ length: count }, (_, index) => index)
 
-/** Azure infrastructure: the chassis everything else is mounted in. */
-function infrastructure(): Part[] {
+/** The base chassis everything else is mounted in. */
+function chassis(): Part[] {
   const deck = onTop(10)
   const feet = [
     [6, 6],
@@ -123,11 +122,11 @@ function infrastructure(): Part[] {
   return [...feet, plate, ...posts, ...rails, power, fan, ...sleds, network, backplane, busBar, controller, ...cells]
 }
 
-/** The application: a board carrying the backend and the frontend. */
-function application(): Part[] {
+/** The logic board: two processors, memory, and the parts around them. */
+function board(): Part[] {
   const surface = onTop(37)
 
-  const board = box(2, 2, 34, 196, 136, 3, 'mid', [
+  const pcb = box(2, 2, 34, 196, 136, 3, 'mid', [
     surface.rect(5, 5, 190, 130, 'faint'),
     ...[6, 194].flatMap((x) => [6, 134].map((y) => surface.circle(x, y, 1.6))),
     // The bus between the two processors.
@@ -216,7 +215,7 @@ function application(): Part[] {
   ]
 
   return [
-    board,
+    pcb,
     ...processor(30),
     ...processor(110),
     ...memory,
@@ -228,8 +227,8 @@ function application(): Part[] {
   ]
 }
 
-/** The AI chat: a screen with a conversation on it, and the harness beside it. */
-function chat(): Part[] {
+/** The display module: a screen, with a heat sink and connector beside it. */
+function display(): Part[] {
   const deck = onTop(55)
   const glass = onTop(59)
 
@@ -240,7 +239,7 @@ function chat(): Part[] {
     deck.line(92, 90, 99, 90, 'faint'),
   ])
 
-  // The conversation: questions in the edge tone, answers in the layer color.
+  // Lines of output on the screen: dim rows in the edge tone, lit rows in the layer color.
   const conversation: Mark[] = [
     glass.line(54, 27, 76, 27, 'line'),
     glass.line(26, 34, 62, 34, 'lit-line'),
@@ -269,32 +268,29 @@ function chat(): Part[] {
   return [carrier, screen, sink, ...fins, connector]
 }
 
-/** The platform, from the top of the machine down. */
-export const platformLayers: Layer[] = [
+/** The machine, from the top down. */
+export const machineLayers: Layer[] = [
   {
-    id: 'chat',
-    title: 'AI chat',
-    description: 'The chat interface built into the platform, and the harness that runs it.',
+    id: 'display',
+    title: 'Display module',
     color: 'var(--signal)',
     lift: 118,
-    parts: chat(),
+    parts: display(),
   },
   {
-    id: 'app',
-    title: 'Application',
-    description: 'Backend and frontend code for the platform itself.',
+    id: 'board',
+    title: 'Logic board',
     color: 'var(--data-teal)',
     lift: 62,
-    parts: application(),
+    parts: board(),
   },
   {
-    id: 'infra',
-    title: 'Azure infrastructure',
-    description: 'All of the cloud infrastructure the platform is hosted on.',
+    id: 'chassis',
+    title: 'Chassis',
     color: 'var(--data-blue)',
     lift: 0,
-    parts: infrastructure(),
+    parts: chassis(),
   },
 ]
 
-export const platformPartCount = platformLayers.reduce((total, layer) => total + layer.parts.length, 0)
+export const machinePartCount = machineLayers.reduce((total, layer) => total + layer.parts.length, 0)

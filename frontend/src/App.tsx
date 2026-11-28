@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Navigate, Routes, Route } from 'react-router-dom'
 import { lazy } from 'react'
 import Layout from './components/Layout'
 
@@ -7,7 +7,6 @@ import Home from './pages/Home'
 
 // Lazy load other pages to reduce initial bundle size
 const About = lazy(() => import('./pages/About'))
-const Skills = lazy(() => import('./pages/Skills'))
 const Projects = lazy(() => import('./pages/Projects'))
 const WeeklyMedia = lazy(() => import('./pages/WeeklyMedia'))
 
@@ -24,7 +23,7 @@ function App() {
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
-        <Route path="skills" element={<Skills />} />
+        <Route path="skills" element={<Navigate to="/about" replace />} />
         <Route path="projects" element={<Projects />} />
         <Route path="weekly-media" element={<WeeklyMedia />} />
         <Route element={<DemoLayout />}>

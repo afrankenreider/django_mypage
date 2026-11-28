@@ -5,8 +5,6 @@ export interface Role {
   company: Company
   /** Start month, as `YYYY-MM`. The next role's start is this role's end. */
   start: string
-  /** Scope of the role, from 0 (individual contributor) up. Drives the trace height. */
-  level: number
   summary: string
 }
 
@@ -21,14 +19,12 @@ export const roles: Role[] = [
     title: 'Data Analyst',
     company: 'C.H. Robinson',
     start: '2018-06',
-    level: 0,
     summary: 'Reporting and analysis.',
   },
   {
     title: 'Senior Data Analyst',
     company: 'C.H. Robinson',
     start: '2021-04',
-    level: 1,
     summary:
       'Built dashboards for leadership covering volume, revenue, market trends, and yield, and bots that automated parts of operations and business development.',
   },
@@ -36,7 +32,6 @@ export const roles: Role[] = [
     title: 'Data Scientist',
     company: 'C.H. Robinson',
     start: '2021-10',
-    level: 2,
     summary:
       'Built a real-time pricing API for intermodal quotes on Kubernetes, plus the Django front end that handled quote requests. Ran ETL pipelines in Airflow, Snowflake, and PostgreSQL.',
   },
@@ -44,7 +39,6 @@ export const roles: Role[] = [
     title: 'Data Scientist',
     company: 'Caterpillar',
     start: '2023-04',
-    level: 2,
     summary:
       "Built Earthmoving Mission Control, one place for the division's 100+ Power BI reports, web apps, ML models, and access management. Django, Celery, Redis, Docker, Azure.",
   },
@@ -52,7 +46,6 @@ export const roles: Role[] = [
     title: 'Manager, Analytics',
     company: 'Caterpillar',
     start: '2024-05',
-    level: 3,
     summary:
       'Managed a team building ML models, Power BI reports, web apps, and automation for accounting, finance, and S&OP.',
   },
@@ -60,7 +53,6 @@ export const roles: Role[] = [
     title: 'Senior Manager, Digital Architecture',
     company: 'Caterpillar',
     start: '2026-08',
-    level: 4,
     summary:
       'Lead the team building an enterprise analytics platform for global finance: the application code, the AI chat interface and its harness, and the Azure infrastructure it runs on.',
   },
@@ -93,4 +85,11 @@ export const formatSpan = (months: number): string => {
   const years = Math.floor(months / 12)
   const rest = months % 12
   return [years && `${years} yr`, rest && `${rest} mo`].filter(Boolean).join(' ') || '1 mo'
+}
+
+/** "8 years, 2 companies, 6 roles", counted from the data. */
+export const careerSummary = (now = new Date()): string => {
+  const years = Math.floor((monthsNow(now) - toMonths(roles[0].start)) / 12)
+  const companies = new Set(roles.map((role) => role.company)).size
+  return `${years} years, ${companies} companies, ${roles.length} roles`
 }

@@ -1233,127 +1233,216 @@ progress.loading-spinner-sm:indeterminate {
     }
 
     /*
-     * The anatomy sheet on the home page: the drawing on the left, the
-     * layer index on the right, and a title block along the bottom.
+     * Home hero: one sheet split in two. The copy on the left, the figure
+     * on a drawing grid on the right. Stacked below 64rem.
      */
-    .anatomy-sheet {
+    .hero-sheet {
         display: grid;
-        border-block-end: 1px solid var(--hairline);
     }
 
-    @media (min-width: 64rem) {
-        .anatomy-sheet {
-            grid-template-columns: minmax(0, 1fr) 21rem;
-        }
-    }
-
-    .anatomy-canvas {
-        position: relative;
-        isolation: isolate;
-        padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2rem);
-    }
-
-    .anatomy-index {
+    .hero-copy {
         display: flex;
         flex-direction: column;
+        justify-content: center;
+        padding: clamp(3rem, 8vw, 6rem) var(--pad) clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .hero-canvas {
+        position: relative;
+        isolation: isolate;
+        padding: 1.25rem var(--pad);
         border-block-start: 1px solid var(--hairline);
     }
 
     @media (min-width: 64rem) {
-        .anatomy-index {
+        .hero-sheet {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+            min-block-size: min(46rem, calc(100svh - 4rem));
+        }
+
+        /* The name shares the row with the figure, so it steps down a size. */
+        .hero-sheet .display-hero {
+            font-size: clamp(3rem, 1rem + 4.2vw, 4.75rem);
+        }
+
+        .hero-canvas {
+            padding: 1.5rem 1.75rem;
             border-block-start: 0;
             border-inline-start: 1px solid var(--hairline);
         }
     }
 
-    /* Layer index: one toggle per assembly, with its key letter. */
-    .layer-key {
-        display: grid;
-        grid-template-columns: 1.75rem minmax(0, 1fr) auto;
-        align-items: baseline;
-        gap: 0.25rem 0.75rem;
-        inline-size: 100%;
-        padding: 1.125rem var(--pad, 1.25rem);
-        border-block-end: 1px solid var(--hairline);
-        color: var(--text-secondary);
-        text-align: start;
-        transition: background-color 150ms ease-out, color 150ms ease-out;
-    }
-
-    @media (min-width: 64rem) {
-        .layer-key {
-            padding-inline: 1.5rem;
-        }
-    }
-
-    .layer-key:hover {
-        background: var(--hover);
-        color: var(--text-primary);
-    }
-
-    .layer-key[aria-pressed="true"] {
-        background: color-mix(in oklab, var(--layer) 9%, transparent);
-        color: var(--text-primary);
-    }
-
-    .layer-key:focus-visible {
-        outline-offset: -2px;
-    }
-
-    .layer-key-letter {
-        display: inline-grid;
-        place-items: center;
-        inline-size: 1.375rem;
-        block-size: 1.375rem;
-        border: 1px solid var(--layer);
-        border-radius: var(--radius-sm);
-        color: var(--layer);
-        font-family: var(--font-mono);
-        font-size: 0.6875rem;
-        font-weight: 500;
-        line-height: 1;
-    }
-
-    .layer-key[aria-pressed="true"] .layer-key-letter {
-        background: var(--layer);
-        color: var(--page-bg);
-    }
-
-    /*
-     * Title block: the ruled table in the corner of an engineering drawing.
-     * Keys are the one place labels go uppercase, because drawings do.
-     */
-    .title-block {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-        gap: 1px;
-        background: var(--hairline);
-    }
-
-    .title-block > div {
-        padding: 0.75rem var(--pad, 1rem);
+    /* Assemble / explode: a small mono control in the corner of the figure. */
+    .fig-toggle {
+        min-block-size: 2.75rem;
+        padding-inline: 0.875rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
         background: var(--page-bg);
+        color: var(--text-primary);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        transition: border-color 150ms ease-out, background-color 150ms ease-out;
+    }
+
+    .fig-toggle:hover {
+        border-color: var(--control-border);
+        background: var(--hover);
     }
 
     @media (min-width: 40rem) {
-        .title-block > div {
-            padding-inline: 1.25rem;
+        .fig-toggle {
+            min-block-size: 2.25rem;
         }
     }
 
-    .title-block dt {
-        color: var(--text-secondary);
-        font-family: var(--font-mono);
-        font-size: 0.625rem;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
+    /*
+     * Career timeline: one row per role on a shared year scale. The track
+     * column draws a rule at each year with a background sized to one
+     * year, so the grid runs unbroken from row to row.
+     */
+    .career {
+        --track-pad: 1.25rem;
     }
 
-    .title-block dd {
-        margin-block-start: 0.125rem;
-        color: var(--text-primary);
+    .career-head,
+    .career-row {
+        display: grid;
+        gap: 0.25rem 2rem;
+    }
+
+    @media (min-width: 64rem) {
+        .career-head,
+        .career-row {
+            grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 1.35fr);
+        }
+
+        .career-scale,
+        .career-track {
+            grid-column: 3;
+        }
+    }
+
+    .career-scale {
+        position: relative;
+        block-size: 1.75rem;
+    }
+
+    .career-scale span {
+        position: absolute;
+        inset-block-end: 0.5rem;
+        padding-inline-start: 0.375rem;
+        color: var(--text-secondary);
         font-family: var(--font-mono);
-        font-size: 0.8125rem;
+        font-size: 0.6875rem;
+        line-height: 1;
+    }
+
+    /* On phones, label every other year so the scale stays legible. */
+    @media (max-width: 39.99rem) {
+        .career-scale span:nth-child(even) {
+            visibility: hidden;
+        }
+    }
+
+    .career-scale span::before {
+        content: "";
+        position: absolute;
+        inset-block: -0.25rem -0.5rem;
+        inset-inline-start: 0;
+        inline-size: 1px;
+        background: var(--control-border);
+    }
+
+    .career-row {
+        padding-block: var(--track-pad);
+        border-block-start: 1px solid var(--hairline);
+        transition: background-color 150ms ease-out;
+    }
+
+    .career-row:last-child {
+        border-block-end: 1px solid var(--hairline);
+    }
+
+    .career-row:hover {
+        background: var(--hover);
+    }
+
+    .career-period {
+        padding-block-start: 0.1875rem;
+    }
+
+    .career-track {
+        position: relative;
+        block-size: 1.5rem;
+        margin-block-start: 0.75rem;
+        background-image: linear-gradient(to right, var(--hairline) 1px, transparent 1px);
+        background-size: calc(100% / var(--years)) 100%;
+    }
+
+    /* The current month, as a signal rule through every row. */
+    .career-track::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: var(--now);
+        inline-size: 1px;
+        background: repeating-linear-gradient(to bottom, var(--signal) 0 3px, transparent 3px 6px);
+    }
+
+    @media (min-width: 64rem) {
+        .career-track {
+            block-size: auto;
+            margin-block: calc(var(--track-pad) * -1);
+        }
+    }
+
+    .career-bar {
+        position: absolute;
+        inset-block-start: 0.5rem;
+        block-size: 0.5rem;
+        min-inline-size: 3px;
+        border-radius: 1px;
+        background: var(--co);
+    }
+
+    @media (min-width: 64rem) {
+        .career-bar {
+            inset-block-start: calc(var(--track-pad) + 0.4rem);
+        }
+    }
+
+    /* A ring at the end of the current role: it is still running. */
+    .career-bar[data-current]::after {
+        content: "";
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-end: -0.3125rem;
+        inline-size: 0.625rem;
+        block-size: 0.625rem;
+        translate: 0 -50%;
+        border: 2px solid var(--co);
+        border-radius: 999px;
+        background: var(--page-bg);
+    }
+
+    .career-length {
+        position: absolute;
+        inset-block-start: 0.25rem;
+        padding-inline: 0.625rem;
+        font-size: 0.6875rem;
+        line-height: 1rem;
+        white-space: nowrap;
+    }
+
+    @media (min-width: 64rem) {
+        .career-length {
+            inset-block-start: calc(var(--track-pad) + 0.15rem);
+        }
+    }
+
+    .career-row:hover .career-length {
+        color: var(--text-primary);
     }
 
     /* Figure callouts: HTML labels at the end of each SVG leader line. */
@@ -1460,110 +1549,6 @@ progress.loading-spinner-sm:indeterminate {
     }
 
     /*
-     * Career trace: the stepped chart. Steps rise with the scope of the
-     * role; color marks the company.
-     */
-    .trace {
-        display: block;
-        inline-size: 100%;
-        block-size: auto;
-        overflow: visible;
-    }
-
-    .trace-grid {
-        stroke: var(--hairline);
-        stroke-width: 1;
-        vector-effect: non-scaling-stroke;
-    }
-
-
-    .trace-area {
-        opacity: 0.05;
-        transition: opacity 200ms ease-out;
-    }
-
-    .trace-step {
-        cursor: pointer;
-    }
-
-    .trace-step rect.hit {
-        fill: transparent;
-    }
-
-    .trace-step .seg {
-        stroke-width: 2;
-        vector-effect: non-scaling-stroke;
-        transition: stroke-width 200ms ease-out, opacity 200ms ease-out;
-    }
-
-    .trace-step .band {
-        opacity: 0;
-        transition: opacity 200ms ease-out;
-    }
-
-    .trace-step[data-on] .band {
-        opacity: 0.12;
-    }
-
-    .trace-step[data-on] .seg {
-        stroke-width: 4;
-    }
-
-    .trace[data-active] .trace-step:not([data-on]) .seg {
-        opacity: 0.45;
-    }
-
-
-    @media (prefers-reduced-motion: no-preference) {
-        /* Time runs left to right, so the chart draws in that way. */
-        .trace-wipe {
-            animation: wipe 1600ms var(--ease-out-quart) both 200ms;
-        }
-    }
-
-    /* Role selector under the trace: one cell per role, in time order. */
-    .role-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1px;
-        background: var(--hairline);
-    }
-
-    @media (min-width: 48rem) {
-        .role-grid {
-            grid-template-columns: repeat(6, minmax(0, 1fr));
-        }
-    }
-
-    .role-cell {
-        display: flex;
-        flex-direction: column;
-        gap: 0.375rem;
-        block-size: 100%;
-        inline-size: 100%;
-        padding: 1rem 1rem 1.125rem;
-        background: var(--page-bg);
-        color: var(--text-secondary);
-        text-align: start;
-        transition: background-color 150ms ease-out, color 150ms ease-out;
-    }
-
-    .role-cell:hover {
-        background: var(--hover);
-        color: var(--text-primary);
-    }
-
-    .role-cell[aria-pressed="true"] {
-        background: var(--surface-strong);
-        color: var(--text-primary);
-        box-shadow: inset 0 2px 0 var(--co);
-    }
-
-    .role-cell:focus-visible {
-        outline-offset: -2px;
-    }
-
-    /*
      * Spec table: a definition list ruled like a data sheet. Keys in mono,
      * values in the body face.
      */
@@ -1630,55 +1615,6 @@ progress.loading-spinner-sm:indeterminate {
         border-radius: var(--radius-sm);
         color: var(--text-body);
         font-size: 0.8125rem;
-    }
-
-    /* One tool in the skills matrix; the arrow and a rule take the category color on hover. */
-    .skill-cell {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        min-block-size: 3.5rem;
-        padding-inline: 1rem;
-        color: var(--text-primary);
-        font-size: 0.9375rem;
-        transition: background-color 150ms ease-out, box-shadow 150ms ease-out;
-    }
-
-    .skill-cell svg {
-        color: var(--text-muted);
-        transition: color 150ms ease-out, translate 200ms var(--ease-out-expo);
-    }
-
-    .skill-cell:hover {
-        background: var(--hover);
-        box-shadow: inset 0 -2px 0 var(--chip-color, var(--signal));
-    }
-
-    .skill-cell:hover svg {
-        color: var(--chip-color, var(--signal));
-        translate: 2px -2px;
-    }
-
-    .skill-cell:focus-visible {
-        outline-offset: -2px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .skill-cell svg {
-            transition: none;
-        }
-    }
-
-    /* Skill links pick up their category color on hover. */
-    .skill-chip {
-        transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
-    }
-
-    .skill-chip:hover {
-        border-color: var(--chip-color, var(--text-primary));
-        background: color-mix(in oklab, var(--chip-color, var(--text-primary)) 12%, transparent);
-        color: var(--text-primary);
     }
 
     /* Demo pages: section switcher, a segmented control on a well. */
