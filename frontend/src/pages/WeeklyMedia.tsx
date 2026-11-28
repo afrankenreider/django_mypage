@@ -251,7 +251,7 @@ export default function WeeklyMedia() {
                                     type="button"
                                     aria-pressed={isSelected}
                                     onClick={() => setSelectedType(type.value)}
-                                    className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${
+                                    className={`min-h-11 rounded-md border px-4 text-sm font-medium transition-colors ${
                                         isSelected
                                             ? 'border-transparent bg-ink text-page'
                                             : 'border-control text-body hover:bg-[var(--hover)] hover:text-ink'

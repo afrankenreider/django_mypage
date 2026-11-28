@@ -52,23 +52,20 @@ export default {
                     `color-mix(in oklab, var(${token}) calc(<alpha-value> * 100%), transparent)`,
                 ]),
             ),
-            /*
-             * Square corners: every rounded-* step resolves to the 2px
-             * radius token. rounded-full stays round for dots and markers.
-             */
+            /* Radius scale from the tokens: controls, panels, plates. */
             borderRadius: {
-                sm: 'var(--radius)',
+                sm: 'var(--radius-sm)',
                 DEFAULT: 'var(--radius)',
                 md: 'var(--radius)',
                 lg: 'var(--radius)',
-                xl: 'var(--radius)',
-                '2xl': 'var(--radius)',
-                '3xl': 'var(--radius)',
+                xl: 'var(--radius-lg)',
+                '2xl': 'var(--radius-lg)',
+                '3xl': 'var(--radius-lg)',
             },
             fontFamily: {
-                sans: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-                display: ['"Libre Caslon Display"', 'Georgia', '"Times New Roman"', 'serif'],
-                mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+                sans: ['var(--font-sans)'],
+                display: ['var(--font-sans)'],
+                mono: ['var(--font-mono)'],
             },
         },
     },

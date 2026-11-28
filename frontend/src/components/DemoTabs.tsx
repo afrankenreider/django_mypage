@@ -13,8 +13,8 @@ interface DemoTabsProps<Id extends string> {
 }
 
 /**
- * Section switcher for the demo pages. A row of toggle buttons on a sunken
- * track; the active one is filled with Blaze. Scrolls sideways on narrow
+ * Section switcher for the demo pages. A row of toggle buttons over a rule;
+ * the active one gets an accent underline. Scrolls sideways on narrow
  * screens instead of wrapping.
  */
 export default function DemoTabs<Id extends string>({ sections, active, onChange }: DemoTabsProps<Id>) {

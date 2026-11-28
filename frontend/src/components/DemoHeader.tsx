@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import DemoGlyph, { type DemoKind } from './DemoGlyph'
-import TopoLines from './TopoLines'
 import { demos } from '../data/demos'
 import { enterIndex } from '../utils/motion'
 
@@ -15,17 +14,17 @@ interface DemoHeaderProps {
 }
 
 /**
- * Shared opening for every demo page: a Spruce band with the demo's
- * category, a serif title, its lede, and a large version of its glyph over
- * faint contour lines.
+ * Shared opening for every demo page: a graphite panel with the demo's
+ * category, its title and lede, and a large version of its glyph over a
+ * drawing-sheet grid.
  */
 export default function DemoHeader({ kind, lede, actions }: DemoHeaderProps) {
   const demo = demos.find((item) => item.kind === kind)
   const title = demo?.title ?? ''
 
   return (
-    <header className="ink-band enter relative isolate mb-8 overflow-hidden rounded-sm px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
-      <TopoLines className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-70" />
+    <header className="ink-band enter relative isolate mb-8 overflow-hidden rounded-xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+      <div aria-hidden="true" className="sheet-grid pointer-events-none absolute inset-0 -z-10" />
 
       <Link to="/projects" className="text-link group text-sm">
         <ArrowBackIcon
@@ -39,7 +38,7 @@ export default function DemoHeader({ kind, lede, actions }: DemoHeaderProps) {
       <div className="mt-8 grid items-end gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:gap-12">
         <div>
           {demo && (
-            <p className="enter text-sm font-medium text-cedar" style={enterIndex(1)}>
+            <p className="eyebrow enter" style={enterIndex(1)}>
               {demo.category}
             </p>
           )}
@@ -47,7 +46,6 @@ export default function DemoHeader({ kind, lede, actions }: DemoHeaderProps) {
             <span className="reveal-line">
               <span style={enterIndex(1)}>
                 {title}
-                <span className="signal-text">.</span>
               </span>
             </span>
           </h1>

@@ -11,8 +11,8 @@ interface ThemeContextType {
 const STORAGE_KEY = 'color-scheme'
 const SYSTEM_SCHEME = 'light dark'
 const DARK_QUERY = '(prefers-color-scheme: dark)'
-/** Browser UI color: the slate header bar, the same in both schemes. */
-const BROWSER_UI_COLOR: Record<Theme, string> = { light: '#2e4042', dark: '#2e4042' }
+/** Browser UI color: the page background of each scheme. */
+const BROWSER_UI_COLOR: Record<Theme, string> = { light: '#f7f7f9', dark: '#0a0b0f' }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 

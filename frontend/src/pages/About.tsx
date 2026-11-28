@@ -65,7 +65,7 @@ export default function About() {
         <header className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start lg:gap-12">
           <div className="enter">
             <h1 className="display-heading display-page">
-              About me<span className="signal-text">.</span>
+              About me
             </h1>
             <p className="apple-copy mt-6 max-w-md text-lg">
               Senior Manager, Digital Architecture at Caterpillar
@@ -89,25 +89,25 @@ export default function About() {
         <div className="enter mt-16 grid gap-14 sm:mt-20 lg:grid-cols-2" style={enterIndex(3)}>
           <section>
             <div className="flex items-end justify-between gap-4 border-b hairline pb-4">
-              <h2 className="text-2xl font-semibold tracking-tight">Experience</h2>
-              <p className="text-sm text-muted">2018 to now</p>
+              <h2 className="display-heading text-2xl">Experience</h2>
+              <p className="font-mono text-xs text-muted">2018 to now</p>
             </div>
             <ol className="divide-y divide-[var(--hairline)]">
               {timeline.map((item) => (
                 <li key={`${item.title}-${item.period}`} className="grid gap-2 py-6 sm:grid-cols-[1fr_auto] sm:gap-6">
                   <div>
-                    <h3 className="font-semibold tracking-tight">{item.title}</h3>
+                    <h3 className="font-semibold">{item.title}</h3>
                     <p className="apple-copy mt-1 inline-flex items-center gap-2 text-sm">
                       <span
                         aria-hidden="true"
-                        className="inline-block h-2 w-2 rounded-full"
+                        className="inline-block h-2 w-2 rounded-[2px]"
                         style={{ background: COMPANY_COLOR[item.company] }}
                       />
                       {item.company}
                     </p>
                     <p className="body-copy mt-3 text-sm">{item.summary}</p>
                   </div>
-                  <p className="text-sm tabular-nums text-muted sm:text-right">{item.period}</p>
+                  <p className="font-mono text-xs text-muted sm:pt-1 sm:text-right">{item.period}</p>
                 </li>
               ))}
             </ol>
@@ -115,16 +115,16 @@ export default function About() {
 
           <section>
             <div className="border-b hairline pb-4">
-              <h2 className="text-2xl font-semibold tracking-tight">Education</h2>
+              <h2 className="display-heading text-2xl">Education</h2>
             </div>
             <ol className="divide-y divide-[var(--hairline)]">
               {education.map((item) => (
                 <li key={item.degree} className="grid gap-2 py-6 sm:grid-cols-[1fr_auto] sm:gap-6">
                   <div>
-                    <h3 className="font-semibold tracking-tight">{item.degree}</h3>
+                    <h3 className="font-semibold">{item.degree}</h3>
                     <p className="apple-copy mt-1 text-sm">{item.school}</p>
                   </div>
-                  <p className="text-sm tabular-nums text-muted sm:text-right">{item.period}</p>
+                  <p className="font-mono text-xs text-muted sm:pt-1 sm:text-right">{item.period}</p>
                 </li>
               ))}
             </ol>

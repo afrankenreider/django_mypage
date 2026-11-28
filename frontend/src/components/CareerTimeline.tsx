@@ -64,7 +64,7 @@ export default function CareerTimeline({ className = '', style }: CareerTimeline
   return (
     <figure className={className} style={style}>
       <figcaption className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <span className="display-heading text-2xl">
+        <span className="display-heading display-section">
           {totalYears} years, two companies, six roles
         </span>
         <span className="flex gap-5 text-sm text-body">
@@ -72,7 +72,7 @@ export default function CareerTimeline({ className = '', style }: CareerTimeline
             <span key={company} className="inline-flex items-center gap-2">
               <span
                 aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 rounded-full"
+                className="inline-block h-2.5 w-2.5 rounded-[2px]"
                 style={{ background: COMPANY_COLOR[company] }}
               />
               {company}
@@ -81,14 +81,14 @@ export default function CareerTimeline({ className = '', style }: CareerTimeline
         </span>
       </figcaption>
 
-      <div aria-hidden="true" className="relative mt-6 h-16">
+      <div aria-hidden="true" className="relative mt-8 h-14">
         {/* Track */}
-        <div className="absolute inset-x-0 top-4 h-3 rounded-full" style={{ background: 'var(--hairline)' }} />
+        <div className="absolute inset-x-0 top-2 h-2 rounded-sm" style={{ background: 'var(--line)' }} />
         {/* Company segments */}
         {companies.map(({ company, first, last }, index) => (
           <div
             key={company}
-            className="grow-x absolute top-4 h-3 rounded-full"
+            className="grow-x absolute top-2 h-2 rounded-sm"
             style={{
               ...enterIndex(index),
               left: pct(first),
@@ -101,25 +101,20 @@ export default function CareerTimeline({ className = '', style }: CareerTimeline
         {roles.slice(1).map((role, index) => (
           <span
             key={`${role.title}-${role.start}`}
-            className="pop-in absolute top-3 h-5 w-[3px] -translate-x-1/2 rounded-full"
+            className="pop-in absolute top-1 h-4 w-[3px] -translate-x-1/2"
             style={{ ...enterIndex(index + 3), left: pct(toMonths(role.start)), background: 'var(--page-bg)' }}
           />
         ))}
-        {/* Today: a flagstick on the green. */}
-        <svg
-          viewBox="0 0 22 40"
-          className="pop-in absolute -right-1 -top-5 h-10 w-[1.375rem] overflow-visible"
-          style={enterIndex(10)}
-        >
-          <ellipse cx="3" cy="35.5" rx="4.5" ry="1.6" style={{ fill: 'var(--data-teal)', opacity: 0.45 }} />
-          <line x1="3" y1="35" x2="3" y2="3" strokeWidth="1.75" strokeLinecap="round" style={{ stroke: 'var(--text-primary)' }} />
-          <path d="M3.9 3 L20 8.5 L3.9 14 Z" className="flag-wave" style={{ fill: 'var(--signal)' }} />
-        </svg>
+        {/* Today */}
+        <span
+          className="pop-in absolute right-0 top-0 h-6 w-px"
+          style={{ ...enterIndex(10), background: 'var(--text-primary)' }}
+        />
         {/* Year ticks */}
         {years.map((year) => (
           <span
             key={year}
-            className={`absolute top-10 -translate-x-1/2 text-xs tabular-nums text-muted ${year % 2 === 1 ? 'max-sm:hidden' : ''}`}
+            className={`absolute top-8 -translate-x-1/2 font-mono text-[0.6875rem] text-muted ${year % 2 === 1 ? 'max-sm:hidden' : ''}`}
             style={{ left: pct(year * 12) }}
           >
             {year}

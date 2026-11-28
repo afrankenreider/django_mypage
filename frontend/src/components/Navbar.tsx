@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import type { HTMLAttributes } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import Wordmark from './Wordmark'
 import MenuIcon from '@mui/icons-material/Menu'
 import LightModeIcon from '@mui/icons-material/LightMode'
 import DarkModeIcon from '@mui/icons-material/DarkMode'
@@ -111,11 +112,9 @@ export default function Navbar() {
 
   return (
     <header ref={headerRef} className="site-header">
-      <div className="site-header-bar ink-band">
+      <div className="site-header-bar">
         <div ref={innerRef} className="apple-section site-header-inner">
-          <Link to="/" className="wordmark py-2">
-            Andrew Frankenreider
-          </Link>
+          <Wordmark className="py-2" />
 
           <nav className="site-nav" aria-label="Primary">
             <button
