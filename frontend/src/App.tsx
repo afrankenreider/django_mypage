@@ -17,6 +17,7 @@ const LinearRegressionDemo = lazy(() => import('./pages/LinearRegressionDemo'))
 const KMeansDemo = lazy(() => import('./pages/KMeansDemo'))
 const NeuralNetworkDemo = lazy(() => import('./pages/NeuralNetworkDemo'))
 const FinanceDashboard = lazy(() => import('./pages/FinanceDashboard'))
+const DagSchedulerDemo = lazy(() => import('./pages/DagSchedulerDemo'))
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
           <Route path="projects/kmeans" element={<KMeansDemo />} />
           <Route path="projects/neural-networks" element={<NeuralNetworkDemo />} />
           <Route path="projects/finance-dashboard" element={<FinanceDashboard />} />
+          <Route path="projects/dag-scheduler" element={<DagSchedulerDemo />} />
         </Route>
       </Route>
     </Routes>

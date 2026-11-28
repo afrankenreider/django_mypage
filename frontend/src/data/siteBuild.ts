@@ -1,6 +1,6 @@
 /**
  * Facts for the "How this site is built" page. Each list here also sizes a
- * part of the Fig. 6 drawing (stackModel.ts), so the drawing and the text
+ * part of the stack drawing (stackModel.ts), so the drawing and the text
  * cannot disagree. Keep it in step with App.tsx, base_app/urls.py, the
  * Procfile, and .github/workflows/ci.yml.
  */
@@ -12,7 +12,7 @@ export interface BuildLayer {
   title: string
   color: string
   summary: string
-  /** What each drawn part in Fig. 6 stands for. */
+  /** What each drawn part in the stack figure stands for. */
   drawn: string
   spec: { key: string; value: string }[]
 }
@@ -76,6 +76,7 @@ export const routes = [
   { path: '/projects/kmeans', eager: false },
   { path: '/projects/neural-networks', eager: false },
   { path: '/projects/finance-dashboard', eager: false },
+  { path: '/projects/dag-scheduler', eager: false },
 ] as const
 
 export interface Endpoint {

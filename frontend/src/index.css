@@ -1502,6 +1502,11 @@ progress.loading-spinner-sm:indeterminate {
         .bento > :nth-child(4n + 3) {
             grid-column: span 2;
         }
+
+        /* An odd tile at the end starts a new row; let it fill the row. */
+        .bento > :last-child:nth-child(4n + 1) {
+            grid-column: span 6;
+        }
     }
 
     .demo-tile {
@@ -2187,4 +2192,377 @@ progress.loading-spinner-sm:indeterminate {
     stroke: var(--signal);
     stroke-width: 1.2;
     stroke-linejoin: round;
+}
+
+/*
+ * DAG scheduler demo (pages/DagSchedulerDemo.tsx). State colors arrive as
+ * --state-color from components/dag/states.ts.
+ */
+@layer components {
+    .dag-dot {
+        flex-shrink: 0;
+        inline-size: 0.5rem;
+        block-size: 0.5rem;
+        border-radius: 50%;
+        background: var(--state-color);
+    }
+
+    .dag-legend {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 0.375rem 1rem;
+    }
+
+    .dag-controls {
+        align-items: center;
+        gap: 0.75rem 1.5rem;
+    }
+
+    .dag-controls button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    /* Compact segmented control inside a plate row. */
+    .dag-segmented {
+        padding: 0.1875rem;
+    }
+
+    .dag-segmented .demo-tab {
+        min-block-size: 2.75rem;
+        padding-inline: 0.625rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 450;
+    }
+
+    @media (min-width: 40rem) {
+        .dag-segmented .demo-tab {
+            min-block-size: 2rem;
+        }
+    }
+
+    /* Scenario picker: quiet outlined buttons, the chosen one filled with ink. */
+    .dag-scenario {
+        min-block-size: 2.75rem;
+        padding-inline: 0.875rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--page-bg);
+        color: var(--text-body);
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: border-color 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+    }
+
+    .dag-scenario:hover {
+        border-color: var(--control-border);
+        color: var(--text-primary);
+    }
+
+    .dag-scenario[aria-pressed="true"] {
+        border-color: var(--text-primary);
+        background: var(--text-primary);
+        color: var(--page-bg);
+    }
+
+    @media (min-width: 40rem) {
+        .dag-scenario {
+            min-block-size: 2.25rem;
+        }
+    }
+
+    .dag-select {
+        inline-size: 100%;
+        min-block-size: 2.75rem;
+        padding-inline: 0.75rem;
+        border: 1px solid var(--control-border);
+        border-radius: var(--radius);
+        background: var(--surface-strong);
+        color: var(--text-primary);
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+    }
+
+    .dag-select:disabled {
+        color: var(--text-secondary);
+        border-color: var(--line);
+    }
+
+    .dag-log {
+        max-block-size: 26rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .dag-log-row {
+        display: grid;
+        grid-template-columns: 2.75rem 0.5rem minmax(0, 1fr);
+        align-items: baseline;
+        gap: 0.75rem;
+        padding: 0.5rem 1rem;
+        border-block-end: 1px solid var(--hairline);
+        font-size: 0.875rem;
+        line-height: 1.5;
+    }
+
+    .dag-log-row .dag-dot {
+        align-self: center;
+    }
+
+    /* Run timeline: a label column and a track per task. */
+    .gantt ul {
+        display: grid;
+    }
+
+    .gantt-row {
+        display: grid;
+        grid-template-columns: 6.25rem minmax(0, 1fr);
+        align-items: center;
+        gap: 0.75rem;
+        min-block-size: 1.75rem;
+    }
+
+    @media (min-width: 40rem) {
+        .gantt-row {
+            grid-template-columns: 7.5rem minmax(0, 1fr);
+            gap: 1rem;
+        }
+    }
+
+    .gantt-axis {
+        position: relative;
+        block-size: 1.25rem;
+    }
+
+    .gantt-axis > span {
+        position: absolute;
+        inset-block-start: 0;
+        translate: -50% 0;
+    }
+
+    .gantt-axis > span:first-child {
+        translate: 0 0;
+    }
+
+    .gantt-track {
+        position: relative;
+        block-size: 1.75rem;
+        border-block-end: 1px solid var(--hairline);
+        background-image: linear-gradient(to right, var(--hairline) 1px, transparent 1px);
+        background-size: calc(100% / var(--horizon) * 5) 100%;
+    }
+
+    .gantt-seg {
+        position: absolute;
+        inset-block: 0.4375rem;
+        min-inline-size: 2px;
+        border-radius: 2px;
+    }
+
+    .gantt-seg[data-kind="running"][data-outcome="success"] {
+        background: var(--data-teal);
+    }
+
+    .gantt-seg[data-kind="running"][data-outcome="failed"] {
+        background: var(--negative);
+    }
+
+    .gantt-seg[data-kind="running"][data-outcome="open"] {
+        background: var(--signal);
+    }
+
+    .gantt-seg[data-kind="queued"],
+    .gantt-key[data-kind="queued"] {
+        border: 1px dashed var(--data-blue);
+        background: color-mix(in oklab, var(--data-blue) 12%, transparent);
+    }
+
+    .gantt-seg[data-kind="retry"] {
+        inset-block: auto;
+        inset-block-start: calc(50% - 1px);
+        block-size: 0;
+        border-block-start: 2px dotted var(--accent);
+        border-radius: 0;
+    }
+
+    .gantt-key {
+        display: inline-block;
+        inline-size: 1rem;
+        block-size: 0.625rem;
+        border-radius: 2px;
+    }
+
+    .gantt-key[data-kind="retry"] {
+        block-size: 0;
+        border-block-start: 2px dotted var(--accent);
+    }
+
+    .gantt-now {
+        position: absolute;
+        inset-block: -1px;
+        inline-size: 1px;
+        background: var(--signal);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .gantt-seg,
+        .gantt-now {
+            transition: width 300ms linear, left 300ms linear;
+        }
+    }
+}
+
+/* The pipeline graph. */
+.dag-graph {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    margin-inline: auto;
+    overflow: visible;
+}
+
+.dag-edge path {
+    fill: none;
+    stroke: var(--control-border);
+    stroke-width: 1.25;
+    opacity: 0.55;
+}
+
+.dag-edge circle {
+    fill: var(--control-border);
+    opacity: 0.55;
+}
+
+.dag-edge[data-tone="done"] path,
+.dag-edge[data-tone="done"] circle {
+    opacity: 1;
+}
+
+.dag-edge[data-tone="done"] path {
+    stroke: var(--text-secondary);
+}
+
+.dag-edge[data-tone="done"] circle {
+    fill: var(--text-secondary);
+}
+
+.dag-edge[data-tone="failed"] path {
+    stroke: var(--negative);
+    opacity: 0.8;
+}
+
+.dag-edge[data-tone="off"] path {
+    stroke-dasharray: 4 3;
+}
+
+.dag-node {
+    cursor: pointer;
+    outline: none;
+}
+
+.dag-node-box {
+    fill: var(--surface-strong);
+    stroke: var(--line);
+    stroke-width: 1;
+}
+
+.dag-node:hover .dag-node-box {
+    stroke: var(--control-border);
+}
+
+.dag-node[data-state="running"] .dag-node-box {
+    stroke: var(--signal);
+}
+
+.dag-node[data-state="failed"] .dag-node-box {
+    stroke: var(--negative);
+}
+
+.dag-node[data-state="upstream_failed"] .dag-node-box {
+    stroke: var(--negative);
+    stroke-dasharray: 4 3;
+}
+
+.dag-node[data-state="skipped"] .dag-node-box {
+    fill: transparent;
+    stroke: var(--control-border);
+    stroke-dasharray: 4 3;
+}
+
+.dag-node[data-selected] .dag-node-box {
+    stroke: var(--text-primary);
+    stroke-width: 1.75;
+}
+
+.dag-node-focus {
+    fill: none;
+    stroke: none;
+}
+
+.dag-node:focus-visible .dag-node-focus {
+    stroke: var(--focus-ring, var(--signal));
+    stroke-width: 2;
+}
+
+.dag-node-dot {
+    fill: var(--state-color);
+}
+
+.dag-node[data-state="none"] .dag-node-dot,
+.dag-node[data-state="skipped"] .dag-node-dot {
+    fill: none;
+    stroke: var(--control-border);
+    stroke-width: 1.25;
+}
+
+.dag-node-name {
+    fill: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.dag-node[data-state="skipped"] .dag-node-name {
+    fill: var(--text-secondary);
+}
+
+.dag-node-state {
+    fill: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+}
+
+.dag-node-progress {
+    fill: var(--signal);
+    transform-box: fill-box;
+    transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dag-node-progress {
+        transition: transform 300ms linear;
+    }
+}
+
+.dag-node-fault {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.dag-node-fault[data-fault="flaky"] {
+    fill: var(--accent);
+}
+
+.dag-node-fault[data-fault="broken"] {
+    fill: var(--negative);
+}
+
+@media (forced-colors: active) {
+    .dag-node-box,
+    .dag-edge path {
+        stroke: CanvasText;
+    }
 }

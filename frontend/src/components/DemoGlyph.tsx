@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactElement } from 'react'
 
-export type DemoKind = 'regression' | 'kmeans' | 'neural' | 'finance'
+export type DemoKind = 'regression' | 'kmeans' | 'neural' | 'finance' | 'dag'
 
 interface DemoGlyphProps {
   kind: DemoKind
@@ -179,11 +179,68 @@ function Finance() {
   )
 }
 
+/** A small pipeline: done tasks in mint, one running in the accent, one skipped. */
+function Dag() {
+  const nodes = [
+    { id: 'a', x: 14, y: 26, tone: 'done' },
+    { id: 'b', x: 14, y: 82, tone: 'done' },
+    { id: 'c', x: 62, y: 54, tone: 'done' },
+    { id: 'd', x: 110, y: 26, tone: 'running' },
+    { id: 'e', x: 110, y: 82, tone: 'skipped' },
+  ]
+  const edges = [
+    ['a', 'c'],
+    ['b', 'c'],
+    ['c', 'd'],
+    ['c', 'e'],
+  ]
+  const at = (id: string) => nodes.find((node) => node.id === id) ?? nodes[0]
+  const fill = { done: 'var(--data-teal)', running: 'var(--signal)', skipped: 'none' } as const
+  return (
+    <>
+      {edges.map(([from, to], index) => {
+        const a = at(from)
+        const b = at(to)
+        const [x1, y1, x2, y2] = [a.x + 36, a.y + 6, b.x, b.y + 6]
+        return (
+          <path
+            key={`${from}-${to}`}
+            d={`M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`}
+            pathLength={1}
+            className="draw-in"
+            fill="none"
+            strokeWidth="1.25"
+            strokeDasharray={b.tone === 'skipped' ? '0.04 0.03' : undefined}
+            style={{ stroke: 'var(--text-secondary)', strokeOpacity: 0.6, '--enter-index': index * 0.4 } as CSSProperties}
+          />
+        )
+      })}
+      {nodes.map((node, index) => (
+        <g key={node.id} className="pop-in" style={{ '--enter-index': index * 0.5 } as CSSProperties}>
+          <rect
+            x={node.x}
+            y={node.y}
+            width="36"
+            height="12"
+            rx="3"
+            strokeWidth="1.25"
+            strokeDasharray={node.tone === 'skipped' ? '3 2' : undefined}
+            style={{ fill: 'var(--surface-strong)', stroke: node.tone === 'skipped' ? 'var(--control-border)' : 'var(--text-secondary)' }}
+          />
+          <circle cx={node.x + 7} cy={node.y + 6} r="2.6" style={{ fill: fill[node.tone as keyof typeof fill], stroke: 'var(--control-border)', strokeWidth: node.tone === 'skipped' ? 1 : 0 }} />
+          <line x1={node.x + 13} x2={node.x + 30} y1={node.y + 6} y2={node.y + 6} strokeWidth="1.5" strokeLinecap="round" style={{ stroke: 'var(--control-border)' }} />
+        </g>
+      ))}
+    </>
+  )
+}
+
 const GLYPHS: Record<DemoKind, () => ReactElement> = {
   regression: Regression,
   kmeans: KMeans,
   neural: Neural,
   finance: Finance,
+  dag: Dag,
 }
 
 /** A small, decorative illustration of each demo. */

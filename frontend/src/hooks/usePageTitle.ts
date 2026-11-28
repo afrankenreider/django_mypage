@@ -10,6 +10,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/projects/kmeans': 'K-means clustering',
   '/projects/neural-networks': 'Neural networks',
   '/projects/finance-dashboard': 'Finance dashboard',
+  '/projects/dag-scheduler': 'DAG scheduler',
   '/weekly-media': 'Weekly media',
   '/how-its-built': 'How this site is built',
 }

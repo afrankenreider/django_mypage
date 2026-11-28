@@ -57,4 +57,15 @@ export const demos: Demo[] = [
     runtime: 'Django REST API, /api/stocks/',
     stack: ['Django REST Framework', 'yfinance', 'pandas', 'React'],
   },
+  {
+    title: 'DAG Scheduler',
+    description:
+      'Run a daily finance pipeline through a scheduler, break tasks on purpose, and watch retries, skips, and failures move downstream.',
+    category: 'Data engineering',
+    link: '/projects/dag-scheduler',
+    kind: 'dag',
+    capabilities: ['Failure injection', 'Trigger rules', 'Run timeline'],
+    runtime: 'In the browser',
+    stack: ['TypeScript', 'React', 'SVG'],
+  },
 ]
