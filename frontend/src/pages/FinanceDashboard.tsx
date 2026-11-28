@@ -559,7 +559,7 @@ export default function FinanceDashboard() {
 
     return (
         <section className="apple-page pt-10 pb-16 sm:pt-14">
-            <div className="apple-section max-w-7xl">
+            <div className="apple-section">
                 <DemoHeader
 
                   kind="finance"

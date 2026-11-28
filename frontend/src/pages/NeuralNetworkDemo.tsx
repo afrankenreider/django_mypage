@@ -753,7 +753,7 @@ export default function NeuralNetworkDemo() {
         <section className="apple-page pt-14 pb-24 relative overflow-hidden">
             <div className="absolute inset-0 studio-grid opacity-50" />
 
-            <div className="apple-section max-w-7xl relative z-10">
+            <div className="apple-section relative z-10">
                 <DemoHeader
 
                   kind="neural"
