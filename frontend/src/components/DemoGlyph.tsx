@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactElement } from 'react'
 
-export type DemoKind = 'regression' | 'kmeans' | 'neural' | 'finance' | 'dag'
+export type DemoKind = 'regression' | 'kmeans' | 'neural' | 'finance' | 'dag' | 'boosting'
 
 interface DemoGlyphProps {
   kind: DemoKind
@@ -235,12 +235,57 @@ function Dag() {
   )
 }
 
+/** Points along a curve, a coarse staircase fading out, and a finer one drawn in the accent. */
+function Boosting() {
+  const curve = (x: number) => 60 - Math.sin((x - 14) / 22) * 30 - (x - 14) * 0.08
+  const random = seeded(5)
+  const points = Array.from({ length: 18 }, (_, index) => {
+    const x = 16 + index * 7.6
+    return { x, y: curve(x) + (random() - 0.5) * 14 }
+  })
+  const staircase = (count: number) => {
+    const width = 132 / count
+    let d = ''
+    for (let step = 0; step < count; step += 1) {
+      const x0 = 14 + step * width
+      const level = curve(x0 + width / 2)
+      d += `${step === 0 ? 'M' : 'L'}${x0.toFixed(1)} ${level.toFixed(1)}H${(x0 + width).toFixed(1)}`
+    }
+    return d
+  }
+  return (
+    <>
+      <path d={staircase(3)} fill="none" strokeWidth="1.25" style={{ stroke: 'var(--control-border)' }} />
+      {points.map((point, index) => (
+        <circle
+          key={index}
+          cx={point.x}
+          cy={point.y}
+          r="2.6"
+          className="pop-in"
+          style={{ fill: 'var(--data-blue)', '--enter-index': index * 0.3 } as CSSProperties}
+        />
+      ))}
+      <path
+        d={staircase(11)}
+        pathLength={1}
+        className="draw-in"
+        fill="none"
+        strokeWidth="2"
+        strokeLinejoin="round"
+        style={{ stroke: 'var(--signal)' }}
+      />
+    </>
+  )
+}
+
 const GLYPHS: Record<DemoKind, () => ReactElement> = {
   regression: Regression,
   kmeans: KMeans,
   neural: Neural,
   finance: Finance,
   dag: Dag,
+  boosting: Boosting,
 }
 
 /** A small, decorative illustration of each demo. */

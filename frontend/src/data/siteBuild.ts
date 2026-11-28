@@ -77,6 +77,7 @@ export const routes = [
   { path: '/projects/neural-networks', eager: false },
   { path: '/projects/finance-dashboard', eager: false },
   { path: '/projects/dag-scheduler', eager: false },
+  { path: '/projects/gradient-boosting', eager: false },
 ] as const
 
 export interface Endpoint {
