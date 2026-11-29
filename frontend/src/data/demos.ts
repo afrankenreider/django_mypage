@@ -93,7 +93,7 @@ export const demos: Demo[] = [
   {
     title: 'BPE Tokenizer',
     description:
-      'Train a byte-level BPE tokenizer on this site or your own text, watch it learn merges, and see how a sentence splits at each vocabulary size.',
+      'Train a byte-level BPE tokenizer on half a megabyte of public-domain speeches, this site, or your own text, and see how a sentence splits as the vocabulary grows to thousands of tokens.',
     category: 'Language models',
     link: '/projects/tokenizer',
     kind: 'tokenizer',
