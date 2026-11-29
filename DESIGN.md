@@ -258,7 +258,9 @@ Framer Motion is reserved for the demos and loads with them through
   neutral, and pieces of a multi-byte character have a dashed border and
   show as hex. Adjacent chips alternate two tints so boundaries read. In
   chip text a space is shown as a middle dot and a line break as a return
-  arrow.
+  arrow. The default training text is the 2009 to 2021 State of the Union
+  addresses (`src/assets/corpus/`, public domain; see the README there),
+  fetched only when chosen.
 - Chart series colors: Sky for data (points, residuals, training error),
   Signal for the model (the fit, the newest tree, the best stopping point),
   and ink for a second neutral series (test error). Mint is not used as a
