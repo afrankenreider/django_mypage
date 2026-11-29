@@ -13,6 +13,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/projects/dag-scheduler': 'DAG scheduler',
   '/projects/gradient-boosting': 'Gradient boosting',
   '/projects/monte-carlo': 'Monte Carlo risk',
+  '/projects/tokenizer': 'BPE tokenizer',
   '/weekly-media': 'Weekly media',
   '/how-its-built': 'How this site is built',
 }

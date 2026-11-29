@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactElement } from 'react'
 
-export type DemoKind = 'regression' | 'kmeans' | 'neural' | 'finance' | 'dag' | 'boosting' | 'montecarlo'
+export type DemoKind = 'regression' | 'kmeans' | 'neural' | 'finance' | 'dag' | 'boosting' | 'montecarlo' | 'tokenizer'
 
 interface DemoGlyphProps {
   kind: DemoKind
@@ -323,6 +323,63 @@ function MonteCarlo() {
   )
 }
 
+/** A row of byte tokens above, merged into fewer, wider tokens below. */
+function Tokenizer() {
+  const bytes = Array.from({ length: 12 }, (_, index) => 14 + index * 11)
+  // Groups of byte positions that merge into one token each.
+  const groups = [[0, 1, 2], [3, 4], [5], [6, 7, 8, 9], [10, 11]]
+  return (
+    <>
+      {bytes.map((x, index) => (
+        <rect
+          key={index}
+          x={x}
+          y="26"
+          width="8"
+          height="12"
+          rx="2"
+          className="pop-in"
+          style={{ fill: 'var(--surface-strong)', stroke: 'var(--control-border)', strokeWidth: 1, '--enter-index': index * 0.2 } as CSSProperties}
+        />
+      ))}
+      {groups.map((group, index) => {
+        const left = bytes[group[0]]
+        const right = bytes[group[group.length - 1]] + 8
+        const merged = group.length > 1
+        return (
+          <g key={index}>
+            {group.map((position) => (
+              <path
+                key={position}
+                d={`M${bytes[position] + 4} 40 L${(left + right) / 2} 74`}
+                pathLength={1}
+                className="draw-in"
+                fill="none"
+                strokeWidth="1"
+                style={{ stroke: 'var(--text-secondary)', strokeOpacity: 0.5, '--enter-index': 2 + index * 0.4 } as CSSProperties}
+              />
+            ))}
+            <rect
+              x={left}
+              y="76"
+              width={right - left}
+              height="16"
+              rx="3"
+              className="pop-in"
+              style={{
+                fill: merged ? 'color-mix(in oklab, var(--signal) 22%, transparent)' : 'var(--surface-strong)',
+                stroke: merged ? 'var(--signal)' : 'var(--control-border)',
+                strokeWidth: 1.25,
+                '--enter-index': 4 + index * 0.4,
+              } as CSSProperties}
+            />
+          </g>
+        )
+      })}
+    </>
+  )
+}
+
 const GLYPHS: Record<DemoKind, () => ReactElement> = {
   regression: Regression,
   kmeans: KMeans,
@@ -331,6 +388,7 @@ const GLYPHS: Record<DemoKind, () => ReactElement> = {
   dag: Dag,
   boosting: Boosting,
   montecarlo: MonteCarlo,
+  tokenizer: Tokenizer,
 }
 
 /** A small, decorative illustration of each demo. */
