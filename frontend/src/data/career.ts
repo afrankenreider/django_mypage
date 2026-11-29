@@ -13,48 +13,49 @@ export const COMPANY_COLOR: Record<Company, string> = {
   Caterpillar: 'var(--signal)',
 }
 
-/** Every role, oldest first. */
+/** Every role, oldest first. Dates and facts follow the resume. */
 export const roles: Role[] = [
   {
     title: 'Data Analyst',
     company: 'C.H. Robinson',
-    start: '2018-06',
-    summary: 'Reporting and analysis.',
+    start: '2018-07',
+    summary:
+      'Ran operational, financial, and automated reporting and built the dashboards behind it. Took executive-level requests, researched the market and competitors, and trained the analysts who joined after me.',
   },
   {
     title: 'Senior Data Analyst',
     company: 'C.H. Robinson',
     start: '2021-04',
     summary:
-      'Built dashboards for leadership covering volume, revenue, market trends, and yield, and bots that automated parts of operations and business development.',
+      'Owned a data domain in the move to Snowflake. Worked with data engineers on the schemas and tables, built new aggregations in dbt and shared datasets for other analysts, and retired hundreds of ad hoc reports.',
   },
   {
     title: 'Data Scientist',
     company: 'C.H. Robinson',
     start: '2021-10',
     summary:
-      'Built a real-time pricing API for intermodal quotes on Kubernetes, plus the Django front end that handled quote requests. Ran ETL pipelines in Airflow, Snowflake, and PostgreSQL.',
+      'Built APIs and web apps for the pricing and commercial teams, including a real-time pricing API for intermodal quotes. Built a self-service reporting system on Python, Airflow, Kubernetes, and Snowflake, and ran the bots that automated operations work.',
   },
   {
-    title: 'Data Scientist',
+    title: 'Data Scientist II',
     company: 'Caterpillar',
     start: '2023-04',
     summary:
-      "Built Earthmoving Mission Control, one place for the division's 100+ Power BI reports, web apps, ML models, and access management. Django, Celery, Redis, Docker, Azure.",
+      "Took Earthmoving Mission Control from proof of concept to division-wide use in six months: one place for the division's reports, web apps, and models. Designed the frontend and backend, set up the Snowflake database and the development, QA, and production servers, and built the CI/CD pipelines.",
   },
   {
     title: 'Manager, Analytics',
     company: 'Caterpillar',
-    start: '2024-05',
+    start: '2024-06',
     summary:
-      'Managed a team building ML models, Power BI reports, web apps, and automation for accounting, finance, and S&OP.',
+      'Led six data scientists on Earthmoving Analytics, running more than 90 Power BI reports, six web apps, and several ML and AI models. Built Hermes to schedule Python jobs, which replaced about 20 manual data processes, and cut Mission Control deployments from about 25 minutes to 6.',
   },
   {
     title: 'Senior Manager, Digital Architecture',
     company: 'Caterpillar',
     start: '2026-08',
     summary:
-      'Lead the team building an enterprise analytics platform for global finance: the application code, the AI chat interface and its harness, and the Azure infrastructure it runs on.',
+      "Lead the team building Caterpillar's enterprise analytics platform for global finance: the backend and frontend code, the AI chat interface and the harness around it, and the Azure infrastructure it runs on.",
   },
 ]
 
