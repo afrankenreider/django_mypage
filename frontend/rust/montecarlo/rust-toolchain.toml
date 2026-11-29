@@ -1,0 +1,5 @@
+# Pinned so the committed .wasm rebuilds byte for byte in CI.
+[toolchain]
+channel = "1.97.0"
+targets = ["wasm32-unknown-unknown"]
+components = ["rustfmt", "clippy"]

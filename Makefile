@@ -8,6 +8,8 @@ NPM     ?= npm
 MANAGE  := $(UV) run python manage.py
 FE      := frontend
 COMPOSE := docker compose -f docker/docker-compose.yaml
+RUST    := $(FE)/rust/montecarlo
+WASM    := $(FE)/src/wasm/montecarlo.wasm
 
 BACKEND_PORT  ?= 8000
 FRONTEND_PORT ?= 3000
@@ -73,7 +75,7 @@ superuser: ## Create a Django admin user
 
 ##@ Quality
 
-.PHONY: lint format typecheck test coverage check pre-commit
+.PHONY: lint format typecheck test coverage rust-check check pre-commit
 lint: ## Lint Python with ruff
 	$(UV) run ruff check .
 	$(UV) run ruff format --check .
@@ -91,14 +93,24 @@ test: ## Run the Python test suite
 coverage: ## Run tests with a coverage report (HTML in htmlcov/)
 	$(UV) run pytest --cov --cov-report=term-missing --cov-report=html
 
-check: lint typecheck test ## Run everything CI runs
+rust-check: ## Format-check, lint, and test the Rust crate (skipped without cargo)
+	@if command -v cargo >/dev/null; then \
+		cd $(RUST) && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test --release; \
+	else echo "cargo not found: skipping Rust checks"; fi
+
+check: lint typecheck test rust-check ## Run everything CI runs
 
 pre-commit: ## Run all pre-commit hooks on every file
 	$(UV) run pre-commit run --all-files
 
 ##@ Build and deploy
 
-.PHONY: build collectstatic docker-up docker-down
+.PHONY: build wasm collectstatic docker-up docker-down
+wasm: ## Rebuild the Rust Monte Carlo engine into frontend/src/wasm (commit the result)
+	cd $(RUST) && cargo build --release --target wasm32-unknown-unknown
+	mkdir -p $(dir $(WASM))
+	cp $(RUST)/target/wasm32-unknown-unknown/release/montecarlo.wasm $(WASM)
+
 build: ## Build the frontend into staticfiles/frontend
 	cd $(FE) && $(NPM) run build
 
