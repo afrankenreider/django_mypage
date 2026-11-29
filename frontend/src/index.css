@@ -2891,3 +2891,174 @@ progress.loading-spinner-sm:indeterminate {
         }
     }
 }
+
+/*
+ * Monte Carlo demo (pages/MonteCarloDemo.tsx). Signal is the model (the
+ * median, the percentile bands at two opacities, the worst 5%), and the
+ * race compares Rust in Signal with TypeScript in Sky.
+ */
+@layer components {
+    .mc-stats {
+        overflow: hidden;
+    }
+
+    @media (min-width: 48rem) {
+        .mc-stats {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .mc-assets {
+        border-collapse: collapse;
+        font-size: 0.875rem;
+    }
+
+    .mc-assets th {
+        padding: 0.375rem 1.25rem 0.375rem 0;
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        font-weight: 450;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .mc-assets tbody th {
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .mc-assets td {
+        padding: 0.25rem 1.25rem 0.25rem 0;
+    }
+
+    .mc-input {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+    }
+
+    .mc-input input {
+        inline-size: 4.75rem;
+        min-block-size: 2.75rem;
+        padding-inline: 0.5rem;
+        border: 1px solid var(--control-border);
+        border-radius: var(--radius-sm);
+        background: var(--surface-strong);
+        color: var(--text-primary);
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+        text-align: right;
+    }
+
+    @media (min-width: 40rem) {
+        .mc-input input {
+            min-block-size: 2rem;
+        }
+    }
+
+    .mc-key {
+        display: inline-block;
+        flex-shrink: 0;
+        inline-size: 0.875rem;
+        block-size: 0.625rem;
+        border-radius: 2px;
+    }
+
+    .mc-key[data-kind="outer"] {
+        background: color-mix(in oklab, var(--signal) 18%, transparent);
+    }
+
+    .mc-key[data-kind="inner"] {
+        background: color-mix(in oklab, var(--signal) 36%, transparent);
+    }
+
+    .mc-key[data-kind="start"] {
+        block-size: 0;
+        border-block-start: 1.5px dashed var(--text-primary);
+        border-radius: 0;
+    }
+
+    .mc-key[data-kind="tail"] {
+        background: var(--signal);
+    }
+
+    .mc-key[data-kind="bar"] {
+        background: color-mix(in oklab, var(--text-secondary) 55%, transparent);
+    }
+
+    .mc-race {
+        display: block;
+        margin-block-start: 0.375rem;
+        block-size: 0.625rem;
+        border-radius: 2px;
+        background: var(--hairline);
+    }
+
+    .mc-race > span {
+        display: block;
+        block-size: 100%;
+        border-radius: 2px;
+        background: var(--signal);
+    }
+
+    .mc-race[data-engine="ts"] > span {
+        background: var(--data-blue);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .mc-race > span {
+            transition: width 500ms var(--ease-out-expo);
+        }
+    }
+}
+
+.mc-band-outer {
+    fill: color-mix(in oklab, var(--signal) 18%, transparent);
+}
+
+.mc-band-inner {
+    fill: color-mix(in oklab, var(--signal) 36%, transparent);
+}
+
+.mc-start {
+    stroke: var(--text-primary);
+    stroke-width: 1;
+    stroke-dasharray: 4 3;
+    opacity: 0.7;
+}
+
+.mc-p5 {
+    stroke: var(--signal);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+}
+
+.mc-bar {
+    fill: color-mix(in oklab, var(--text-secondary) 55%, transparent);
+}
+
+.mc-bar-tail {
+    fill: var(--signal);
+}
+
+.mc-bar[data-on] {
+    fill: var(--text-primary);
+}
+
+.mc-bar-tail[data-on] {
+    fill: var(--signal-hover);
+}
+
+@media (forced-colors: active) {
+    .mc-band-outer,
+    .mc-band-inner,
+    .mc-bar {
+        fill: GrayText;
+    }
+}

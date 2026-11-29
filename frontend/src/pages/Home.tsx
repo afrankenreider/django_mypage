@@ -74,7 +74,7 @@ export default function Home() {
             <div>
               <h2 className="display-heading display-section max-w-[20ch]">Demos you can run in the browser</h2>
               <p className="apple-copy mt-4 max-w-[56ch] text-lg">
-                {countWord(browserDemoCount)} of them run in TypeScript on the page. The finance dashboard pulls market data through a Django API.
+                {countWord(browserDemoCount)} of them run entirely in your browser. The finance dashboard pulls market data through a Django API.
               </p>
             </div>
             <Link to="/projects" className="ghost-link">

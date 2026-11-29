@@ -12,6 +12,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/projects/finance-dashboard': 'Finance dashboard',
   '/projects/dag-scheduler': 'DAG scheduler',
   '/projects/gradient-boosting': 'Gradient boosting',
+  '/projects/monte-carlo': 'Monte Carlo risk',
   '/weekly-media': 'Weekly media',
   '/how-its-built': 'How this site is built',
 }
