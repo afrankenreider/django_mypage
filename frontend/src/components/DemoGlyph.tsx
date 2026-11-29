@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactElement } from 'react'
 
-export type DemoKind = 'regression' | 'kmeans' | 'neural' | 'finance' | 'dag' | 'boosting'
+export type DemoKind = 'regression' | 'kmeans' | 'neural' | 'finance' | 'dag' | 'boosting' | 'montecarlo'
 
 interface DemoGlyphProps {
   kind: DemoKind
@@ -279,6 +279,50 @@ function Boosting() {
   )
 }
 
+/** Random walks fanning out from one start, with the median drawn in the accent. */
+function MonteCarlo() {
+  const random = seeded(17)
+  const walks = Array.from({ length: 9 }, () => {
+    let y = 62
+    const points: string[] = ['14 62']
+    for (let step = 1; step <= 16; step += 1) {
+      y += (random() - 0.56) * 11
+      points.push(`${(14 + step * 8.4).toFixed(1)} ${y.toFixed(1)}`)
+    }
+    return { d: `M${points.join('L')}`, end: y }
+  })
+  walks.sort((a, b) => a.end - b.end)
+  const median = walks[Math.floor(walks.length / 2)]
+  return (
+    <>
+      {walks.map((walk, index) =>
+        walk === median ? null : (
+          <path
+            key={index}
+            d={walk.d}
+            pathLength={1}
+            className="draw-in"
+            fill="none"
+            strokeWidth="1.25"
+            strokeLinejoin="round"
+            style={{ stroke: 'var(--data-blue)', strokeOpacity: 0.55, '--enter-index': index * 0.3 } as CSSProperties}
+          />
+        ),
+      )}
+      <path
+        d={median.d}
+        pathLength={1}
+        className="draw-in"
+        fill="none"
+        strokeWidth="2.25"
+        strokeLinejoin="round"
+        style={{ stroke: 'var(--signal)', '--enter-index': 3 } as CSSProperties}
+      />
+      <circle cx="14" cy="62" r="3" style={{ fill: 'var(--text-primary)' }} />
+    </>
+  )
+}
+
 const GLYPHS: Record<DemoKind, () => ReactElement> = {
   regression: Regression,
   kmeans: KMeans,
@@ -286,6 +330,7 @@ const GLYPHS: Record<DemoKind, () => ReactElement> = {
   finance: Finance,
   dag: Dag,
   boosting: Boosting,
+  montecarlo: MonteCarlo,
 }
 
 /** A small, decorative illustration of each demo. */

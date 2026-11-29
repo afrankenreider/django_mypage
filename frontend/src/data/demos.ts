@@ -79,6 +79,17 @@ export const demos: Demo[] = [
     runtime: 'In the browser',
     stack: ['TypeScript', 'React', 'SVG'],
   },
+  {
+    title: 'Monte Carlo Risk',
+    description:
+      'Simulate a correlated portfolio over years, read value at risk and percentile bands, and race a Rust engine compiled to WebAssembly against the same code in TypeScript.',
+    category: 'Simulation',
+    link: '/projects/monte-carlo',
+    kind: 'montecarlo',
+    capabilities: ['Portfolio paths', 'VaR and CVaR', 'Rust vs TypeScript'],
+    runtime: 'In the browser, Rust compiled to WebAssembly',
+    stack: ['Rust', 'WebAssembly', 'TypeScript', 'Web Worker'],
+  },
 ]
 
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
@@ -87,4 +98,4 @@ const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
 export const countWord = (count: number) => WORDS[count] ?? String(count)
 
 /** Demos that compute in the page, with no API call. */
-export const browserDemoCount = demos.filter((demo) => demo.runtime === 'In the browser').length
+export const browserDemoCount = demos.filter((demo) => demo.runtime.startsWith('In the browser')).length

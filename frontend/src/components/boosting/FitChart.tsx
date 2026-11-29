@@ -1,7 +1,7 @@
 import { useState, type PointerEvent } from 'react'
 import type { Point } from '../../utils/gradientBoosting'
 import { useElementWidth } from '../../hooks/useElementWidth'
-import { formatTick, linePath, linear, stepPath, ticks, type Margin } from './plot'
+import { formatTick, linePath, linear, stepPath, ticks, type Margin } from '../charts/plot'
 
 export interface StepSeries {
   /** Left edge of each piece, ascending; the first is the chart's left edge. */

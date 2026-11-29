@@ -9,6 +9,7 @@ import RestartAltIcon from '@mui/icons-material/RestartAlt'
 import ReplayIcon from '@mui/icons-material/Replay'
 import DemoHeader from '../components/DemoHeader'
 import DemoTabs from '../components/DemoTabs'
+import Segmented from '../components/Segmented'
 import DagGraph from '../components/dag/DagGraph'
 import RunTimeline from '../components/dag/RunTimeline'
 import { faultName, ruleMeaning, stateColor, stateLine, stateMeaning, stateName } from '../components/dag/states'
@@ -51,40 +52,6 @@ const optionsFor = (scenario: Scenario, slots: number): RunOptions => ({
   faults: { ...scenario.faults },
   rules: { ...scenario.rules },
 })
-
-/** A row of mutually exclusive buttons in the demo's segmented style. */
-function Segmented<T extends string | number>({
-  label,
-  values,
-  value,
-  onChange,
-  name,
-}: {
-  label: string
-  values: T[]
-  value: T
-  onChange: (value: T) => void
-  name: (value: T) => string
-}) {
-  return (
-    <div className="flex items-center gap-2">
-      <span className="shrink-0">{label}</span>
-      <div className="demo-tabs dag-segmented" role="group" aria-label={label}>
-        {values.map((option) => (
-          <button
-            key={option}
-            type="button"
-            className="demo-tab"
-            aria-pressed={value === option}
-            onClick={() => onChange(option)}
-          >
-            {name(option)}
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
 
 function StatusDot({ tone }: { tone: TaskState | 'run' }) {
   return <span aria-hidden="true" className="dag-dot" style={{ '--state-color': stateColor[tone] } as CSSProperties} />

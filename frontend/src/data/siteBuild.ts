@@ -31,6 +31,7 @@ export const buildLayers: BuildLayer[] = [
       { key: 'Build', value: 'Vite 6, TypeScript 5' },
       { key: 'Styles', value: 'Tailwind 3 over CSS custom properties' },
       { key: 'Charts', value: 'Recharts, hand-drawn SVG' },
+      { key: 'Compute', value: 'Rust compiled to WebAssembly, in a Web Worker' },
     ],
   },
   {
@@ -78,6 +79,7 @@ export const routes = [
   { path: '/projects/finance-dashboard', eager: false },
   { path: '/projects/dag-scheduler', eager: false },
   { path: '/projects/gradient-boosting', eager: false },
+  { path: '/projects/monte-carlo', eager: false },
 ] as const
 
 export interface Endpoint {
@@ -174,9 +176,9 @@ export const pipeline: PipelineStep[] = [
   },
   {
     stage: 'Pull request',
-    title: 'CI runs three jobs',
+    title: 'CI runs four jobs',
     detail:
-      'GitHub Actions runs pre-commit, runs pytest against a Postgres 16 service, and type-checks and builds the frontend.',
+      'GitHub Actions runs pre-commit, runs pytest against a Postgres 16 service, type-checks and builds the frontend, and tests the Rust engine, then rebuilds it and checks the bytes match the committed WebAssembly.',
   },
   {
     stage: 'Build',
@@ -200,4 +202,5 @@ export const commands = [
   { command: 'make dev', does: 'Django on :8000 and Vite on :3000, with /api proxied' },
   { command: 'make check', does: 'ruff, tsc, and pytest in one command' },
   { command: 'make build', does: 'The production bundle into staticfiles/frontend' },
+  { command: 'make wasm', does: 'The Rust engine into frontend/src/wasm, to commit' },
 ]

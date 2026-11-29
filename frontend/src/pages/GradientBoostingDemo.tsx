@@ -7,11 +7,12 @@ import PauseIcon from '@mui/icons-material/Pause'
 import CasinoIcon from '@mui/icons-material/Casino'
 import DemoHeader from '../components/DemoHeader'
 import DemoTabs from '../components/DemoTabs'
+import Segmented from '../components/Segmented'
 import FitChart, { type StepSeries } from '../components/boosting/FitChart'
 import ResidualChart from '../components/boosting/ResidualChart'
 import LossChart from '../components/boosting/LossChart'
 import TreeRules from '../components/boosting/TreeRules'
-import { padDomain } from '../components/boosting/plot'
+import { padDomain } from '../components/charts/plot'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { scrollToTabs } from '../utils/motion'
 import {
@@ -80,33 +81,6 @@ function buildModel(settings: Settings): Model {
     cumulative.push(Float64Array.from(reps, (rep, k) => previous[k] + settings.rate * predictTree(tree, rep)))
   })
   return { train, test, result, reps, edges, cumulative, best: bestStop(result) }
-}
-
-function Segmented<T extends string | number>({
-  label,
-  values,
-  value,
-  onChange,
-  name,
-}: {
-  label: string
-  values: T[]
-  value: T
-  onChange: (value: T) => void
-  name: (value: T) => string
-}) {
-  return (
-    <div className="flex items-center gap-2">
-      <span className="shrink-0">{label}</span>
-      <div className="demo-tabs dag-segmented" role="group" aria-label={label}>
-        {values.map((option) => (
-          <button key={option} type="button" className="demo-tab" aria-pressed={value === option} onClick={() => onChange(option)}>
-            {name(option)}
-          </button>
-        ))}
-      </div>
-    </div>
-  )
 }
 
 function Key({ kind, children }: { kind: string; children: ReactNode }) {

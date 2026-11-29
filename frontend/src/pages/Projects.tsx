@@ -10,7 +10,7 @@ export default function Projects() {
     <div className="apple-page">
       <PageHeader title="Projects">
         <p>
-          {countWord(demos.length)} machine learning, analytics, and data engineering demos. All but the finance dashboard run entirely in your browser; it pulls market data from a Django API.
+          {countWord(demos.length)} machine learning, analytics, data engineering, and simulation demos. All but the finance dashboard run entirely in your browser; it pulls market data from a Django API.
         </p>
       </PageHeader>
 

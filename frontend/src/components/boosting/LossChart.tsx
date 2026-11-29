@@ -1,6 +1,6 @@
 import { useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { useElementWidth } from '../../hooks/useElementWidth'
-import { formatTick, linePath, linear, ticks, type Margin } from './plot'
+import { formatTick, linePath, linear, ticks, type Margin } from '../charts/plot'
 
 interface LossChartProps {
   train: number[]
