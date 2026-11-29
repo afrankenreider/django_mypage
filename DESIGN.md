@@ -250,6 +250,15 @@ Framer Motion is reserved for the demos and loads with them through
   with a Signal median, the worst 5% of endings are Signal, and the race
   shows Rust in Signal and TypeScript in Sky. Runs over 40M random draws
   wait for the Run button; runs over 400M are refused.
+- BPE tokenizer demo (`TokenizerDemo.tsx`): the trainer and encoder are
+  Rust only (`frontend/rust/tokenizer`), loaded through
+  `src/utils/tokenizer.ts` and run in `src/workers/tokenizerWorker.ts`.
+  Token chips (`.tk-chip`) separate the three kinds by fill and border,
+  not color alone: learned tokens carry a light Sky tint, single bytes are
+  neutral, and pieces of a multi-byte character have a dashed border and
+  show as hex. Adjacent chips alternate two tints so boundaries read. In
+  chip text a space is shown as a middle dot and a line break as a return
+  arrow.
 - Chart series colors: Sky for data (points, residuals, training error),
   Signal for the model (the fit, the newest tree, the best stopping point),
   and ink for a second neutral series (test error). Mint is not used as a
