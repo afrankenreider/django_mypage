@@ -34,6 +34,7 @@ import StorefrontIcon from '@mui/icons-material/Storefront'
 import PlaceIcon from '@mui/icons-material/Place'
 import DemoHeader from '../components/DemoHeader'
 import DemoTabs from '../components/DemoTabs'
+import { silhouetteScore } from '../utils/silhouette'
 
 /* Cluster colors follow the site tokens, so they adapt to both schemes. */
 const clusterColors = [
@@ -83,7 +84,8 @@ interface KMeansResult {
     final_centroids: number[][]
     final_assignments: number[]
     inertia: number
-    silhouette_score: number
+    /** Mean silhouette over all points, or null with fewer than two clusters. */
+    silhouette_score: number | null
     history: IterationState[]
 }
 
@@ -229,7 +231,7 @@ function calculateKMeans(points: Point[], k: number, maxIterations: number = 100
         final_centroids: finalState.centroids,
         final_assignments: finalState.assignments,
         inertia: Math.round(inertia * 10000) / 10000,
-        silhouette_score: 0, // Simplified - not calculated client-side
+        silhouette_score: silhouetteScore(points, finalState.assignments),
         history,
     }
 }
@@ -992,7 +994,7 @@ export default function KMeansDemo() {
                                     <div className="bg-well rounded-xl p-4 border border-line">
                                         <div className="text-sm text-muted mb-1">Silhouette</div>
                                         <div className="text-2xl font-bold text-ink">
-                                            {result.silhouette_score.toFixed(3)}
+                                            {result.silhouette_score === null ? 'n/a' : result.silhouette_score.toFixed(3)}
                                         </div>
                                     </div>
                                 </div>
