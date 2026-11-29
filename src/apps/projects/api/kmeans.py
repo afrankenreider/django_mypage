@@ -1,9 +1,13 @@
 """K-Means Clustering API endpoints for interactive demos."""
 
+import logging
+
 import numpy as np
 from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
+
+logger = logging.getLogger(__name__)
 
 
 def calculate_kmeans(
@@ -192,9 +196,10 @@ def kmeans_calculate(request):
 
         return Response(result)
 
-    except Exception as e:
+    except Exception:
+        logger.exception("K-means request failed")
         return Response(
-            {"error": str(e)},
+            {"error": "K-means calculation failed. Check the input and try again."},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR,
         )
 
