@@ -1,11 +1,19 @@
-"""Stock data API endpoints using Yahoo Finance."""
+"""Stock data API endpoints using Yahoo Finance.
 
+Errors from Yahoo Finance are logged in full on the server; responses carry
+only a fixed message, so library and environment details never reach the
+browser.
+"""
+
+import logging
 from typing import Any
 
 import yfinance as yf
 from django.http import JsonResponse
 from rest_framework.decorators import api_view
 from rest_framework.request import Request
+
+logger = logging.getLogger(__name__)
 
 
 @api_view(["GET"])
@@ -74,9 +82,10 @@ def get_stock_quote(request: Request) -> JsonResponse:
 
         return JsonResponse(quote_data)
 
-    except Exception as e:
+    except Exception:
+        logger.exception("Stock quote request failed")
         return JsonResponse(
-            {"error": f"Failed to fetch data for {symbol}: {str(e)}"},
+            {"error": f"Could not fetch a quote for {symbol}. Try again later."},
             status=500,
         )
 
@@ -155,9 +164,10 @@ def get_stock_history(request: Request) -> JsonResponse:
             }
         )
 
-    except Exception as e:
+    except Exception:
+        logger.exception("Stock history request failed")
         return JsonResponse(
-            {"error": f"Failed to fetch history for {symbol}: {str(e)}"},
+            {"error": f"Could not fetch price history for {symbol}. Try again later."},
             status=500,
         )
 
@@ -227,8 +237,9 @@ def get_multiple_quotes(request: Request) -> JsonResponse:
                 "industry": info.get("industry", ""),
             }
 
-        except Exception as e:
-            results[symbol] = {"error": str(e)}
+        except Exception:
+            logger.exception("Stock quote failed inside a multi-quote request")
+            results[symbol] = {"error": "Could not fetch a quote for this symbol."}
 
     return JsonResponse({"quotes": results})
 
@@ -273,8 +284,9 @@ def search_symbols(request: Request) -> JsonResponse:
 
         return JsonResponse({"results": results})
 
-    except Exception as e:
+    except Exception:
+        logger.exception("Stock symbol search failed")
         return JsonResponse(
-            {"error": f"Search failed: {str(e)}"},
+            {"error": "Search failed. Try again later."},
             status=500,
         )

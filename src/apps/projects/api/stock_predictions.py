@@ -7,6 +7,7 @@ DISCLAIMER: These predictions are for educational and learning purposes only.
 They should NOT be used as financial advice or for making investment decisions.
 """
 
+import logging
 import time
 from typing import Any
 
@@ -21,6 +22,23 @@ MAX_TRAINING_POINTS = 730  # Maximum historical data points for training
 MAX_FORECAST_HORIZON = 30  # Maximum days to forecast
 MAX_EXECUTION_TIME = 30  # Maximum seconds for model training
 MIN_TRAINING_POINTS = 30  # Minimum data points required for training
+
+logger = logging.getLogger(__name__)
+
+MODEL_NAMES = {
+    "arima": "ARIMA",
+    "xgboost": "XGBoost",
+    "catboost": "CatBoost",
+    "lightgbm": "LightGBM",
+}
+
+
+class ModelError(Exception):
+    """A model could not be fit or could not run.
+
+    The original exception is chained as the cause and logged by the view;
+    its text is never sent to the client.
+    """
 
 
 def _prepare_features(df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
@@ -118,7 +136,7 @@ def _arima_predict(
             },
         }
     except Exception as e:
-        raise ValueError(f"ARIMA model failed: {str(e)}") from e
+        raise ModelError("ARIMA model failed") from e
 
 
 def _xgboost_predict(
@@ -206,11 +224,9 @@ def _xgboost_predict(
             },
         }
     except ImportError as e:
-        raise ValueError(
-            "XGBoost is not installed. Please install xgboost package."
-        ) from e
+        raise ModelError("XGBoost is not installed") from e
     except Exception as e:
-        raise ValueError(f"XGBoost model failed: {str(e)}") from e
+        raise ModelError("XGBoost model failed") from e
 
 
 def _catboost_predict(
@@ -295,11 +311,9 @@ def _catboost_predict(
             },
         }
     except ImportError as e:
-        raise ValueError(
-            "CatBoost is not installed. Please install catboost package."
-        ) from e
+        raise ModelError("CatBoost is not installed") from e
     except Exception as e:
-        raise ValueError(f"CatBoost model failed: {str(e)}") from e
+        raise ModelError("CatBoost model failed") from e
 
 
 def _lightgbm_predict(
@@ -387,11 +401,9 @@ def _lightgbm_predict(
             },
         }
     except ImportError as e:
-        raise ValueError(
-            "LightGBM is not installed. Please install lightgbm package."
-        ) from e
+        raise ModelError("LightGBM is not installed") from e
     except Exception as e:
-        raise ValueError(f"LightGBM model failed: {str(e)}") from e
+        raise ModelError("LightGBM model failed") from e
 
 
 @api_view(["POST"])
@@ -546,11 +558,19 @@ def predict_stock_price(request: Request) -> JsonResponse:
 
         return JsonResponse(response_data)
 
-    except ValueError as e:
-        return JsonResponse({"error": str(e)}, status=400)
-    except Exception as e:
+    except ModelError:
+        logger.exception("Stock prediction model failed")
         return JsonResponse(
-            {"error": f"Prediction failed: {str(e)}"},
+            {
+                "error": f"The {MODEL_NAMES[model_type]} model could not be fit to "
+                f"{symbol}'s price history. Try another model or different settings."
+            },
+            status=400,
+        )
+    except Exception:
+        logger.exception("Stock prediction request failed")
+        return JsonResponse(
+            {"error": "Prediction failed. Try again later."},
             status=500,
         )
 

@@ -1,9 +1,13 @@
 """Linear Regression API endpoints for interactive demos."""
 
+import logging
+
 import numpy as np
 from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
+
+logger = logging.getLogger(__name__)
 
 
 def calculate_linear_regression(x: list, y: list) -> dict:
@@ -91,9 +95,12 @@ def linear_regression_calculate(request):
 
         return Response(result)
 
-    except Exception as e:
+    except Exception:
+        logger.exception("Linear regression request failed")
         return Response(
-            {"error": str(e)},
+            {
+                "error": "Linear regression calculation failed. Check the input and try again."
+            },
             status=status.HTTP_500_INTERNAL_SERVER_ERROR,
         )
 
