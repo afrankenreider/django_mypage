@@ -18,7 +18,8 @@
 //! No dependencies and no wasm-bindgen: the browser calls the `tk_*`
 //! functions and exchanges bytes through the module's memory.
 
-use std::collections::HashMap;
+use std::cmp::Reverse;
+use std::collections::{BinaryHeap, HashMap, HashSet};
 use std::hash::{BuildHasherDefault, Hasher};
 
 /// Token ids below this are raw bytes; merge `n` creates token `BYTES + n`.
@@ -54,6 +55,7 @@ impl Hasher for FxHasher {
 }
 
 type FxMap<K, V> = HashMap<K, V, BuildHasherDefault<FxHasher>>;
+type FxSet<K> = HashSet<K, BuildHasherDefault<FxHasher>>;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Class {
@@ -134,9 +136,9 @@ fn apply(ids: &mut Vec<u32>, left: u32, right: u32, token: u32) {
     ids.truncate(out);
 }
 
-/// Learn up to `max_merges` merges from `text`.
-pub fn train(text: &str, max_merges: usize) -> Vec<Merge> {
-    // Each distinct chunk once, with how often it occurs, in first-seen order.
+/// Each distinct chunk of `text` as byte tokens, with how often it occurs,
+/// in first-seen order.
+fn words_of(text: &str) -> Vec<(Vec<u32>, u32)> {
     let mut index: FxMap<&str, usize> = FxMap::default();
     let mut words: Vec<(Vec<u32>, u32)> = Vec::new();
     for chunk in pretokenize(text) {
@@ -148,31 +150,85 @@ pub fn train(text: &str, max_merges: usize) -> Vec<Merge> {
             }
         }
     }
+    words
+}
+
+type Pair = (u32, u32);
+
+/// Learn up to `max_merges` merges from `text`.
+///
+/// Pair counts are kept up to date as merges happen instead of recounted:
+/// a merge only revisits the words that contain the merged pair. A max-heap
+/// ordered by count, then by the smallest pair, picks the next merge;
+/// entries whose count has since changed are skipped when they surface.
+/// The result is the same as recounting every pair before each merge.
+pub fn train(text: &str, max_merges: usize) -> Vec<Merge> {
+    let mut words = words_of(text);
+    let mut counts: FxMap<Pair, u32> = FxMap::default();
+    let mut holders: FxMap<Pair, FxSet<usize>> = FxMap::default();
+    for (at, (ids, weight)) in words.iter().enumerate() {
+        for pair in ids.windows(2) {
+            let key = (pair[0], pair[1]);
+            *counts.entry(key).or_insert(0) += weight;
+            holders.entry(key).or_default().insert(at);
+        }
+    }
+    let mut heap: BinaryHeap<(u32, Reverse<Pair>)> = counts
+        .iter()
+        .map(|(&pair, &count)| (count, Reverse(pair)))
+        .collect();
 
     let mut merges = Vec::with_capacity(max_merges);
-    let mut counts: FxMap<(u32, u32), u32> = FxMap::default();
+    let mut touched: FxSet<Pair> = FxSet::default();
     while merges.len() < max_merges {
-        counts.clear();
-        for (ids, weight) in &words {
-            for pair in ids.windows(2) {
-                *counts.entry((pair[0], pair[1])).or_insert(0) += weight;
-            }
-        }
-        let best = counts
-            .iter()
-            .max_by(|a, b| a.1.cmp(b.1).then_with(|| b.0.cmp(a.0)))
-            .map(|(&pair, &count)| (pair, count));
-        let Some(((left, right), count)) = best else {
+        let Some((count, Reverse(pair))) = heap.pop() else {
             break;
         };
+        if counts.get(&pair).copied().unwrap_or(0) != count {
+            continue;
+        }
         if count < 2 {
             break;
         }
         let token = BYTES + merges.len() as u32;
-        for (ids, _) in words.iter_mut() {
-            apply(ids, left, right, token);
+        let mut affected: Vec<usize> = holders
+            .remove(&pair)
+            .unwrap_or_default()
+            .into_iter()
+            .collect();
+        affected.sort_unstable();
+        touched.clear();
+        for at in affected {
+            let (ids, weight) = &mut words[at];
+            if !ids.windows(2).any(|w| (w[0], w[1]) == pair) {
+                continue;
+            }
+            for w in ids.windows(2) {
+                let key = (w[0], w[1]);
+                if let Some(value) = counts.get_mut(&key) {
+                    *value -= *weight;
+                }
+                touched.insert(key);
+            }
+            apply(ids, pair.0, pair.1, token);
+            for w in ids.windows(2) {
+                let key = (w[0], w[1]);
+                *counts.entry(key).or_insert(0) += *weight;
+                holders.entry(key).or_default().insert(at);
+                touched.insert(key);
+            }
         }
-        merges.push(Merge { left, right, count });
+        for key in &touched {
+            let value = counts.get(key).copied().unwrap_or(0);
+            if value > 0 {
+                heap.push((value, Reverse(*key)));
+            }
+        }
+        merges.push(Merge {
+            left: pair.0,
+            right: pair.1,
+            count,
+        });
     }
     merges
 }
@@ -319,6 +375,124 @@ pub unsafe extern "C" fn tk_encode(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The plain version: recount every pair before each merge. The fast
+    /// trainer has to give exactly the same merges.
+    fn train_naive(text: &str, max_merges: usize) -> Vec<Merge> {
+        let mut words = words_of(text);
+        let mut merges = Vec::new();
+        let mut counts: FxMap<Pair, u32> = FxMap::default();
+        while merges.len() < max_merges {
+            counts.clear();
+            for (ids, weight) in &words {
+                for pair in ids.windows(2) {
+                    *counts.entry((pair[0], pair[1])).or_insert(0) += weight;
+                }
+            }
+            let best = counts
+                .iter()
+                .max_by(|a, b| a.1.cmp(b.1).then_with(|| b.0.cmp(a.0)));
+            let Some((&(left, right), &count)) = best else {
+                break;
+            };
+            if count < 2 {
+                break;
+            }
+            let token = BYTES + merges.len() as u32;
+            for (ids, _) in words.iter_mut() {
+                apply(ids, left, right, token);
+            }
+            merges.push(Merge { left, right, count });
+        }
+        merges
+    }
+
+    /// Deterministic pseudo-text: words drawn from a skewed vocabulary with
+    /// punctuation, numbers, and some multi-byte characters.
+    fn synthetic(seed: u64, words: usize) -> String {
+        let vocabulary = [
+            "the",
+            "of",
+            "and",
+            "to",
+            "a",
+            "in",
+            "for",
+            "is",
+            "on",
+            "that",
+            "by",
+            "this",
+            "with",
+            "finance",
+            "platform",
+            "analytics",
+            "report",
+            "data",
+            "team",
+            "merge",
+            "token",
+            "naïve",
+            "café",
+            "Zürich",
+            "東京",
+            "2026",
+            "3.14",
+            "--",
+            "(",
+            ")",
+            ",",
+            ".",
+        ];
+        let mut state = seed;
+        let mut out = String::new();
+        for _ in 0..words {
+            state = state
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
+            let roll = (state >> 33) as usize;
+            // Squaring skews the draw toward the front of the list, like real text.
+            let pick = (roll % vocabulary.len()) * (roll % vocabulary.len()) / vocabulary.len();
+            out.push_str(vocabulary[pick]);
+            out.push(if roll.is_multiple_of(17) { '\n' } else { ' ' });
+        }
+        out
+    }
+
+    #[test]
+    fn fast_training_matches_the_plain_version() {
+        for (seed, words, merges) in [(1, 2_000, 300), (2, 20_000, 1_500), (3, 400, 50)] {
+            let text = synthetic(seed, words);
+            assert_eq!(
+                train(&text, merges),
+                train_naive(&text, merges),
+                "seed {seed}"
+            );
+        }
+        assert_eq!(train(SAMPLE, 500), train_naive(SAMPLE, 500));
+    }
+
+    /// Run with TOKENIZER_CORPUS=path cargo test --release -- --ignored
+    #[test]
+    #[ignore]
+    fn fast_training_matches_the_plain_version_on_a_corpus() {
+        let path = std::env::var("TOKENIZER_CORPUS").expect("set TOKENIZER_CORPUS");
+        let text = std::fs::read_to_string(path).expect("read corpus");
+        let merges: usize =
+            std::env::var("TOKENIZER_MERGES").map_or(2_000, |value| value.parse().expect("number"));
+        let start = std::time::Instant::now();
+        let fast = train(&text, merges);
+        let fast_time = start.elapsed();
+        let start = std::time::Instant::now();
+        let plain = train_naive(&text, merges);
+        eprintln!(
+            "{} merges: fast {:?}, plain {:?}",
+            fast.len(),
+            fast_time,
+            start.elapsed()
+        );
+        assert_eq!(fast, plain);
+    }
 
     fn pairs(merges: &[Merge]) -> Vec<(u32, u32)> {
         merges
