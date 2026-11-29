@@ -17,7 +17,7 @@ export const demos: Demo[] = [
   {
     title: 'Linear Regression',
     description:
-      'Fit a line to a dataset, then check the residuals and diagnostics to see how good the fit really is.',
+      'Fit a line to a dataset, then check the residuals and diagnostics.',
     category: 'Statistical modeling',
     link: '/projects/linear-regression',
     kind: 'regression',

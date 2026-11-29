@@ -20,12 +20,6 @@ import RestartAltIcon from '@mui/icons-material/RestartAlt'
 import SkipNextIcon from '@mui/icons-material/SkipNext'
 import TrackChangesIcon from '@mui/icons-material/TrackChanges'
 import BarChartIcon from '@mui/icons-material/BarChart'
-import ShoppingCartIcon from '@mui/icons-material/ShoppingCart'
-import ImageIcon from '@mui/icons-material/Image'
-import ArticleIcon from '@mui/icons-material/Article'
-import SearchIcon from '@mui/icons-material/Search'
-import LocationCityIcon from '@mui/icons-material/LocationCity'
-import BiotechIcon from '@mui/icons-material/Biotech'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import WarningIcon from '@mui/icons-material/Warning'
 import CancelIcon from '@mui/icons-material/Cancel'
@@ -440,7 +434,7 @@ export default function KMeansDemo() {
         { id: 'intro', label: 'Introduction', icon: SchoolIcon },
         { id: 'math', label: 'How It Works', icon: CalculateIcon },
         { id: 'interactive', label: 'Interactive Demo', icon: TouchAppIcon },
-        { id: 'usecases', label: 'Applications', icon: TipsAndUpdatesIcon },
+        { id: 'usecases', label: 'When to use it', icon: TipsAndUpdatesIcon },
     ]
 
     return (
@@ -453,7 +447,7 @@ export default function KMeansDemo() {
 
                   kind="kmeans"
 
-                  lede="I use this demo to explain clustering decisions in a practical way, including where k-means works well and where it does not."
+                  lede="Run k-means on sample datasets or on points you place, then step through each iteration as points are reassigned and the centroids move."
 
                 />
 
@@ -510,10 +504,7 @@ export default function KMeansDemo() {
                         </div>
 
                         <div className="bg-well backdrop-blur-sm rounded-3xl border border-line/50 p-8 shadow-sm">
-                            <h2 className="display-heading text-3xl mb-2">Key Characteristics</h2>
-                            <p className="text-muted mb-6">
-                                Understanding what makes k-means unique and when to use it.
-                            </p>
+                            <h2 className="display-heading text-3xl mb-6">Key Characteristics</h2>
 
                             <div className="grid md:grid-cols-2 gap-6">
                                 <div className="space-y-4">
@@ -1018,66 +1009,6 @@ export default function KMeansDemo() {
                         animate={{ opacity: 1, y: 0 }}
                         className="space-y-8"
                     >
-                        <div className="bg-well backdrop-blur-sm rounded-3xl border border-line/50 p-8 shadow-sm">
-                            <h2 className="display-heading text-3xl mb-6">Real-World Applications</h2>
-                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                <div className="bg-well rounded-xl p-6 border border-line">
-                                    <div className="w-12 h-12 demo-icon rounded-xl flex items-center justify-center mb-4 shadow-lg">
-                                        <ShoppingCartIcon sx={{ fontSize: 24 }} />
-                                    </div>
-                                    <h3 className="text-lg font-semibold text-ink mb-2">Customer Segmentation</h3>
-                                    <p className="text-sm text-muted">
-                                        Group customers by behavior, demographics, or purchase patterns for targeted marketing
-                                    </p>
-                                </div>
-                                <div className="bg-well rounded-xl p-6 border border-line">
-                                    <div className="w-12 h-12 demo-icon rounded-xl flex items-center justify-center mb-4 shadow-lg">
-                                        <ImageIcon sx={{ fontSize: 24 }} />
-                                    </div>
-                                    <h3 className="text-lg font-semibold text-ink mb-2">Image Compression</h3>
-                                    <p className="text-sm text-muted">
-                                        Reduce color palettes by clustering similar colors, decreasing file size
-                                    </p>
-                                </div>
-                                <div className="bg-well rounded-xl p-6 border border-line">
-                                    <div className="w-12 h-12 demo-icon rounded-xl flex items-center justify-center mb-4 shadow-lg">
-                                        <ArticleIcon sx={{ fontSize: 24 }} />
-                                    </div>
-                                    <h3 className="text-lg font-semibold text-ink mb-2">Document Classification</h3>
-                                    <p className="text-sm text-muted">
-                                        Organize articles, emails, or documents into topics automatically
-                                    </p>
-                                </div>
-                                <div className="bg-well rounded-xl p-6 border border-line">
-                                    <div className="w-12 h-12 demo-icon rounded-xl flex items-center justify-center mb-4 shadow-lg">
-                                        <SearchIcon sx={{ fontSize: 24 }} />
-                                    </div>
-                                    <h3 className="text-lg font-semibold text-ink mb-2">Anomaly Detection</h3>
-                                    <p className="text-sm text-muted">
-                                        Identify outliers that don't fit well into any cluster (fraud, defects)
-                                    </p>
-                                </div>
-                                <div className="bg-well rounded-xl p-6 border border-line">
-                                    <div className="w-12 h-12 demo-icon rounded-xl flex items-center justify-center mb-4 shadow-lg">
-                                        <LocationCityIcon sx={{ fontSize: 24 }} />
-                                    </div>
-                                    <h3 className="text-lg font-semibold text-ink mb-2">Geographic Clustering</h3>
-                                    <p className="text-sm text-muted">
-                                        Find optimal locations for stores, warehouses, or service centers
-                                    </p>
-                                </div>
-                                <div className="bg-well rounded-xl p-6 border border-line">
-                                    <div className="w-12 h-12 demo-icon rounded-xl flex items-center justify-center mb-4 shadow-lg">
-                                        <BiotechIcon sx={{ fontSize: 24 }} />
-                                    </div>
-                                    <h3 className="text-lg font-semibold text-ink mb-2">Gene Expression</h3>
-                                    <p className="text-sm text-muted">
-                                        Group genes with similar expression patterns in biological research
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
                         <div className="bg-well backdrop-blur-sm rounded-3xl border border-line/50 p-8 shadow-sm">
                             <h2 className="display-heading text-3xl mb-6">When to Use K-Means</h2>
                             <div className="grid md:grid-cols-2 gap-8">

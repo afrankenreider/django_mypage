@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import CareerTimeline from '../components/CareerTimeline'
 import PageHeader from '../components/PageHeader'
 import { careerSummary } from '../data/career'
@@ -44,27 +43,6 @@ export default function About() {
           Senior Manager, Digital Architecture at Caterpillar.
         </p>
       </PageHeader>
-
-      <Section title="Background">
-        <div className="body-copy max-w-[65ch] space-y-5 text-lg">
-          <p>
-            In my current position at Caterpillar, I lead a team of architects and software engineers building an enterprise analytics platform for global finance. Our team is responsible for developing frontend and backend applications, infrastructure as code, and our internal AI harness.
-          </p>
-          <p>
-            I started at C.H. Robinson in 2018 as a data analyst on operational and financial reporting. When the company moved its data to Snowflake, I owned one of the data domains and retired hundreds of ad hoc reports along the way. As a data scientist there I built APIs and web apps for the pricing teams and a self-service reporting system on Airflow and Kubernetes.
-          </p>
-          <p>
-            At Caterpillar I built Earthmoving Mission Control, which put the division&apos;s reports, web apps, and models in one place, and took it from proof of concept to division-wide use in six months. I then managed the analytics team behind it: six data scientists, more than 90 Power BI reports, and six web apps. I moved into my current role in 2026.
-          </p>
-          <p>
-            The rest of this site is my work history and a few demos you can run in the browser. I also wrote up{' '}
-            <Link to="/how-its-built" className="text-link">
-              how this site is built
-            </Link>
-            .
-          </p>
-        </div>
-      </Section>
 
       <section className="frame-section">
         <div className="apple-section py-14 sm:py-20">

@@ -124,8 +124,9 @@ Other rules:
 - Grids of cells share borders: a `gap: 1px` grid over a `--hairline`
   background with `--page-bg` cells (`.bento`).
 - Home is the hero sheet, selected work (a ruled ledger, `.work-row`), the
-  demo bento, the career timeline, and the contact block. About holds
-  background, experience, recognition, tools, and education; there is no
+  demo bento, the career timeline, and the contact block. About opens
+  with experience, then recognition, tools, and education, with no prose
+  background section; there is no
   separate skills page (`/skills` redirects to `/about`). Facts on both
   pages come from the resume, through `src/data/career.ts` and
   `src/data/profile.ts`. The public email is the only contact detail on
@@ -259,3 +260,8 @@ Framer Motion is reserved for the demos and loads with them through
 - Be accurate about the stack: the regression, k-means, and neural network
   demos compute in the browser; only the finance dashboard calls Django.
 - Sentence case; no exclamation marks; no "X, not Y" slogans.
+- Demo copy says what the demo does and what it runs on. It never claims
+  the demo is used to teach or explain something to a team or the business.
+- No generic filler: no lists of industries a method is "used in", no
+  conversational headings ("Want to talk shop?"), no lines that only set a
+  mood. If a sentence carries no fact, cut it.
