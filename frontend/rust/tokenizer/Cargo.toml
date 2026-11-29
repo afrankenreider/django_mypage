@@ -1,0 +1,11 @@
+[package]
+name = "tokenizer"
+version = "0.1.0"
+edition = "2021"
+description = "Byte-level BPE trainer and encoder for the site's tokenizer demo, compiled to WebAssembly"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
