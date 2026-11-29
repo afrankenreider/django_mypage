@@ -123,9 +123,13 @@ Other rules:
   shared-border grids, the hero sheet, and the demo header.
 - Grids of cells share borders: a `gap: 1px` grid over a `--hairline`
   background with `--page-bg` cells (`.bento`).
-- Home is the hero sheet, the demo bento, the career timeline, and the
-  contact block. About holds background, experience, tools, and education;
-  there is no separate skills page (`/skills` redirects to `/about`).
+- Home is the hero sheet, selected work (a ruled ledger, `.work-row`), the
+  demo bento, the career timeline, and the contact block. About holds
+  background, experience, recognition, tools, and education; there is no
+  separate skills page (`/skills` redirects to `/about`). Facts on both
+  pages come from the resume, through `src/data/career.ts` and
+  `src/data/profile.ts`. The public email is the only contact detail on
+  the site.
 - How it's built (`/how-its-built`, `HowItsBuilt.tsx`) opens with Fig. 6
   on a sticky drawing grid beside the layer ledger (`.build-sheet`), then
   the request trace, the token sheet and type specimens, the painter's
