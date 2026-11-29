@@ -106,7 +106,9 @@ automatically). Two of them are symlinks to their canonical copies in
 
 ## Before you finish
 
-1. `make check` passes (ruff, tsc, pytest).
+1. `make check` passes (the pre-commit hooks, ruff, tsc, pytest, and the
+   Rust checks). Run `make install` once per clone so the pre-commit hook
+   also runs on every commit.
 2. For UI changes, view the page at mobile and desktop widths in both color
    schemes.
 3. If you changed the frontend for production, run `make build` so

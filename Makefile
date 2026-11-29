@@ -99,7 +99,7 @@ rust-check: ## Format-check, lint, and test the Rust crates (skipped without car
 		cd $(RUST) && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test --release; \
 	else echo "cargo not found: skipping Rust checks"; fi
 
-check: lint typecheck test rust-check ## Run everything CI runs
+check: pre-commit lint typecheck test rust-check ## Run everything CI runs
 
 pre-commit: ## Run all pre-commit hooks on every file
 	$(UV) run pre-commit run --all-files

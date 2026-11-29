@@ -9,4 +9,3 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-
