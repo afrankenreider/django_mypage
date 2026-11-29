@@ -3,26 +3,7 @@ import { Link } from 'react-router-dom'
 import CareerTimeline from '../components/CareerTimeline'
 import PageHeader from '../components/PageHeader'
 import { careerSummary } from '../data/career'
-
-const education = [
-  {
-    degree: "Master's, Management Information Systems",
-    school: 'Northern Illinois University',
-    period: '2017 to 2018',
-  },
-  {
-    degree: 'Operations and Information Management, emphasis in Information Systems',
-    school: 'Northern Illinois University',
-    period: '2013 to 2017',
-  },
-]
-
-const tools = [
-  { area: 'Languages', items: 'Python, SQL, R, JavaScript, TypeScript' },
-  { area: 'Web', items: 'Django, FastAPI, React, HTML, CSS' },
-  { area: 'Data', items: 'Airflow, dbt, Snowflake, PostgreSQL, Power BI' },
-  { area: 'Infrastructure', items: 'Azure, Docker, Kubernetes, Linux, Git, Jenkins' },
-]
+import { awards, education, tools } from '../data/profile'
 
 interface EntryProps {
   period: string
@@ -30,7 +11,7 @@ interface EntryProps {
   children: ReactNode
 }
 
-/** One ruled row of the experience or education ledger. */
+/** One ruled row of the education ledger. */
 function Entry({ period, title, children }: EntryProps) {
   return (
     <li className="grid gap-x-8 gap-y-2 border-b hairline py-6 sm:grid-cols-[10rem_minmax(0,1fr)]">
@@ -43,33 +24,47 @@ function Entry({ period, title, children }: EntryProps) {
   )
 }
 
+/** A section with its heading in the left four columns. */
+function Section({ title, children, last = false }: { title: string; children: ReactNode; last?: boolean }) {
+  return (
+    <section className="frame-section">
+      <div className={`apple-section grid gap-x-16 gap-y-8 pt-14 sm:pt-20 lg:grid-cols-12 ${last ? 'pb-24' : 'pb-14 sm:pb-20'}`}>
+        <h2 className="display-heading text-2xl lg:col-span-4">{title}</h2>
+        <div className="lg:col-span-8">{children}</div>
+      </div>
+    </section>
+  )
+}
+
 export default function About() {
   return (
     <div className="apple-page">
       <PageHeader title="About me">
-        <p>Senior Manager, Digital Architecture at Caterpillar.</p>
+        <p>
+          Senior Manager, Digital Architecture at Caterpillar. I build data platforms and lead the teams that run them.
+        </p>
       </PageHeader>
 
-      <section className="frame-section">
-        <div className="apple-section grid gap-x-16 gap-y-8 py-14 sm:py-20 lg:grid-cols-12">
-          <h2 className="display-heading text-2xl lg:col-span-4">Background</h2>
-          <div className="body-copy max-w-[65ch] space-y-5 text-lg lg:col-span-8">
-            <p>
-              My team at Caterpillar builds the analytics platform used by global finance. We write the application, we built the AI chat inside it, and we manage the Azure infrastructure it is hosted on.
-            </p>
-            <p>
-              I started at C.H. Robinson in 2018 as a data analyst. I spent about three years on dashboards and automation bots, then moved to data science, where I built a pricing API for intermodal quotes and ran ETL pipelines in Airflow. I joined Caterpillar in 2023 as a data scientist and built Earthmoving Mission Control, which put the division's reports, web apps, and models in one place. I started managing the analytics team in 2024 and moved into my current role in 2026.
-            </p>
-            <p>
-              I work mostly in Python, SQL, R, JavaScript, and TypeScript. The rest of this site is my work history and some side projects, including a few machine learning demos you can run in the browser. I also wrote up{' '}
-              <Link to="/how-its-built" className="text-link">
-                how this site is built
-              </Link>
-              .
-            </p>
-          </div>
+      <Section title="Background">
+        <div className="body-copy max-w-[65ch] space-y-5 text-lg">
+          <p>
+            I lead the team building Caterpillar&apos;s analytics platform for global finance. We write the backend and frontend, build the AI chat inside it and the harness around the model, and run the Azure infrastructure it sits on.
+          </p>
+          <p>
+            I started at C.H. Robinson in 2018 as a data analyst on operational and financial reporting. When the company moved its data to Snowflake, I owned one of the data domains and retired hundreds of ad hoc reports along the way. As a data scientist there I built APIs and web apps for the pricing teams and a self-service reporting system on Airflow and Kubernetes.
+          </p>
+          <p>
+            At Caterpillar I built Earthmoving Mission Control, which put the division&apos;s reports, web apps, and models in one place, and took it from proof of concept to division-wide use in six months. I then managed the analytics team behind it: six data scientists, more than 90 Power BI reports, and six web apps. I moved into my current role in 2026.
+          </p>
+          <p>
+            The rest of this site is my work history and a few demos you can run in the browser. I also wrote up{' '}
+            <Link to="/how-its-built" className="text-link">
+              how this site is built
+            </Link>
+            .
+          </p>
         </div>
-      </section>
+      </Section>
 
       <section className="frame-section">
         <div className="apple-section py-14 sm:py-20">
@@ -83,32 +78,45 @@ export default function About() {
         </div>
       </section>
 
-      <section className="frame-section">
-        <div className="apple-section grid gap-x-16 gap-y-8 py-14 sm:py-20 lg:grid-cols-12">
-          <h2 className="display-heading text-2xl lg:col-span-4">Tools</h2>
-          <dl className="spec lg:col-span-8">
-            {tools.map((tool) => (
-              <div key={tool.area}>
-                <dt>{tool.area}</dt>
-                <dd>{tool.items}</dd>
-              </div>
-            ))}
-          </dl>
+      <Section title="Recognition">
+        <div className="space-y-8">
+          {awards.map((group) => (
+            <div key={group.org}>
+              <h3 className="annot">{group.org}</h3>
+              <dl className="spec mt-2" style={{ gridTemplateColumns: 'minmax(8.5rem, auto) minmax(0, 1fr)' }}>
+                {group.items.map((award) => (
+                  <div key={award.name}>
+                    <dt>{award.years}</dt>
+                    <dd>{award.name}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="frame-section">
-        <div className="apple-section grid gap-x-16 gap-y-8 pb-24 pt-14 sm:pt-20 lg:grid-cols-12">
-          <h2 className="display-heading text-2xl lg:col-span-4">Education</h2>
-          <ol className="border-t hairline lg:col-span-8">
-            {education.map((item) => (
-              <Entry key={item.degree} period={item.period} title={item.degree}>
-                <p className="mt-1 text-sm text-muted">{item.school}</p>
-              </Entry>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <Section title="Tools">
+        <dl className="spec">
+          {tools.map((tool) => (
+            <div key={tool.area}>
+              <dt>{tool.area}</dt>
+              <dd>{tool.items}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section title="Education" last>
+        <ol className="border-t hairline">
+          {education.map((item) => (
+            <Entry key={item.degree} period={item.period} title={item.degree}>
+              <p className="body-copy mt-1">{item.note}</p>
+              <p className="mt-1 text-sm text-muted">{item.school}</p>
+            </Entry>
+          ))}
+        </ol>
+      </Section>
     </div>
   )
 }

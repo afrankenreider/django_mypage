@@ -6,6 +6,7 @@ import DemoGlyph from '../components/DemoGlyph'
 import MachineFigure from '../components/anatomy/MachineFigure'
 import SocialLinks, { CONTACT_EMAIL } from '../components/SocialLinks'
 import { careerSummary } from '../data/career'
+import { selectedWork } from '../data/profile'
 import { browserDemoCount, countWord, demos } from '../data/demos'
 import { demoFigure } from '../data/figures'
 import { enterIndex } from '../utils/motion'
@@ -29,7 +30,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="body-copy enter mt-8 max-w-[46ch] text-lg sm:mt-10 sm:text-xl" style={enterIndex(4)}>
-              I lead the team that builds Caterpillar's analytics platform for global finance. I've worked in data and analytics since 2018.
+              I lead the team building Caterpillar's analytics platform for global finance: the application, the AI chat inside it, and the Azure infrastructure it runs on. Before that I built Earthmoving Mission Control and ran the team behind its 90+ Power BI reports.
             </p>
             <div className="enter mt-8 flex flex-wrap items-center gap-3 sm:mt-10" style={enterIndex(5)}>
               <Link to="/projects" className="quiet-link">
@@ -47,6 +48,23 @@ export default function Home() {
             <div aria-hidden="true" className="sheet-grid absolute inset-0 -z-10" />
             <MachineFigure />
           </div>
+        </div>
+      </section>
+
+      <section className="frame-section">
+        <div className="apple-section py-16 sm:py-24">
+          <h2 className="display-heading display-section">Selected work</h2>
+          <ol className="mt-10 border-t hairline sm:mt-12">
+            {selectedWork.map((work) => (
+              <li key={work.title} className="work-row">
+                <p className="annot">
+                  {work.where} / {work.when}
+                </p>
+                <h3 className="text-lg font-medium text-ink">{work.title}</h3>
+                <p className="body-copy max-w-[62ch]">{work.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
