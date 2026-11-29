@@ -1,0 +1,12 @@
+# The site's Rust crates, each compiled to WebAssembly for one demo.
+# Build them with `make wasm` from the repository root.
+[workspace]
+members = ["montecarlo", "tokenizer"]
+resolver = "2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -8,8 +8,9 @@ NPM     ?= npm
 MANAGE  := $(UV) run python manage.py
 FE      := frontend
 COMPOSE := docker compose -f docker/docker-compose.yaml
-RUST    := $(FE)/rust/montecarlo
-WASM    := $(FE)/src/wasm/montecarlo.wasm
+RUST    := $(FE)/rust
+CRATES  := montecarlo tokenizer
+WASM    := $(FE)/src/wasm
 
 BACKEND_PORT  ?= 8000
 FRONTEND_PORT ?= 3000
@@ -93,7 +94,7 @@ test: ## Run the Python test suite
 coverage: ## Run tests with a coverage report (HTML in htmlcov/)
 	$(UV) run pytest --cov --cov-report=term-missing --cov-report=html
 
-rust-check: ## Format-check, lint, and test the Rust crate (skipped without cargo)
+rust-check: ## Format-check, lint, and test the Rust crates (skipped without cargo)
 	@if command -v cargo >/dev/null; then \
 		cd $(RUST) && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test --release; \
 	else echo "cargo not found: skipping Rust checks"; fi
@@ -106,10 +107,10 @@ pre-commit: ## Run all pre-commit hooks on every file
 ##@ Build and deploy
 
 .PHONY: build wasm collectstatic docker-up docker-down
-wasm: ## Rebuild the Rust Monte Carlo engine into frontend/src/wasm (commit the result)
+wasm: ## Rebuild the Rust crates into frontend/src/wasm (commit the results)
 	cd $(RUST) && cargo build --release --target wasm32-unknown-unknown
-	mkdir -p $(dir $(WASM))
-	cp $(RUST)/target/wasm32-unknown-unknown/release/montecarlo.wasm $(WASM)
+	mkdir -p $(WASM)
+	for crate in $(CRATES); do cp $(RUST)/target/wasm32-unknown-unknown/release/$$crate.wasm $(WASM)/; done
 
 build: ## Build the frontend into staticfiles/frontend
 	cd $(FE) && $(NPM) run build

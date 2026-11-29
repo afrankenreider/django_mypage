@@ -90,6 +90,17 @@ export const demos: Demo[] = [
     runtime: 'In the browser, Rust compiled to WebAssembly',
     stack: ['Rust', 'WebAssembly', 'TypeScript', 'Web Worker'],
   },
+  {
+    title: 'BPE Tokenizer',
+    description:
+      'Train a byte-level BPE tokenizer on half a megabyte of public-domain speeches, this site, or your own text, and see how a sentence splits as the vocabulary grows to thousands of tokens.',
+    category: 'Language models',
+    link: '/projects/tokenizer',
+    kind: 'tokenizer',
+    capabilities: ['Merge by merge', 'Token boundaries', 'Compression curve'],
+    runtime: 'In the browser, Rust compiled to WebAssembly',
+    stack: ['Rust', 'WebAssembly', 'TypeScript', 'Web Worker'],
+  },
 ]
 
 const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']

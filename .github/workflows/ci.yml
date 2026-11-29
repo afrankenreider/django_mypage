@@ -88,11 +88,11 @@ jobs:
         run: npx vite build --outDir "$RUNNER_TEMP/frontend-dist"
 
   rust:
-    name: Rust Engine
+    name: Rust Crates
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: frontend/rust/montecarlo
+        working-directory: frontend/rust
     steps:
       - uses: actions/checkout@v4
 
@@ -111,5 +111,7 @@ jobs:
       - name: Check the committed WebAssembly is current
         run: |
           cargo build --release --target wasm32-unknown-unknown
-          cmp target/wasm32-unknown-unknown/release/montecarlo.wasm ../../src/wasm/montecarlo.wasm \
-            || (echo "frontend/src/wasm/montecarlo.wasm is stale: run make wasm and commit it" && exit 1)
+          for crate in montecarlo tokenizer; do
+            cmp target/wasm32-unknown-unknown/release/$crate.wasm ../src/wasm/$crate.wasm \
+              || (echo "frontend/src/wasm/$crate.wasm is stale: run make wasm and commit it" && exit 1)
+          done

@@ -20,6 +20,7 @@ const FinanceDashboard = lazy(() => import('./pages/FinanceDashboard'))
 const DagSchedulerDemo = lazy(() => import('./pages/DagSchedulerDemo'))
 const GradientBoostingDemo = lazy(() => import('./pages/GradientBoostingDemo'))
 const MonteCarloDemo = lazy(() => import('./pages/MonteCarloDemo'))
+const TokenizerDemo = lazy(() => import('./pages/TokenizerDemo'))
 
 function App() {
   return (
@@ -39,6 +40,7 @@ function App() {
           <Route path="projects/dag-scheduler" element={<DagSchedulerDemo />} />
           <Route path="projects/gradient-boosting" element={<GradientBoostingDemo />} />
           <Route path="projects/monte-carlo" element={<MonteCarloDemo />} />
+          <Route path="projects/tokenizer" element={<TokenizerDemo />} />
         </Route>
       </Route>
     </Routes>

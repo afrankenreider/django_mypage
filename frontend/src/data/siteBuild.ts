@@ -80,6 +80,7 @@ export const routes = [
   { path: '/projects/dag-scheduler', eager: false },
   { path: '/projects/gradient-boosting', eager: false },
   { path: '/projects/monte-carlo', eager: false },
+  { path: '/projects/tokenizer', eager: false },
 ] as const
 
 export interface Endpoint {
@@ -178,7 +179,7 @@ export const pipeline: PipelineStep[] = [
     stage: 'Pull request',
     title: 'CI runs four jobs',
     detail:
-      'GitHub Actions runs pre-commit, runs pytest against a Postgres 16 service, type-checks and builds the frontend, and tests the Rust engine, then rebuilds it and checks the bytes match the committed WebAssembly.',
+      'GitHub Actions runs pre-commit, runs pytest against a Postgres 16 service, type-checks and builds the frontend, and tests the Rust crates, then rebuilds them and checks the bytes match the committed WebAssembly modules.',
   },
   {
     stage: 'Build',
@@ -202,5 +203,5 @@ export const commands = [
   { command: 'make dev', does: 'Django on :8000 and Vite on :3000, with /api proxied' },
   { command: 'make check', does: 'ruff, tsc, and pytest in one command' },
   { command: 'make build', does: 'The production bundle into staticfiles/frontend' },
-  { command: 'make wasm', does: 'The Rust engine into frontend/src/wasm, to commit' },
+  { command: 'make wasm', does: 'The Rust crates into frontend/src/wasm, to commit' },
 ]

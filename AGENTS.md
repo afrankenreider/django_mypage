@@ -24,8 +24,8 @@ Use the Makefile. `make help` lists every target.
 | Run tests | `make test` |
 | Everything CI checks | `make check` |
 | Production frontend build | `make build` |
-| Rebuild the Rust engine to WebAssembly | `make wasm` (commit the `.wasm`) |
-| Test and lint the Rust crate | `make rust-check` (part of `make check`) |
+| Rebuild the Rust crates to WebAssembly | `make wasm` (commit the `.wasm` files) |
+| Test and lint the Rust crates | `make rust-check` (part of `make check`) |
 
 Python dependencies are managed only with `uv` (`uv add`, `uv add --dev`).
 Never edit `uv.lock` by hand. Frontend dependencies use `npm` inside
@@ -39,12 +39,15 @@ Never edit `uv.lock` by hand. Frontend dependencies use `npm` inside
 - `frontend/src/pages/` - one component per route; `components/`, `hooks/`,
   `context/`, `types/`, `utils/` hold shared code.
 - `frontend/src/index.css` - design tokens (CSS custom properties).
-- `frontend/rust/montecarlo/` - the Rust Monte Carlo engine, compiled to
-  `frontend/src/wasm/montecarlo.wasm`. The toolchain is pinned in its
-  `rust-toolchain.toml`; CI rebuilds the module and fails if it differs from
-  the committed file, so run `make wasm` after any change to the crate.
-  `frontend/src/utils/monteCarlo.ts` mirrors it line for line; change both
-  together.
+- `frontend/rust/` - a Cargo workspace of Rust crates, each compiled to
+  `frontend/src/wasm/<crate>.wasm` for one demo: `montecarlo` and
+  `tokenizer`. The toolchain is pinned in `frontend/rust/rust-toolchain.toml`
+  and the release profile lives in the workspace `Cargo.toml`. CI rebuilds
+  every module and fails if one differs from the committed file, so run
+  `make wasm` after any change to a crate. `frontend/src/utils/monteCarlo.ts`
+  mirrors the Monte Carlo crate line for line; change both together. A new
+  crate goes in the workspace members, `CRATES` in the Makefile, and the CI
+  loop.
 - `staticfiles/frontend/` - Vite build output that Django serves. Regenerate
   it with `make build`; never edit it by hand.
 - `PRODUCT.md`, `DESIGN.md` - product context and the visual design system.
