@@ -241,6 +241,15 @@ Framer Motion is reserved for the demos and loads with them through
   datasets are in `src/data/boostingDatasets.ts` and the charts in
   `components/boosting/`. The charts draw at their real pixel width
   (`useElementWidth`), so tick labels stay legible on phones.
+- Monte Carlo demo (`MonteCarloDemo.tsx`): the engine exists twice, in
+  Rust (`frontend/rust/montecarlo`, compiled to WebAssembly with no
+  wasm-bindgen) and in TypeScript (`src/utils/monteCarlo.ts`), with the
+  same generator and operation order so a seed gives the same paths. Both
+  run in `src/workers/monteCarloWorker.ts`. Charts are in
+  `components/montecarlo/`: percentile bands are Signal at two opacities
+  with a Signal median, the worst 5% of endings are Signal, and the race
+  shows Rust in Signal and TypeScript in Sky. Runs over 40M random draws
+  wait for the Run button; runs over 400M are refused.
 - Chart series colors: Sky for data (points, residuals, training error),
   Signal for the model (the fit, the newest tree, the best stopping point),
   and ink for a second neutral series (test error). Mint is not used as a
