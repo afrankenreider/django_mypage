@@ -41,14 +41,14 @@ export default function About() {
     <div className="apple-page">
       <PageHeader title="About me">
         <p>
-          Senior Manager, Digital Architecture at Caterpillar. I build data platforms and lead the teams that run them.
+          Senior Manager, Digital Architecture at Caterpillar.
         </p>
       </PageHeader>
 
       <Section title="Background">
         <div className="body-copy max-w-[65ch] space-y-5 text-lg">
           <p>
-            I lead the team building Caterpillar&apos;s analytics platform for global finance. We write the backend and frontend, build the AI chat inside it and the harness around the model, and run the Azure infrastructure it sits on.
+            In my current position at Caterpillar, I lead a team of architects and software engineers building an enterprise analytics platform for global finance. Our team is responsible for developing frontend and backend applications, infrastructure as code, and our internal AI harness.
           </p>
           <p>
             I started at C.H. Robinson in 2018 as a data analyst on operational and financial reporting. When the company moved its data to Snowflake, I owned one of the data domains and retired hundreds of ad hoc reports along the way. As a data scientist there I built APIs and web apps for the pricing teams and a self-service reporting system on Airflow and Kubernetes.

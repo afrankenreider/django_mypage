@@ -14,16 +14,10 @@ export interface Work {
 /** Things I built or ran, newest first. */
 export const selectedWork: Work[] = [
   {
-    title: 'Analytics platform for global finance',
+    title: 'Enterprise analytics platform for global finance',
     where: 'Caterpillar',
     when: '2026 to now',
-    text: 'My team builds and runs it: the backend and frontend code, the AI chat interface and the harness around it, and the Azure infrastructure underneath.',
-  },
-  {
-    title: 'Hermes',
-    where: 'Caterpillar',
-    when: '2024',
-    text: 'A scheduler inside Mission Control that lets developers run Python on a timetable. It replaced about 20 manual data processes, and it is the reference point as we bring in a company-wide orchestration tool.',
+    text: 'I lead the architects and software engineers building it. We develop the frontend and backend applications, the infrastructure as code, and our internal AI harness.',
   },
   {
     title: 'Mission Control for Construction Industries',

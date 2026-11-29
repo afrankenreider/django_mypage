@@ -26,9 +26,10 @@ web
 ## Product Purpose
 
 A personal portfolio and demo site for Andrew Frankenreider, Senior Manager,
-Digital Architecture at Caterpillar. His team builds and scales an enterprise
-analytics platform for global finance: the backend and frontend code, the AI
-chat interface and its harness, and the Azure infrastructure that hosts it.
+Digital Architecture at Caterpillar. He leads a team of architects and
+software engineers building an enterprise analytics platform for global
+finance. The team develops the frontend and backend applications, the
+infrastructure as code, and the internal AI harness.
 
 The site records his experience and hosts interactive, browser-based demos of
 core methods (linear regression, k-means clustering, neural networks, market

@@ -55,7 +55,7 @@ export const roles: Role[] = [
     company: 'Caterpillar',
     start: '2026-08',
     summary:
-      "Lead the team building Caterpillar's enterprise analytics platform for global finance: the backend and frontend code, the AI chat interface and the harness around it, and the Azure infrastructure it runs on.",
+      'Lead a team of architects and software engineers building an enterprise analytics platform for global finance. The team develops the frontend and backend applications, the infrastructure as code, and our internal AI harness.',
   },
 ]
 
