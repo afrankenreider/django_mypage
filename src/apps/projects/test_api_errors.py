@@ -94,14 +94,21 @@ def test_kmeans_failure_hides_the_exception(
     assert response.json()["error"]
 
 
-def price_history(days: int = 200) -> pd.DataFrame:
-    """A smooth, positive price series with the columns yfinance returns."""
-    close = 100 + np.sin(np.arange(days) / 7) * 5 + np.arange(days) * 0.1
+def price_history(days: int = 200, seed: int = 7) -> pd.DataFrame:
+    """A seeded random walk with daily noise, shaped like yfinance output.
+
+    Real prices are noisy. A noise-free series (a pure sine and trend, for
+    example) becomes a perfectly periodic signal once ARIMA differences it,
+    and fitting that fails or succeeds depending on the platform's floating
+    point, which made an earlier version of this fixture flaky in CI.
+    """
+    rng = np.random.default_rng(seed)
+    close = 100 * np.exp(np.cumsum(rng.normal(0.0005, 0.015, days)))
     return pd.DataFrame(
         {
             "Open": close,
-            "High": close + 1,
-            "Low": close - 1,
+            "High": close * 1.01,
+            "Low": close * 0.99,
             "Close": close,
             "Volume": np.full(days, 1_000_000),
         },
