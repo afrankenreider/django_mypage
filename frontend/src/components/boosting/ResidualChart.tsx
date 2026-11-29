@@ -1,6 +1,6 @@
 import { useElementWidth } from '../../hooks/useElementWidth'
 import type { StepSeries } from './FitChart'
-import { formatTick, linear, stepPath, ticks, type Margin } from './plot'
+import { formatTick, linear, stepPath, ticks, type Margin } from '../charts/plot'
 
 interface ResidualChartProps {
   xs: number[]
