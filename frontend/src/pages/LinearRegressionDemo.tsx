@@ -23,12 +23,6 @@ import TouchAppIcon from '@mui/icons-material/TouchApp'
 import BarChartIcon from '@mui/icons-material/BarChart'
 import TrendingUpIcon from '@mui/icons-material/TrendingUp'
 import SpeedIcon from '@mui/icons-material/Speed'
-import HomeWorkIcon from '@mui/icons-material/HomeWork'
-import ShowChartIcon from '@mui/icons-material/ShowChart'
-import LocalHospitalIcon from '@mui/icons-material/LocalHospital'
-import AccountBalanceIcon from '@mui/icons-material/AccountBalance'
-import DirectionsCarIcon from '@mui/icons-material/DirectionsCar'
-import ThermostatIcon from '@mui/icons-material/Thermostat'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import CancelIcon from '@mui/icons-material/Cancel'
 import CodeIcon from '@mui/icons-material/Code'
@@ -1183,7 +1177,7 @@ export default function LinearRegressionDemo() {
     { id: 'math', label: 'The Math', icon: CalculateIcon },
     { id: 'interactive', label: 'Interactive Demo', icon: TouchAppIcon },
     { id: 'notebook', label: 'Python Code', icon: CodeIcon },
-    { id: 'usecases', label: 'Use Cases', icon: TipsAndUpdatesIcon },
+    { id: 'usecases', label: 'When to use it', icon: TipsAndUpdatesIcon },
   ]
 
   return (
@@ -1193,7 +1187,7 @@ export default function LinearRegressionDemo() {
 
           kind="regression"
 
-          lede="This is the same plain-language regression walkthrough I use with teams when we need to explain model fit and tradeoffs."
+          lede="Fit a least-squares line to a sample dataset or to points you click in, then read the slope, intercept, R², and residuals. The Python tab fits a scikit-learn model to the diabetes dataset."
 
         />
 
@@ -1242,7 +1236,7 @@ export default function LinearRegressionDemo() {
                     </div>
                     <h3 className="font-semibold text-ink mb-2">Interpretable</h3>
                     <p className="text-muted text-sm">
-                      Easy to understand and explain—coefficients have clear, intuitive meanings.
+                      Each coefficient is the change in y for a one-unit change in x.
                     </p>
                   </div>
                 </div>
@@ -1736,30 +1730,6 @@ export default function LinearRegressionDemo() {
             animate={{ opacity: 1, y: 0 }}
             className="space-y-8"
           >
-            <div className="border-t hairline pt-8">
-              <h2 className="display-heading text-3xl mb-6">Real-World Applications</h2>
-              <div className="grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-                {[
-                  { Icon: HomeWorkIcon, title: 'Real Estate', desc: 'Predict house prices based on features like square footage, bedrooms, location, and property age.' },
-                  { Icon: ShowChartIcon, title: 'Sales Forecasting', desc: 'Forecast future sales based on advertising spend, seasonality, and historical trends.' },
-                  { Icon: LocalHospitalIcon, title: 'Healthcare', desc: 'Predict patient outcomes, drug dosages, or treatment effectiveness.' },
-                  { Icon: AccountBalanceIcon, title: 'Finance', desc: 'Model economic indicators, assess risk, and predict stock returns or credit scores.' },
-                  { Icon: DirectionsCarIcon, title: 'Automotive', desc: 'Predict fuel efficiency based on vehicle weight, engine size, and aerodynamics.' },
-                  { Icon: ThermostatIcon, title: 'Environmental Science', desc: 'Model climate patterns, predict pollution levels, or analyze environmental impact.' },
-                ].map((item, i) => (
-                  <div key={i} className="border-t hairline pt-5">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full demo-icon">
-                        <item.Icon sx={{ fontSize: 22 }} />
-                      </div>
-                      <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
-                    </div>
-                    <p className="text-muted text-sm">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
             <div className="border-t hairline pt-8">
               <h2 className="display-heading text-3xl mb-6">When to Use Linear Regression</h2>
               <div className="grid md:grid-cols-2 gap-8">

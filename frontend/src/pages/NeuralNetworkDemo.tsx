@@ -14,11 +14,6 @@ import RestartAltIcon from '@mui/icons-material/RestartAlt'
 import LayersIcon from '@mui/icons-material/Layers'
 import AccountTreeIcon from '@mui/icons-material/AccountTree'
 import PsychologyIcon from '@mui/icons-material/Psychology'
-import MemoryIcon from '@mui/icons-material/Memory'
-import ImageIcon from '@mui/icons-material/Image'
-import TranslateIcon from '@mui/icons-material/Translate'
-import SmartToyIcon from '@mui/icons-material/SmartToy'
-import HealthAndSafetyIcon from '@mui/icons-material/HealthAndSafety'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import CancelIcon from '@mui/icons-material/Cancel'
 import DemoHeader from '../components/DemoHeader'
@@ -746,7 +741,7 @@ export default function NeuralNetworkDemo() {
         { id: 'math', label: 'The Math', icon: CalculateIcon },
         { id: 'interactive', label: 'Interactive Demo', icon: TouchAppIcon },
         { id: 'notebook', label: 'Python Code', icon: CodeIcon },
-        { id: 'usecases', label: 'Use Cases', icon: TipsAndUpdatesIcon },
+        { id: 'usecases', label: 'When to use it', icon: TipsAndUpdatesIcon },
     ]
 
     return (
@@ -758,7 +753,7 @@ export default function NeuralNetworkDemo() {
 
                   kind="neural"
 
-                  lede="A straightforward look at how network layers and activations behave, based on how I explain the topic to partners."
+                  lede="Change the layers and activation function of a small feedforward network, then run a forward pass to see values move from input to output. The Python tab trains a PyTorch classifier on the moons dataset."
 
                 />
 
@@ -1095,30 +1090,6 @@ export default function NeuralNetworkDemo() {
                 {/* Use Cases Section */}
                 {activeSection === 'usecases' && (
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-8">
-                        <div className="bg-well backdrop-blur-sm rounded-3xl border border-line/50 p-8 shadow-sm">
-                            <h2 className="display-heading text-3xl mb-6">Real-World Applications</h2>
-                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                {[
-                                    { Icon: ImageIcon, title: 'Computer Vision', desc: 'Image classification, object detection, facial recognition, and medical image analysis.' },
-                                    { Icon: TranslateIcon, title: 'Natural Language', desc: 'Translation, sentiment analysis, text generation, and chatbots like GPT.' },
-                                    { Icon: SmartToyIcon, title: 'Robotics & Games', desc: 'Robot control, game agents, and reinforcement learning experiments.' },
-                                    { Icon: HealthAndSafetyIcon, title: 'Healthcare', desc: 'Drug discovery, disease diagnosis, patient outcome prediction, and genomics.' },
-                                    { Icon: MemoryIcon, title: 'Recommendation', desc: 'Personalized content, product recommendations, and user behavior prediction.' },
-                                    { Icon: PsychologyIcon, title: 'Generative Models', desc: 'Image, text, and audio generation tools built from learned patterns.' },
-                                ].map((item, i) => (
-                                    <div key={i} className="bg-well rounded-xl p-6 border border-line hover:shadow-lg transition-shadow">
-                                        <div className="flex items-center gap-3 mb-4">
-                                            <div className="w-10 h-10 demo-icon rounded-lg flex items-center justify-center">
-                                                <item.Icon sx={{ fontSize: 22 }} />
-                                            </div>
-                                            <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
-                                        </div>
-                                        <p className="text-muted text-sm">{item.desc}</p>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-
                         <div className="bg-well backdrop-blur-sm rounded-3xl border border-line/50 p-8 shadow-sm">
                             <h2 className="display-heading text-3xl mb-6">When to Use Neural Networks</h2>
                             <div className="grid md:grid-cols-2 gap-8">

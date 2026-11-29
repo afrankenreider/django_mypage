@@ -122,10 +122,7 @@ export default function Home() {
 
       <section className="frame-section">
         <div className="apple-section py-16 sm:py-24">
-          <h2 className="display-heading display-section">Want to talk shop?</h2>
-          <p className="apple-copy mt-3 max-w-[48ch] text-lg">
-            Analytics platforms, data engineering, or any of the demos.
-          </p>
+          <h2 className="display-heading display-section">Contact</h2>
           <a href={`mailto:${CONTACT_EMAIL}`} className="contact-mail group mt-10 sm:mt-14">
             {CONTACT_EMAIL}
             <NorthEastIcon aria-hidden="true" className="contact-mail-icon" sx={{ fontSize: '0.7em' }} />

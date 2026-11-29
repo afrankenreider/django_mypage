@@ -216,9 +216,9 @@ export default function WeeklyMedia() {
         <div className="apple-page pb-24 pt-14 sm:pt-16">
             <div className="apple-section">
                 <header className="enter grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-end lg:gap-10">
-                    <h1 className="display-heading display-page">A running list of useful things.</h1>
+                    <h1 className="display-heading display-page">Media</h1>
                     <p className="apple-copy max-w-2xl text-xl">
-                        Podcasts, articles, whitepapers, videos, and books worth saving for another read.
+                        Podcasts, articles, whitepapers, videos, and books I have saved.
                     </p>
                 </header>
 
