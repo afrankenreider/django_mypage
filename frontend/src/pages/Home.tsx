@@ -30,7 +30,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="body-copy enter mt-8 max-w-[46ch] text-lg sm:mt-10 sm:text-xl" style={enterIndex(4)}>
-              I lead the team building Caterpillar's analytics platform for global finance: the application, the AI chat inside it, and the Azure infrastructure it runs on. Before that I built Earthmoving Mission Control and ran the team behind its 90+ Power BI reports.
+              In my current position at Caterpillar, I lead a team of architects and software engineers building an enterprise analytics platform for global finance. Our team is responsible for developing frontend and backend applications, infrastructure as code, and our internal AI harness.
             </p>
             <div className="enter mt-8 flex flex-wrap items-center gap-3 sm:mt-10" style={enterIndex(5)}>
               <Link to="/projects" className="quiet-link">
